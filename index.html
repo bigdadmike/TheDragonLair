@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Dragon Lair</title>
-<meta name="description" content="Games and game tools from Simulacrum Studios. Play in your browser, on a PC, tablet or phone.">
+<title>The Dragon Lair, free story games in your browser, Simulacrum Studios</title>
+<meta name="description" content="Free story games from Simulacrum Studios. Play GRINDLINE, RADFALL Cards, Radfall 3D, The Marigold Compact 3D and CLEARANCE in your browser. Card battler, 3D tabletop and VR in progress.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Dragon Lair">
-<meta property="og:title" content="The Dragon Lair: free games, stories, comics and films">
-<meta property="og:description" content="Eight worlds from Simulacrum Studios. Play in your browser, read on the shelves, watch in the cinema. All free.">
+<meta property="og:title" content="The Dragon Lair: free story games in your browser">
+<meta property="og:description" content="We do not make a game without a story. Free browser games from Simulacrum Studios, no install and no account.">
 <meta property="og:url" content="https://bigdadmike.github.io/TheDragonLair/">
 <meta property="og:image" content="https://bigdadmike.github.io/TheDragonLair/art/storefront/og_dragon_lair.jpg">
 <meta property="og:image:width" content="1200">
@@ -30,6 +30,7 @@
 <nav class="tabs" role="tablist" aria-label="The Dragon Lair">
   <button role="tab" id="t-welcome" aria-controls="p-welcome" aria-selected="true" data-tab="welcome">Welcome</button>
   <button role="tab" id="t-play" aria-controls="p-play" aria-selected="false" data-tab="play">Play</button>
+  <button role="tab" id="t-guides" aria-controls="p-guides" aria-selected="false" data-tab="guides">Guides</button>
   <button role="tab" id="t-cinema" aria-controls="p-cinema" aria-selected="false" data-tab="cinema">Cinema</button>
   <button role="tab" id="t-read" aria-controls="p-read" aria-selected="false" data-tab="read">Read</button>
   <button role="tab" id="t-blog" aria-controls="p-blog" aria-selected="false" data-tab="blog">Blog</button>
@@ -41,416 +42,90 @@
   <button role="tab" id="t-legal" aria-controls="p-legal" aria-selected="false" data-tab="legal">Legal</button>
 </nav>
 
-<!-- ==================== 1. WELCOME (VELLUM SCROLL + FRAMED WORLDS) ==================== -->
+<!-- ==================== 1. WELCOME REDESIGN 2026-12-29 ==================== -->
 <div class="panel on" id="p-welcome" role="tabpanel" aria-labelledby="t-welcome">
-  <section class="wl" aria-labelledby="wl-title">
-    <div class="wl-hero">
-      <img src="img/welcome/studio.jpg" alt="Inside Simulacrum Studios and The Dragon Lair" width="960" height="540">
-      <div class="wl-hero-t">
-        <h2 id="wl-title">Welcome to The Dragon Lair</h2>
-        <p>Free games, stories, comics and films from Simulacrum Studios: one person and a team of AIs, building worlds in their spare time, and sharing them early so players can help shape what they become.</p>
-        <p class="wl-newyear">Happy New Year from the Lair. The Christmas trimmings are packed away, the lamps are lit for 2027, and the shelves are fuller than they have ever been: card tables, 3D worlds in your browser, a studio blog, and new games in final testing. Pull up a chair, pick a world, and tell us what you find. Feedback is the only cost, and it is the gift that keeps this place growing.</p>
-      </div>
-    </div>
+<style>
+.w2{max-width:1100px;margin:0 auto;padding:8px 4px 28px}
+.w2-hero{position:relative;border-radius:18px;overflow:hidden;background:#17110b;color:#fff8ea}
+.w2-hero img{width:100%;height:min(56vw,520px);object-fit:cover;display:block;opacity:.82}
+.w2-hero-copy{position:absolute;inset:auto 0 0 0;padding:28px;background:linear-gradient(transparent,rgba(10,6,3,.92) 38%)}
+.w2-eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;color:#ffd98a}
+.w2 h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;margin:.25em 0}
+.w2 h3{font-size:clamp(1.5rem,3vw,2.2rem);margin:1.4em 0 .35em}
+.w2 p{line-height:1.55}
+.w2-actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 10px}
+.w2-btn{display:inline-block;padding:13px 20px;border-radius:999px;background:#f2b544;color:#211304;font-weight:800;text-decoration:none}
+.w2-btn.alt{background:rgba(255,248,234,.14);color:#fff8ea;border:1px solid rgba(255,248,234,.55)}
+.w2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:18px 0}
+.w2-card{background:rgba(255,250,238,.96);color:#2a1c0d;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.w2-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.w2-card div{padding:16px}.w2-card h4{font-size:1.25rem;margin:0 0 8px}
+.w2-badge{display:inline-block;background:#315c3a;color:white;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700}
+.w2-card a{font-weight:800;color:#7a3d05}
+.w2-shorts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.w2-shorts iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:14px;background:#111}
+.w2-shorts .wide iframe{aspect-ratio:16/9}
+.w2-note{opacity:.88}.w2-find{display:flex;flex-wrap:wrap;gap:12px}.w2-find a{font-weight:800}
+@media(max-width:640px){.w2-hero-copy{position:static;background:#17110b}.w2-hero img{height:240px}}
+</style>
 
-    <h3>Who we are</h3>
-    <p class="wl-drop">Simulacrum Studios is Michael Knight and his AI team. Michael is an infrastructure engineer by day and a game master for as long as he can remember. He chooses every world, every system and every name, and rules on every draft. The team does the rest under his direction: a game master who writes the rules, a writer who keeps the canon, an engineer who builds the games, an artist, a researcher who checks names and licenses and a marketer, all Claude. Gemini and NotebookLM help with stories, comics and the films you see on this site, and Muse, our Social Media Guru, shows the work in public and brings player answers back to the table.</p>
+<section class="w2">
+ <div class="w2-hero"><img src="img/welcome/grindline.jpg" alt="GRINDLINE Crosstown in the morning" width="960" height="540">
+  <div class="w2-hero-copy"><div class="w2-eyebrow">Simulacrum Studios presents</div>
+  <h2>We do not make a game without a story.</h2>
+  <p>Free story games you play in your browser. No install, no account. Feedback is the only cost.</p>
+  <div class="w2-actions"><a class="w2-btn" href="Grindline/play/">Play GRINDLINE in your browser</a><a class="w2-btn alt" href="https://youtube.com/shorts/71a1hW2iqYw">Watch the one minute short</a><a class="w2-btn alt" href="https://www.facebook.com/profile.php?id=61595307497460">Follow Simulacrum Studios</a></div>
+  <p class="w2-note">GRINDLINE started as stories about a week that will not fit. The browser season is live now. A bigger Annex season, with a new final act and 85 fresh action cards, is in testing.</p></div></div>
+ <h3>Truly web enabled</h3><p>These four browser copies match the PC version. Pick a world and play now.</p>
+ <div class="w2-grid"><article class="w2-card"><img src="img/welcome/radfall-cards.jpg" alt="RADFALL Cards screenshot" width="960" height="540"><div><span class="w2-badge">Truly web enabled</span><h4>RADFALL Cards</h4><p>520 cards, eight factions, one Arena table. Learn in five short teaching matches, then take the Citadel. A VR version is in progress, with no date promised.</p><a href="RadfallCards/play/">Play RADFALL Cards in your browser</a></div></article><article class="w2-card"><img src="img/welcome/radfall.jpg" alt="Radfall 3D screenshot" width="960" height="540"><div><span class="w2-badge">Truly web enabled</span><h4>Radfall 3D</h4><p>Five survivors, painted standees and a broken road through Ashfield. Roll your own d20 and keep the crew upright.</p><a href="Radfall3D/play/">Play Radfall 3D in your browser</a></div></article><article class="w2-card"><img src="img/welcome/starfall.jpg" alt="The Marigold Compact 3D screenshot" width="960" height="540"><div><span class="w2-badge">Truly web enabled</span><h4>The Marigold Compact 3D</h4><p>A mortgaged ship, raiders off the exit point, and power split between drive, shields and guns. Make it to day fifty-six.</p><a href="MarigoldCompact3D/play/">Play The Marigold Compact 3D in your browser</a></div></article><article class="w2-card"><img src="img/welcome/clearance.jpg" alt="CLEARANCE screenshot" width="960" height="540"><div><span class="w2-badge">Truly web enabled</span><h4>CLEARANCE</h4><p>Paperwork comedy in Cheerwell, where the right form can open a door and the wrong stamp can start a quest.</p><a href="Clearance/play/">Play CLEARANCE in your browser</a></div></article></div>
+ <h3>Watch the worlds move</h3><p>One minute at a time, straight from the games.</p><div class="w2-shorts"><div><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/DoU2m2ExfR8?rel=0" title="RADFALL 3D short" allowfullscreen></iframe><p>RADFALL 3D</p></div><div><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/8QU_aJ06PwU?rel=0" title="The Marigold Compact 3D short" allowfullscreen></iframe><p>The Marigold Compact 3D</p></div><div><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/71a1hW2iqYw?rel=0" title="GRINDLINE short" allowfullscreen></iframe><p>GRINDLINE</p></div><div><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/5_mWOXmnIzU?rel=0" title="The Ninth Lamp short" allowfullscreen></iframe><p>The Ninth Lamp</p></div><div><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/clxApgptLhM?rel=0" title="Altered Horizon short" allowfullscreen></iframe><p>Altered Horizon</p></div><div class="wide"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/H5-bLByi8xE?rel=0" title="RADFALL Cards Arena match" allowfullscreen></iframe><p>RADFALL Cards match</p></div></div>
+ <h3>Worlds in the making</h3><p>Twelve Bells is in final checks. The Ninth Lamp, The Marigold Compact, Split Horizon 2, Altered Horizon, Children of the Rift and Ashfall are growing in the open, each labelled honestly until its browser copy earns a place on the shelf above.</p>
+ <h3>Story first, tabletop first</h3><p>Our games begin with people, places and trouble worth caring about. The rules serve the story. We build with AI tools, directed by a person, in worlds we own.</p>
+ <h3>Find us</h3><div class="w2-find"><a href="https://www.facebook.com/profile.php?id=61595307497460">Simulacrum Studios on Facebook</a><a href="https://www.youtube.com/@SimulacrumStudios-MTK">YouTube</a><a href="https://www.facebook.com/groups/vrelite/">VR Elite</a></div>
+ <h3>Which world should we open next</h3><p>Tell us on the <a href="https://www.facebook.com/profile.php?id=61595307497460">Simulacrum Studios Facebook Page</a>. Honest feedback is the best playtesting there is.</p>
+</section></div>
 
-    <h3>What we stand for</h3>
-    <ul class="wl-list">
-      <li><b>Our own worlds.</b> We borrow a genre or a feeling, never another work's names, characters, text or tables.</li>
-      <li><b>Honest about AI.</b> We say plainly what the AI team did and what Michael did. You will never have to guess.</li>
-      <li><b>Tabletop first.</b> Every game starts as a tabletop RPG book. The computer game is built from the book, so you can play either one.</li>
-      <li><b>We play what we build.</b> We play every game by hand before it ships.</li>
-      <li><b>A good table.</b> No real people in the stories, no private details, and room for everyone.</li>
-    </ul>
-
-    <h3>Why it's free &amp; where we're headed</h3>
-    <p>This started as games for friends and family, the way a campaign starts around a kitchen table. Every download, story and film here is free; the only thing we ask is that you tell us what you think. Each game is one leaf on a bigger tree: RADFALL Cards now plays on its Arena table in your browser, Radfall and Marigold stand in 3D, CLEARANCE has its game and is getting its book, true 3D and VR are on the workbench, and the <a href="#coming" data-go="coming">What is coming</a> tab always says what's next.</p>
-  </section>
-
-  <section class="wn-strip" aria-labelledby="wn-title">
-    <h2 class="row" id="wn-title">What's new at the Lair</h2>
-    <div class="wn-list" id="wn-list">
-      <a class="wn-item" href="#welcome" data-go="welcome"><b>Happy New Year from the Lair</b><span>Christmas is packed away and 2027 is on the shelves: a studio blog, RADFALL Cards in the browser, and Studio Night in Cinema.</span><em>Look around &rarr;</em></a>
-      <a class="wn-item" href="#read" data-go="read"><b>RADFALL Cards, Arena table live</b><span>520 cards, each with its own picture, now playing in your browser at version 0.4.44, with the old table one press away.</span><em>To the Play tab &rarr;</em></a>
-      <a class="wn-item" href="articles/grindline-art/"><b>The Art of GRINDLINE</b><span>How a game about a forty-hour week got full-art cards, table standees and a storybook town.</span><em>Read the article &rarr;</em></a>
-    </div>
-  </section>
-  <a class="hol hol-banner" href="#play" data-go="play"><img src="img/welcome/grindline.jpg" alt="" width="960" height="540" loading="lazy"><span><b>New Year, new week. Spend it in Crosstown.</b>GRINDLINE plays free in your browser: one city, one week at a time.</span><em>Play GRINDLINE &rarr;</em></a>
-
-  <h2 class="row">The worlds of The Dragon Lair</h2>
-  <p class="shelf-note">Pictures below are stills from our own NotebookLM films. Pick any world to play or watch.</p>
-  <div class="shelf-grid">
-    <article class="frame-gamebox" style="--c:#ffd27a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/ninth-lamp.jpg" alt="A still from our The Ninth Lamp film" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h4>The Ninth Lamp</h4>
-        <div class="gb-tag">Fantasy &middot; old-school campaign</div>
-        <p>The lamps on the King's Road are going out. Four of you walk the dark with a hand-lamp and a promise. Thirteen chapters, four endings, and a debt nobody remembers making.</p>
-        <div class="gb-actions"><a class="btn-lair" href="#play" data-go="play">Play it &rarr;</a></div>
-        <div class="gb-meta"><span>Chapters 1 to 13</span><a href="#cinema" data-go="cinema">Watch in Cinema</a></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#e0b15a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/starfall.jpg" alt="A still from our film of The Marigold Compact" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h4>The Marigold Compact</h4>
-        <div class="gb-tag">A Space Trading Game</div>
-        <p>A forty-year-old ship, a debt the size of a moon, and fifty-six days until the first payment. Trade, carry, fight, and keep flying.</p>
-        <div class="gb-actions"><a class="btn-lair" href="#play" data-go="play">Play it &rarr;</a></div>
-        <div class="gb-meta"><span>Hex chart &amp; sound</span><a href="#cinema" data-go="cinema">Watch in Cinema</a></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#6fd4e8">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/split-horizon.jpg" alt="A still from our Split Horizon film" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h4>Split Horizon</h4>
-        <div class="gb-tag">Hacker &middot; cyberpunk</div>
-        <p>Jack in, break the ICE, take the data, get paid. Rain, neon, and what it costs each time you come back.</p>
-        <div class="gb-actions"><a class="btn-lair" href="#play" data-go="play">Play it &rarr;</a></div>
-        <div class="gb-meta"><span>Full steel rig</span><a href="#cinema" data-go="cinema">Watch in Cinema</a></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#e2639a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/altered-horizon.jpg" alt="A still from our Altered Horizon film" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h4>Altered Horizon</h4>
-        <div class="gb-tag">Cyberpunk &middot; the sequel</div>
-        <p>Every city reads you at the Gate, and every restore is a copy. How many times can you come back and still be you?</p>
-        <div class="gb-actions"><a class="btn-lair" href="#play" data-go="play">Play it &rarr;</a></div>
-        <div class="gb-meta"><span>Port Halloran</span><a href="#cinema" data-go="cinema">Watch in Cinema</a></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#6effa5">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/children-of-the-rift.jpg" alt="A still from our Children of the Rift film" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h4>Children of the Rift</h4>
-        <div class="gb-tag">Science fantasy &middot; party RPG</div>
-        <p>2125. The sky burned green and the breach never closed. A neon city over an open wound in the world, and vaults that are waking up.</p>
-        <div class="gb-actions"><a class="btn-lair" href="#play" data-go="play">Play it &rarr;</a></div>
-        <div class="gb-meta"><span>Prelude + Elysium Drift</span><a href="#cinema" data-go="cinema">Watch in Cinema</a></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#e2632a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/radfall.jpg" alt="A still from our Radfall film" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h4>Radfall</h4>
-        <div class="gb-tag">Wasteland &middot; d20 survival</div>
-        <p>Formerly Ashfall. The shelter door opens on ash and green glass. Water by the mile, Rads by the hour, and towns that remember what you did.</p>
-        <div class="gb-actions"><a class="btn-lair" href="#play" data-go="play">Play it &rarr;</a></div>
-        <div class="gb-meta"><span>Wasteland survival</span><a href="#cinema" data-go="cinema">Watch in Cinema</a></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#e8834a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/clearance.jpg" alt="A still from our CLEARANCE film" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h4>CLEARANCE</h4>
-        <div class="gb-tag">Comedy &middot; our newest world</div>
-        <p>Welcome to Cheerwell, forty levels down, where good cheer is required in triplicate and the paperwork is the monster. The game is on the Play tab now; the book is on its way, and the films are out.</p>
-        <div class="gb-actions"><a class="btn-lair" href="#cinema" data-go="cinema">Watch the films &rarr;</a></div>
-        <div class="gb-meta"><span>Cheerwell</span><a href="#play" data-go="play">Play tab</a></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#e0b15a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb">
-        <img src="img/welcome/grindline.jpg" alt="Crosstown at morning: a green tram, a clock tower and a corner shop with striped awnings" loading="lazy" width="960" height="540">
-      </div>
-      <div class="gb-body">
-        <h4>GRINDLINE</h4>
-        <div class="gb-tag">Card-driven life sim &middot; Crosstown</div>
-        <p>Twenty-eight hours a week on a 40-square city ring. Play your cards for the job, the rent, the people you love, and the dream on the side.</p>
-        <div class="gb-actions"><a class="btn-lair" href="#play" data-go="play">Play it &rarr;</a></div>
-        <div class="gb-meta"><span>Browser &amp; PC 3D</span><a href="#cinema" data-go="cinema">Watch in Cinema</a></div>
-      </div>
-    </article>
-  </div>
-
-  <h2 class="row">Find us</h2>
-  <div class="shelf-grid">
-    <article class="frame-tool">
-      <div class="tool-thumb"><div class="art-placeholder"><span class="ap-badge">Studio Dispatch</span><span class="ap-title">Michael on LinkedIn</span></div></div>
-      <div class="tool-body">
-        <h4>Michael on LinkedIn</h4>
-        <div class="tool-tag">Behind the studio</div>
-        <p>The ongoing article series on running an AI game studio from a home desk.</p>
-        <a class="btn-lair" href="https://www.linkedin.com/in/mtkinsac/" target="_blank" rel="noopener">Visit LinkedIn &rarr;</a>
-      </div>
-    </article>
-    <article class="frame-tool">
-      <div class="tool-thumb"><div class="art-placeholder"><span class="ap-badge">Cinema Channel</span><span class="ap-title">Simulacrum Studios on YouTube</span></div></div>
-      <div class="tool-body">
-        <h4>Simulacrum Studios on YouTube</h4>
-        <div class="tool-tag">Films, shorts &amp; talks</div>
-        <p>Every world trailer, gameplay short, full-length lore film, and studio deep dive.</p>
-        <a class="btn-lair" href="https://www.youtube.com/@SimulacrumStudios-MTK" target="_blank" rel="noopener">Open YouTube &rarr;</a>
-      </div>
-    </article>
-    <article class="frame-tool">
-      <div class="tool-thumb"><div class="art-placeholder"><span class="ap-badge">Studio Inbox</span><span class="ap-title">Write to the Lair</span></div></div>
-      <div class="tool-body">
-        <h4>mtkinsac@gmail.com</h4>
-        <div class="tool-tag">Direct studio inbox</div>
-        <p>Ideas, bug reports, playtest notes, and hellos are all welcome.</p>
-        <a class="btn-lair" href="mailto:mtkinsac@gmail.com?subject=Hello%20from%20the%20Dragon%20Lair">Send Email &rarr;</a>
-      </div>
-    </article>
-  </div>
-
-  <h2 class="row" id="articles">Articles from the Lair</h2>
-  <p class="shelf-note">Behind the games: how they are made, and why they look the way they do.</p>
-  <div class="shelf-grid">
-    <article class="frame-tool">
-      <div class="tool-thumb"><img src="articles/grindline-art/img/scene_morning.jpg" alt="Crosstown at morning, one of GRINDLINE's painted loading screens" loading="lazy" width="960" height="540"></div>
-      <div class="tool-body">
-        <h4>The Art of GRINDLINE</h4>
-        <p>How a game about a forty-hour week got full-art cards, table standees and a town painted like a storybook.</p>
-        <a class="btn-lair" href="articles/grindline-art/">Read the article &rarr;</a>
-      </div>
-    </article>
-  </div>
-
-  <h2 class="row">The article series (LinkedIn)</h2>
-  <p class="shelf-note">Michael is writing up how the studio works, one article at a time, on LinkedIn. Start at Part 1:</p>
-  <div class="shelf-grid">
-    <article class="frame-tool">
-      <div class="tool-thumb"><img src="articles/part1/header.jpg" alt="Header picture from Article 1" loading="lazy" width="960" height="540"></div>
-      <div class="tool-body">
-        <h4>You Don't Need a Server Rack to Run an AI Team</h4>
-        <p>What our spare-time games taught us about organizing AI collaborators.</p>
-        <a class="btn-lair" href="https://www.linkedin.com/pulse/you-dont-need-server-rack-run-ai-team-what-our-game-projects-knight-0ifec/" target="_blank" rel="noopener">Read Article 1 &rarr;</a>
-      </div>
-    </article>
-    <article class="frame-tool">
-      <div class="tool-thumb"><img src="articles/part2/header.jpg" alt="Header picture from Article 2" loading="lazy" width="960" height="540"></div>
-      <div class="tool-body">
-        <h4>Behind the Seats: Meet the AI Team Building Our Games</h4>
-        <p>Who does what across rules, canon, engineering, art, legal, and QA.</p>
-        <a class="btn-lair" href="https://www.linkedin.com/pulse/behind-seats-meet-ai-team-building-our-games-michael-knight-qmn0c/" target="_blank" rel="noopener">Read Article 2 &rarr;</a>
-      </div>
-    </article>
-    <article class="frame-tool">
-      <div class="tool-thumb"><img src="articles/part3/header.jpg" alt="Header picture from Article 3" loading="lazy" width="960" height="540"></div>
-      <div class="tool-body">
-        <h4>Building Your Own AI Studio, Part 3: The Team at Work</h4>
-        <p>A working day in the studio: cards, mailboxes, playtests, and handoffs.</p>
-        <a class="btn-lair" href="https://www.linkedin.com/pulse/building-your-own-ai-studio-part-3-team-work-michael-knight-2vanc/" target="_blank" rel="noopener">Read Article 3 &rarr;</a>
-      </div>
-    </article>
-    <article class="frame-tool">
-      <div class="tool-thumb"><img src="articles/part4/header.jpg" alt="Header picture from Article 4" loading="lazy" width="960" height="540"></div>
-      <div class="tool-body">
-        <h4>From My PC to a Shared Studio: Inviting Other AIs to the Table</h4>
-        <p>Bringing Gemini and NotebookLM onto the team alongside Claude.</p>
-        <a class="btn-lair" href="https://www.linkedin.com/pulse/from-my-pc-shared-studio-inviting-other-ais-table-michael-knight-lbekc/" target="_blank" rel="noopener">Read Article 4 &rarr;</a>
-      </div>
-    </article>
-    <article class="frame-tool">
-      <div class="tool-thumb"><img src="articles/part5/header.jpg" alt="Header picture from Article 5" loading="lazy" width="960" height="540"></div>
-      <div class="tool-body">
-        <h4>Know the Lines: Your Vision Doesn't Make You the Owner</h4>
-        <p>Who owns what when AI helps you make a game, and how we keep our IP clean.</p>
-        <a class="btn-lair" href="https://www.linkedin.com/pulse/know-lines-your-vision-doesnt-make-you-owner-michael-knight-3npjc/" target="_blank" rel="noopener">Read Article 5 &rarr;</a>
-      </div>
-    </article>
-    <article class="frame-tool">
-      <div class="tool-thumb"><img src="articles/part6/header.jpg" alt="Header picture from Article 6" loading="lazy" width="960" height="540"></div>
-      <div class="tool-body">
-        <h4>Growing Pains: Introducing the Simulacrum Studios Annex</h4>
-        <p>Adding a second office of AI seats, and what broke when we grew.</p>
-        <a class="btn-lair" href="https://www.linkedin.com/pulse/growing-pains-introducing-simulacrum-studios-annex-michael-knight-godxe/" target="_blank" rel="noopener">Read Article 6 &rarr;</a>
-      </div>
-    </article>
-    <article class="frame-tool">
-      <div class="tool-thumb"><img src="articles/part7/header.jpg" alt="Header picture from Article 7" loading="lazy" width="960" height="540"></div>
-      <div class="tool-body">
-        <h4>Not the Easy Button</h4>
-        <p>Why the studio had to grow, the tools and processes that grew with it, and what it really takes.</p>
-        <a class="btn-lair" href="https://www.linkedin.com/pulse/easy-button-michael-knight-hq86c/" target="_blank" rel="noopener">Read Article 7 &rarr;</a>
-      </div>
-    </article>
-    <article class="frame-tool">
-      <div class="tool-thumb"><img src="articles/part8/header.jpg" alt="Header picture from Article 8" loading="lazy" width="960" height="540"></div>
-      <div class="tool-body">
-        <h4>Finding Our Table</h4>
-        <p>How our graphics grew up, the tabletop look that is ours, and what it cost to give back two names.</p>
-        <a class="btn-lair" href="https://www.linkedin.com/pulse/finding-our-table-michael-knight-gxw6c/" target="_blank" rel="noopener">Read Article 8 &rarr;</a>
-      </div>
-    </article>
-  </div>
-</div>
-
-<!-- ==================== 2. PLAY (GAME BOXES ON A SHELF) ==================== -->
+<!-- ==================== 2. PLAY, TRULY WEB ENABLED ==================== -->
 <div class="panel" id="p-play" role="tabpanel" aria-labelledby="t-play">
-  <h2 class="row">Play now &mdash; Game Boxes on the Shelf</h2>
-  <div class="lite-banner"><b>&#9733; Full graphics in your browser.</b> The Marigold Compact, Split Horizon 2, The Ninth Lamp, Altered Horizon, CLEARANCE and Children of the Rift show the same screens as their PC versions, and GRINDLINE plays on its 3D board. The Marigold Compact, Split Horizon 2 and Children of the Rift have sound. Ashfall is still the light edition: simpler screens and no sound, until Radfall replaces it. The PC versions are free too, and <a href="#pc" data-go="pc">GRINDLINE on PC</a> adds its title art, character creation art and sound.</div>
+<section class="w2"><h2>Play now</h2><p>Start with GRINDLINE on the Welcome page, or choose one of the four truly web enabled games below. Browser copy matches PC.</p>
+<div class="w2-grid"><article class="w2-card"><img src="img/welcome/radfall-cards.jpg" alt="RADFALL Cards screenshot" width="960" height="540"><div><span class="w2-badge">Truly web enabled</span><h4>RADFALL Cards</h4><p>520 cards, eight factions, one Arena table. Learn in five short teaching matches, then take the Citadel. A VR version is in progress, with no date promised.</p><a href="RadfallCards/play/">Play RADFALL Cards in your browser</a></div></article><article class="w2-card"><img src="img/welcome/radfall.jpg" alt="Radfall 3D screenshot" width="960" height="540"><div><span class="w2-badge">Truly web enabled</span><h4>Radfall 3D</h4><p>Five survivors, painted standees and a broken road through Ashfield. Roll your own d20 and keep the crew upright.</p><a href="Radfall3D/play/">Play Radfall 3D in your browser</a></div></article><article class="w2-card"><img src="img/welcome/starfall.jpg" alt="The Marigold Compact 3D screenshot" width="960" height="540"><div><span class="w2-badge">Truly web enabled</span><h4>The Marigold Compact 3D</h4><p>A mortgaged ship, raiders off the exit point, and power split between drive, shields and guns. Make it to day fifty-six.</p><a href="MarigoldCompact3D/play/">Play The Marigold Compact 3D in your browser</a></div></article><article class="w2-card"><img src="img/welcome/clearance.jpg" alt="CLEARANCE screenshot" width="960" height="540"><div><span class="w2-badge">Truly web enabled</span><h4>CLEARANCE</h4><p>Paperwork comedy in Cheerwell, where the right form can open a door and the wrong stamp can start a quest.</p><a href="Clearance/play/">Play CLEARANCE in your browser</a></div></article></div>
+<h3>Worlds in the making</h3><p>Other worlds stay off this shelf until parity is verified. That keeps the promise simple: if it is here, it plays in your browser as the full game.</p></section></div>
 
-  <div class="shelf-grid">
-    <article class="frame-gamebox" style="--c:#e0b15a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/starfall.jpg" alt="A dark industrial tower with a blue neon sign rising over a wet shanty street at night" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h3>The Marigold Compact</h3>
-        <div class="gb-tag">A Space Trading Game</div>
-        <p>Inherit a forty-year-old packet and a debt the size of a moon. Trade, carry, fight and pay the Trust before it pays you a visit.</p>
-        <div class="gb-actions"><a class="btn-lair" href="Starfall/play/">&#9654; Launch</a></div>
-        <div class="gb-meta"><span>v0.15.10 &middot; full PC screens + sound</span><span>saves in browser</span></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#e2632a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/radfall.jpg" alt="A group of survivors in worn coveralls at an open shelter door, looking out over hills of green and amber glass toward a distant spire" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h3>Ashfall</h3>
-        <div class="gb-tag">Wasteland &middot; d20 survival</div>
-        <p>Wake in a shelter, walk out into the ash. Five wanderers, mutations, towns that remember what you did.</p>
-        <div class="gb-actions"><a class="btn-lair" href="Ashfall/play/">&#9654; Launch</a></div>
-        <div class="gb-meta"><span>v1.9.66</span><span>saves in browser</span></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#6fd4e8">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/split-horizon.jpg" alt="A rain-wet alley at night, rusted shutters on one side and red neon motel and ramen bar signs at the far end" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h3>Split Horizon 2</h3>
-        <div class="gb-tag">Hacker &middot; cyberpunk</div>
-        <p>Jack in, break the ICE, take the data, get paid. A city of jobs, crews and the Lattice.</p>
-        <div class="gb-actions"><a class="btn-lair" href="SplitHorizon/play/">&#9654; Launch</a></div>
-        <div class="gb-meta"><span>SH2-38 &middot; v4.0.0 &middot; steel rig + sound</span><span>saves in browser</span></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#ffd27a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/ninth-lamp.jpg" alt="Ink and wash drawing of an old hand and a young hand passing a lit brass lamp between them" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h3>The Ninth Lamp</h3>
-        <div class="gb-tag">Fantasy &middot; old-school campaign</div>
-        <p>The lamps on the King's Road are going out. Four of you walk the dark with a hand-lamp and a promise. Thirteen chapters, four endings.</p>
-        <div class="gb-actions"><a class="btn-lair" href="NinthLamp/play/">&#9654; Launch</a></div>
-        <div class="gb-meta"><span>v0.18.5 &middot; remastered ch 1&ndash;13</span><span>saves in browser</span></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#ff9a46">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/radfall.jpg" alt="A group of survivors in worn coveralls at an open shelter door, looking out over hills of green and amber glass toward a distant spire" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h3>Radfall 3D</h3>
-        <div class="gb-tag">Wasteland &middot; d20 road story on a 3D table</div>
-        <p>Full game, plays in your browser, no install needed. Lead a crew out of the shelter and down the road, with figures on a table, dice you can roll yourself, and fights by turns. The same game as the PC version.</p>
-        <div class="gb-actions"><a class="btn-lair" href="Radfall3D/play/">&#9654; Launch</a></div>
-        <div class="gb-meta"><span>v0.4.9</span><span>saves in browser</span><span>best on a computer; the first load is about 40 MB</span></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#ff9a46">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/radfall-cards.jpg" alt="The Arena home screen of RADFALL: the Card Game, showing the fortress behind four faction decks" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h3>RADFALL: the Card Game</h3>
-        <div class="gb-tag">Wasteland &middot; deck-building card game</div>
-        <p>Eight factions, 520 cards, each with its own picture. Build a deck, race the Reckoning, or play the story chapters. Plays in your browser on the Arena table, or on your PC.</p>
-        <div class="gb-actions"><a class="btn-lair" href="RadfallCards/play/">&#9654; Launch</a> <a class="btn-lair" href="https://github.com/bigdadmike/TheDragonLair/archive/refs/heads/main.zip">&#11015; PC Download</a></div>
-        <div class="gb-meta"><span>v0.4.44 &middot; 520 cards, 520 pictures</span><span>open RadfallCards/Install-Game.cmd</span></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#46c2ef">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/starfall.jpg" alt="A dark industrial tower with a blue neon sign rising over a wet shanty street at night" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h3>The Marigold Compact 3D</h3>
-        <div class="gb-tag">Space trading &middot; 3D table</div>
-        <p>Full game, plays in your browser, no install needed. Captain an old freighter across the Tailings on a 3D table, with standees, ship scenes, and the same rules as the PC version.</p>
-        <div class="gb-actions"><a class="btn-lair" href="MarigoldCompact3D/play/">&#9654; Launch</a></div>
-        <div class="gb-meta"><span>3D M1 r7</span><span>saves in browser</span><span>best on a computer</span></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#e2639a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/altered-horizon.jpg" alt="A tall metal gate frame with a green lamp on top, standing on a wet platform in fog, with a thin blue beam crossing it" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h3>Altered Horizon</h3>
-        <div class="gb-tag">Cyberpunk &middot; early build</div>
-        <p>A runner's first nights in a city that sells you back to yourself. An early look at what comes next.</p>
-        <div class="gb-actions"><a class="btn-lair" href="AlteredHorizon/play/">&#9654; Launch</a></div>
-        <div class="gb-meta"><span>v0.1.20</span><span>saves in browser</span></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#e8834a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb">
-        <img src="img/welcome/grindline.jpg" alt="Crosstown at morning: a green tram, a clock tower and a corner shop with striped awnings" loading="lazy" width="960" height="540">
-      </div>
-      <div class="gb-body">
-        <h3>GRINDLINE</h3>
-        <div class="gb-tag">Card-driven life sim &middot; NEW</div>
-        <p>One city, one week at a time. Play your cards for the job, the rent, the people you love and the dream on the side, while three rivals do the same, and the Crosstown Herald tells you what the week just did to all of you.</p>
-        <div class="gb-actions"><a class="btn-lair" href="Grindline/play/">&#9654; Launch</a></div>
-        <div class="gb-meta"><span>v0.8.5 &middot; travellers, Weekly Draw, add-ons</span><a href="https://github.com/bigdadmike/TheDragonLair/archive/refs/heads/main.zip">&#11015; PC download (Install-Game.cmd)</a></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#e8834a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/clearance.jpg" alt="A paper poster on a riveted steel wall: a storm cloud with lightning inside a red crossed-out circle, headed No Storms Allowed" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h3>CLEARANCE</h3>
-        <div class="gb-tag">Comedy d20 &middot; NEW</div>
-        <p>Cheerwell is a perfectly happy city, and you have been cleared to keep it that way. Take your team through the missions, play the right Form at the right moment, and try to come back to the debrief with the same number of teammates you left with.</p>
-        <div class="gb-actions"><a class="btn-lair" href="Clearance/play/">&#9654; Launch</a></div>
-        <div class="gb-meta"><span>v0.4.18 &middot; framed card table</span><span>saves in browser</span></div>
-      </div>
-    </article>
-
-    <article class="frame-gamebox" style="--c:#6effa5">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/children-of-the-rift.jpg" alt="Green lightning tearing across the sky above dark glass towers in the rain" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body">
-        <h3>Children of the Rift</h3>
-        <div class="gb-tag">Party RPG &middot; prototype</div>
-        <p>2125. A neon city over an open wound in the world. Four of you go down into the Underveil, and whoever comes up again walks on into Elysium Drift. The Prelude and all three acts, with eight endings.</p>
-        <div class="gb-actions"><a class="btn-lair" href="Phoenix/play/">&#9654; Launch</a></div>
-        <div class="gb-meta"><span>v0.10.6 &middot; <a href="Phoenix/book/Children-of-the-Rift_v1.2.html">the book</a></span><span>saves in browser</span></div>
-      </div>
-    </article>
-  </div>
-
-  <div class="frame-tool" style="margin:14px 0 18px">
-    <div class="tool-body" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
-      <div>
-        <h4>Screenshot Gallery</h4>
-        <p style="margin:0">See full-resolution PC screenshots of every game before you launch.</p>
-      </div>
-      <a class="btn-lair" href="gallery.html" style="width:auto;min-width:210px">&#9655; Open the Gallery</a>
-    </div>
-  </div>
-
-  <div class="frame-noticeboard">
-    <h2>Saves &amp; Mobile Tips</h2>
-    <p>Every game keeps your place in this browser on this device, after every move. Come back to the same page and you carry on. Use <b>Save file</b> in a game to download your save, and <b>Load file</b> on another device to carry on there (GRINDLINE keeps its season in this browser only, for now). Clearing your browser's data, or a private window, starts fresh. On a phone, turn it sideways. The first load of a game takes about 20 seconds.</p>
-    <p><a href="web-common/CREDITS.txt" style="color:var(--gold,#f0d48a)">Built with</a>: the open tools and fonts behind the browser games.</p>
-  </div>
+<!-- GUIDES TAB 2026-12-29: how to play, tips, tricks, video. One home for guide content. -->
+<div class="panel" id="p-guides" role="tabpanel" aria-labelledby="t-guides">
+<style>
+.gd{max-width:1180px;margin:auto}.gd-hero{padding:8px 0 4px}.gd-tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.gd-tools button,.gd-tools input{border-radius:999px;padding:10px 16px;font:inherit}.gd-tools button{cursor:pointer}.gd-tools button[aria-pressed="true"]{background:#f2b544;color:#211304;font-weight:800}.gd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}.gd-card{border:1px solid rgba(242,181,68,.35);border-radius:16px;overflow:hidden}.gd-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.gd-body{padding:16px}.gd-badge{display:inline-block;background:#315c3a;color:#fff;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700}.gd-card ul{padding-left:20px}.gd-links{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.gd-btn{display:inline-block;padding:11px 16px;border-radius:999px;background:#f2b544;color:#211304;font-weight:800;text-decoration:none}.gd-btn.alt{background:transparent;color:inherit;border:1px solid #f2b544}.gd-soon{opacity:.85;font-weight:700;padding:11px 0}.gd-watch summary{cursor:pointer;font-weight:800;padding:8px 0}.gd-note{opacity:.9}
+</style>
+<section class="gd">
+<div class="gd-hero"><h2>Guides: how to play, tips, tricks and video</h2>
+<p>We do not make a game without a story, and nobody should need a manual to start one. Every game gets the same shelf here: a story hook, how to play, three tips from the table, and a video where we have one. Complete Guides grow game by game, with real screenshots, and honest labels where a guide is still in the making.</p></div>
+<div class="gd-tools" role="group" aria-label="Filter guides">
+<button type="button" data-gd-filter="all" aria-pressed="true">All games</button>
+<button type="button" data-gd-filter="guide" aria-pressed="false">Guide to read</button>
+<button type="button" data-gd-filter="watch" aria-pressed="false">Watch first</button>
+<button type="button" data-gd-filter="making" aria-pressed="false">Guide in the making</button>
+<input type="search" id="gd-search" placeholder="Search a game" aria-label="Search guides by game">
+</div>
+<div class="gd-grid"><article class="gd-card" data-tags="guide tips watch" data-name="grindline"><img src="img/welcome/grindline.jpg" alt="GRINDLINE screenshot" loading="lazy" width="960" height="540"><div class="gd-body"><span class="gd-badge">Player guide live</span><h3>GRINDLINE</h3><p>A week that will not fit, a rival chasing the same top spot, and a town shaped like a story.</p><h4>Tips from the table</h4><ul><li>Hours are the real currency. Spend them where two meters gain at once.</li><li>Watch Joy before Burnout chooses for you. Rest is a move, not a wasted turn.</li><li>Check the rival pace each week, then decide whether to earn, charm or climb.</li></ul><div class="gd-links"><a class="gd-btn" href="Grindline/play/">Play in your browser</a><a class="gd-btn alt" href="guides/grindline.html">Read the Player Guide</a><a class="gd-btn alt" href="guides/grindline-teach.html">Printable teach sheet</a></div><details class="gd-watch"><summary>Watch: GRINDLINE: 28 Hours to Beat Your Rival</summary><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/71a1hW2iqYw?rel=0" title="GRINDLINE: 28 Hours to Beat Your Rival" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></details></div></article>
+<article class="gd-card" data-tags="guide tips watch complete" data-name="radfall cards"><img src="img/welcome/radfall-cards.jpg" alt="RADFALL Cards screenshot" loading="lazy" width="960" height="540"><div class="gd-body"><span class="gd-badge">Complete Guide live</span><h3>RADFALL Cards</h3><p>520 cards, eight factions, one Arena table, and a Citadel that does not care about your feelings.</p><h4>Tips from the table</h4><ul><li>Start with the five teaching matches. They teach by playing, not by lecturing.</li><li>Search the Card Library by faction before building around a favourite card.</li><li>Hold one answer back. The Arena punishes the player who spends everything first.</li></ul><div class="gd-links"><a class="gd-btn" href="RadfallCards/play/">Play in your browser</a><a class="gd-btn alt" href="guides/radfall-guide.html">Read the Complete Guide</a><a class="gd-btn alt" href="guides/card-library.html">Card Library, 520 cards</a></div><details class="gd-watch"><summary>Watch: RADFALL Cards: Arena Match Live in Your Browser</summary><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/H5-bLByi8xE?rel=0" title="RADFALL Cards: Arena Match Live in Your Browser" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></details></div></article>
+<article class="gd-card" data-tags="tips watch making" data-name="radfall 3d"><img src="img/welcome/radfall.jpg" alt="Radfall 3D screenshot" loading="lazy" width="960" height="540"><div class="gd-body"><span class="gd-badge">Tips and video, guide in the making</span><h3>Radfall 3D</h3><p>Five painted standees on a broken road through Ashfield, weighing water, gear and every turn.</p><h4>Tips from the table</h4><ul><li>Water and gear decide fights before the first roll. Check both before leaving town.</li><li>Let the right survivor lead each check. The d20 tray rewards the right hands.</li><li>Pay debts down when you can. A clinic ledger follows you down the road.</li></ul><div class="gd-links"><a class="gd-btn" href="Radfall3D/play/">Play in your browser</a><span class="gd-soon">Complete Guide in the making</span></div><details class="gd-watch"><summary>Watch: RADFALL 3D: Five Standees on a Broken Road</summary><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/DoU2m2ExfR8?rel=0" title="RADFALL 3D: Five Standees on a Broken Road" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></details></div></article>
+<article class="gd-card" data-tags="tips watch making" data-name="the marigold compact 3d"><img src="img/welcome/starfall.jpg" alt="The Marigold Compact 3D screenshot" loading="lazy" width="960" height="540"><div class="gd-body"><span class="gd-badge">Tips and video, guide in the making</span><h3>The Marigold Compact 3D</h3><p>A mortgaged ship, raiders off the exit point, and power split between drive, shields and guns.</p><h4>Tips from the table</h4><ul><li>Split power for the fight you are in, not the one you wish you were in.</li><li>The first payment lands on day fifty-six. Trade like the calendar is watching.</li><li>Sell cargo where the margin lives, then hire crew who cover your weak rolls.</li></ul><div class="gd-links"><a class="gd-btn" href="MarigoldCompact3D/play/">Play in your browser</a><span class="gd-soon">Complete Guide in the making</span></div><details class="gd-watch"><summary>Watch: The Marigold Compact 3D: Power Split Under Fire</summary><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/8QU_aJ06PwU?rel=0" title="The Marigold Compact 3D: Power Split Under Fire" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></details></div></article>
+<article class="gd-card" data-tags="tips watch making" data-name="clearance"><img src="img/welcome/clearance.jpg" alt="CLEARANCE screenshot" loading="lazy" width="960" height="540"><div class="gd-body"><span class="gd-badge">Tips and video, guide in the making</span><h3>CLEARANCE</h3><p>Paperwork comedy in Cheerwell, where the right form opens a door and the wrong stamp starts a quest.</p><h4>Tips from the table</h4><ul><li>Read the form before you sign it. The joke and the clue are usually the same line.</li><li>Send the teammate whose skill matches the check, not your favourite character.</li><li>Keep cheer high and paperwork tidy. Cheerwell notices both.</li></ul><div class="gd-links"><a class="gd-btn" href="Clearance/play/">Play in your browser</a><span class="gd-soon">Complete Guide in the making</span></div><details class="gd-watch"><summary>Watch: CLEARANCE: Gameplay Short</summary><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/96b6c-f-DGc?rel=0" title="CLEARANCE: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></details></div></article>
+<article class="gd-card" data-tags="guide tips making" data-name="twelve bells"><img src="img/welcome/ninth-lamp.jpg" alt="Twelve Bells screenshot" loading="lazy" width="960" height="540"><div class="gd-body"><span class="gd-badge">Play guide live, game coming to the site</span><h3>Twelve Bells</h3><p>Heroes, three rings, patrons and Bell Tokens, with a doom clock over both adventures.</p><h4>Tips from the table</h4><ul><li>The doom clock is a budget. Spend turns like they cost something, because they do.</li><li>Bell Tokens are for the moment that matters. Saving every one is its own risk.</li><li>Read your patron before the adventure reads you. Their price shapes your choices.</li></ul><div class="gd-links"><a class="gd-btn alt" href="guides/twelve-bells.html">Read the Play Guide</a></div></div></article>
+<article class="gd-card" data-tags="guide tips watch making" data-name="the ninth lamp"><img src="img/welcome/ninth-lamp.jpg" alt="The Ninth Lamp screenshot" loading="lazy" width="960" height="540"><div class="gd-body"><span class="gd-badge">Walkthrough live, illustrated guide in the making</span><h3>The Ninth Lamp</h3><p>Four travellers on the King&#39;s Road, carrying a brass hand-lamp into a dark that takes memories.</p><h4>Tips from the table</h4><ul><li>Stay in the light circle. Stepping out means fighting blind.</li><li>Lighting a lamp is a channel. Protect the speaker while the words are spoken.</li><li>Check the Journal and Lives pages. Memories kept and lost are the real score.</li></ul><div class="gd-links"><a class="gd-btn" href="NinthLamp/play/">Play in your browser</a><a class="gd-btn alt" href="guides/the-ninth-lamp.html">Read the Walkthrough</a></div><details class="gd-watch"><summary>Watch: The Ninth Lamp: Hold the Light Circle</summary><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/5_mWOXmnIzU?rel=0" title="The Ninth Lamp: Hold the Light Circle" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></details></div></article>
+<article class="gd-card" data-tags="guide tips watch" data-name="the marigold compact"><img src="img/welcome/starfall.jpg" alt="The Marigold Compact screenshot" loading="lazy" width="960" height="540"><div class="gd-body"><span class="gd-badge">Walkthrough live</span><h3>The Marigold Compact</h3><p>A Traveller-style lifepath, a ship share, and a debt with a date on it.</p><h4>Tips from the table</h4><ul><li>Your lifepath is your first build. Terms, favours and skills echo all voyage.</li><li>Cargo margins beat cargo volume. Know your route before you fill the hold.</li><li>Keep one eye on day fifty-six from day one.</li></ul><div class="gd-links"><a class="gd-btn" href="Starfall/play/">Play in your browser</a><a class="gd-btn alt" href="guides/starfall.html">Read the Walkthrough</a></div><details class="gd-watch"><summary>Watch: STARFALL: Gameplay Short</summary><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/SD5JTwdD6LE?rel=0" title="STARFALL: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></details></div></article>
+<article class="gd-card" data-tags="guide tips" data-name="ashfall"><img src="img/welcome/radfall.jpg" alt="Ashfall screenshot" loading="lazy" width="960" height="540"><div class="gd-body"><span class="gd-badge">Walkthrough live</span><h3>Ashfall</h3><p>A story in nine shards. Wake in the sleep-pod, search the locker, and learn what the ash took.</p><h4>Tips from the table</h4><ul><li>Search everything early. A stim, a rope and a humming cylinder all matter later.</li><li>Failed checks change the story, not the ending. Keep walking.</li><li>Water, Rads and towns are one system. Plan the route, not just the day.</li></ul><div class="gd-links"><a class="gd-btn" href="Ashfall/play/">Play in your browser</a><a class="gd-btn alt" href="guides/ashfall.html">Read the Walkthrough</a><a class="gd-btn alt" href="guides/radfall-strategy.html">Radfall Strategy Guide</a></div></div></article>
+<article class="gd-card" data-tags="guide tips watch" data-name="split horizon 2"><img src="img/welcome/split-horizon.jpg" alt="Split Horizon 2 screenshot" loading="lazy" width="960" height="540"><div class="gd-body"><span class="gd-badge">Walkthrough live</span><h3>Split Horizon 2</h3><p>A second-hand cyberdeck in Port Meridian, a run to make, and ICE that bites back.</p><h4>Tips from the table</h4><ul><li>Load programs for the job on the board, not the job you hope appears.</li><li>You owe 1,200 from day one. Pick runs that pay the bill and teach the deck.</li><li>Negotiate before you run. The repair counter is part of the game.</li></ul><div class="gd-links"><a class="gd-btn" href="SplitHorizon/play/">Play in your browser</a><a class="gd-btn alt" href="guides/split-horizon-2.html">Read the Walkthrough</a></div><details class="gd-watch"><summary>Watch: SPLIT HORIZON 2: Gameplay Short</summary><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/9RP8o-6_iJw?rel=0" title="SPLIT HORIZON 2: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></details></div></article>
+<article class="gd-card" data-tags="guide tips watch" data-name="children of the rift"><img src="img/welcome/children-of-the-rift.jpg" alt="Children of the Rift screenshot" loading="lazy" width="960" height="540"><div class="gd-body"><span class="gd-badge">Walkthrough live</span><h3>Children of the Rift</h3><p>Six-scene characters, an Approach every round, the Metasphere, and Elysium Drift.</p><h4>Tips from the table</h4><ul><li>Choose the crew whose scenes you want to live with. Character is a mechanic here.</li><li>Pick an Approach each round with intent. Drifting is a decision too.</li><li>Factions remember. Vaults are easier with friends than with firepower.</li></ul><div class="gd-links"><a class="gd-btn" href="Phoenix/play/">Play in your browser</a><a class="gd-btn alt" href="guides/children-of-the-rift.html">Read the Walkthrough</a><a class="gd-btn alt" href="guides/children-of-the-rift-strategy.html">Strategy Guide</a></div><details class="gd-watch"><summary>Watch: Children of the Rift: Gameplay Short</summary><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/6oJwqmnriTk?rel=0" title="Children of the Rift: Gameplay Short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></details></div></article>
+<article class="gd-card" data-tags="guide tips watch" data-name="altered horizon"><img src="img/welcome/altered-horizon.jpg" alt="Altered Horizon screenshot" loading="lazy" width="960" height="540"><div class="gd-body"><span class="gd-badge">Player guide live</span><h3>Altered Horizon</h3><p>Three watches a night in Port Halloran: Dusk, Deep and Grey pre-dawn, each with its own mood.</p><h4>Tips from the table</h4><ul><li>Work three-beat jobs and cross the Transit Gate before Heat catches your name.</li><li>Collect echoes with a plan. Every restore keeps a copy somewhere.</li><li>Match the watch to the work. Dusk, Deep and Grey reward different runners.</li></ul><div class="gd-links"><a class="gd-btn" href="AlteredHorizon/play/">Play in your browser</a><a class="gd-btn alt" href="guides/altered-horizon.html">Read the Player Guide</a><a class="gd-btn alt" href="guides/altered-horizon-teach.html">Printable teach sheet</a></div><details class="gd-watch"><summary>Watch: Altered Horizon: Three Beats Before Heat Rises</summary><div class="yt"><iframe loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/clxApgptLhM?rel=0" title="Altered Horizon: Three Beats Before Heat Rises" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div></details></div></article></div>
+<p class="gd-note">Still to come on this shelf: Complete Guides for Radfall 3D, The Marigold Compact 3D and CLEARANCE, then the card games as they reach the site. Tell us on the <a href="https://www.facebook.com/profile.php?id=61595307497460">Simulacrum Studios Facebook Page</a> which game needs its guide next, and what tripped you up in your first game. That question becomes the next tip.</p>
+</section>
+<script>
+(function(){var cards=[].slice.call(document.querySelectorAll(".gd-card")),btns=[].slice.call(document.querySelectorAll("[data-gd-filter]")),q=document.getElementById("gd-search"),f="all";
+function run(){var s=(q.value||"").toLowerCase();cards.forEach(function(c){c.style.display=((f==="all"||c.dataset.tags.indexOf(f)>-1)&&c.dataset.name.indexOf(s)>-1)?"":"none";});}
+btns.forEach(function(b){b.addEventListener("click",function(){f=b.dataset.gdFilter;btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});run();});});
+q.addEventListener("input",run);})();
+</script>
 </div>
 
 <!-- ==================== 3. CINEMA (THEATRE & FILM-REEL FRAMES) ==================== -->
@@ -535,76 +210,8 @@
   <h2 class="row">The bookshelf</h2>
   <p class="shelf-note">Comics, short stories and adventures to run at your own table, from the worlds of our games. Tap a cover to read; on a phone, swipe along a shelf.</p>
 
-    <section id="read-guides" aria-labelledby="guides-shelf-title">
-      <h2 class="row" id="guides-shelf-title">Player&#39;s Guides &amp; Table Sheets</h2>
-      <p class="shelf-note">Complete illustrated guides, first-game walkthroughs, and two-page printable desk sheets. Open on a phone at the table or print on US Letter paper.</p>
-
-      <div class="guides-grid">
-        <article class="frame-gamebox" style="--c:#b84a27">
-          <div class="gb-top"></div>
-          <div class="gb-thumb">
-            <img src="img/welcome/radfall-cards.jpg" alt="RADFALL: the Card Game Arena home screen" loading="lazy" width="960" height="540">
-          </div>
-          <div class="gb-body">
-            <h3>RADFALL: the Card Game</h3>
-            <div class="gb-tag">Player&#39;s Guide &middot; 2-Page Sheet</div>
-            <p>Turn-by-turn first game, full rules, all eight factions, ten pairs, strategy, story mode, and a one-page crib sheet.</p>
-            <div class="guide-tile-links">
-              <a class="btn-lair" href="guides/radfall-guide.html">Read the Complete Guide</a>
-              <a class="btn-lair btn-secondary" href="guides/card-library.html">Card Library, 520 cards</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="frame-gamebox" style="--c:#e0b15a">
-          <div class="gb-top"></div>
-          <div class="gb-thumb">
-            <img src="img/welcome/grindline.jpg" alt="Crosstown at morning in GRINDLINE" loading="lazy" width="960" height="540">
-          </div>
-          <div class="gb-body">
-            <h3>GRINDLINE</h3>
-            <div class="gb-tag">Player&#39;s Guide &middot; 2-Page Sheet</div>
-            <p>First-week walkthrough, hours and Burnout rules, four meters and five win paths, rivals, homes, stock market, and act-by-act strategy.</p>
-            <div class="guide-tile-links">
-              <a class="btn-lair" href="guides/grindline.html">Read Player&#39;s Guide</a>
-              <a class="btn-lair btn-secondary" href="guides/grindline-teach.html">2-Page Printable Sheet</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="frame-gamebox" style="--c:#2c6e71">
-          <div class="gb-top"></div>
-          <div class="gb-thumb">
-            <img src="img/welcome/altered-horizon.jpg" alt="Altered Horizon gate platform in fog" loading="lazy" width="960" height="540">
-          </div>
-          <div class="gb-body">
-            <h3>Altered Horizon</h3>
-            <div class="gb-tag">Player&#39;s Guide &middot; 2-Page Sheet</div>
-            <p>First-night walkthrough, transparent d20 checks, Heat and clinic restores, eight Powers, five Carriers, Lattice runs, and builds.</p>
-            <div class="guide-tile-links">
-              <a class="btn-lair" href="guides/altered-horizon.html">Read Player&#39;s Guide</a>
-              <a class="btn-lair btn-secondary" href="guides/altered-horizon-teach.html">2-Page Printable Sheet</a>
-            </div>
-          </div>
-        </article>
-        <article class="frame-gamebox" style="--c:#c9a227">
-          <div class="gb-top"></div>
-          <div class="gb-thumb">
-            <img src="img/welcome/ninth-lamp.jpg" alt="Twelve Bells play guide" loading="lazy" width="960" height="540">
-          </div>
-          <div class="gb-body">
-            <h3>Twelve Bells</h3>
-            <div class="gb-tag">Official Play Guide &middot; Illustrated</div>
-            <p>Heroes, the three rings, patrons and Bell Tokens, combat, the doom clock, both adventures, and ten tips from the table.</p>
-            <div class="guide-tile-links">
-              <a class="btn-lair" href="guides/twelve-bells.html">Read Play Guide</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-  <h3 class="shelf-h">Comics</h3>
+    <section id="read-guides"><h2 class="row">Player Guides</h2><p class="shelf-note">Guides, tips, tricks and how-to-play video now live in their own tab. <a href="#guides">Open the Guides tab</a>.</p></section>
+<h3 class="shelf-h">Comics</h3>
   <div class="shelf">
     <a class="frame-book" href="comics/radfall-frequency.html"><img loading="lazy" width="152" height="214" src="covers/comic-radfall-frequency.jpg" alt="Cover: The Frequency"><b>The Frequency</b><span>Radfall &middot; 3 issues, 39 pages &middot; new</span></a>
     <a class="frame-book" href="comics/ninthlamp-twelfth.html"><img loading="lazy" width="152" height="214" src="covers/comic-ninthlamp-twelfth.jpg" alt="Cover: The Twelfth Before Dawn"><b>The Twelfth Before Dawn</b><span>The Ninth Lamp &middot; 3 issues, 39 pages &middot; new</span></a>
@@ -736,50 +343,6 @@
         <p>How a game about a forty-hour week got full-art cards, table standees and a town painted like a storybook.</p>
         <a class="btn-lair" href="articles/grindline-art/">Read the article &rarr;</a>
       </div>
-    </article>
-  </div>
-
-  <h2 class="row">Walkthrough &amp; strategy guides</h2>
-  <div class="shelf-grid">
-    <article class="frame-gamebox" style="--c:#ffd27a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/ninth-lamp.jpg" alt="The Ninth Lamp walkthrough guide" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body"><h4>The Ninth Lamp</h4><div class="gb-tag">Walkthrough &middot; PC screenshots</div><p>Step-by-step walkthrough across the King's Road with PC screenshots.</p><div class="gb-actions"><a class="btn-lair" href="guides/the-ninth-lamp.html">Read Guide &rarr;</a></div></div>
-    </article>
-    <article class="frame-gamebox" style="--c:#6effa5">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/children-of-the-rift.jpg" alt="Children of the Rift walkthrough guide" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body"><h4>Children of the Rift</h4><div class="gb-tag">Walkthrough &middot; PC screenshots</div><p>The prelude and Elysium Drift, Act 1, checked step by step with screenshots.</p><div class="gb-actions"><a class="btn-lair" href="guides/children-of-the-rift.html">Read Guide &rarr;</a></div></div>
-    </article>
-    <article class="frame-gamebox" style="--c:#e0b15a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/starfall.jpg" alt="Starfall walkthrough guide" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body"><h4>Starfall</h4><div class="gb-tag">Walkthrough guide</div><p>First voyage walkthrough: routes, cargo margins, and paying the Trust.</p><div class="gb-actions"><a class="btn-lair" href="guides/starfall.html">Read Guide &rarr;</a></div></div>
-    </article>
-    <article class="frame-gamebox" style="--c:#e2632a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/radfall.jpg" alt="Ashfall walkthrough guide" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body"><h4>Ashfall</h4><div class="gb-tag">Walkthrough guide</div><p>Surviving your first days out of the shelter, across the ash and glass.</p><div class="gb-actions"><a class="btn-lair" href="guides/ashfall.html">Read Guide &rarr;</a></div></div>
-    </article>
-    <article class="frame-gamebox" style="--c:#6fd4e8">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/split-horizon.jpg" alt="Split Horizon 2 walkthrough guide" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body"><h4>Split Horizon 2</h4><div class="gb-tag">Walkthrough guide</div><p>Deck builds, ICE breaks, and surviving Port Meridian's Lattice.</p><div class="gb-actions"><a class="btn-lair" href="guides/split-horizon-2.html">Read Guide &rarr;</a></div></div>
-    </article>
-    <article class="frame-gamebox" style="--c:#e2632a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/radfall.jpg" alt="Radfall strategy guide" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body"><h4>Radfall Strategy Guide</h4><div class="gb-tag">Strategy &middot; by Coro, spot-checked</div><p>The complete wasteland strategy guide: water, Rads, mutations, and towns.</p><div class="gb-actions"><a class="btn-lair" href="guides/radfall-strategy.html">Read Strategy &rarr;</a></div></div>
-    </article>
-    <article class="frame-gamebox" style="--c:#e0b15a">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/starfall.jpg" alt="Starfall strategy guide" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body"><h4>Starfall Strategy Guide</h4><div class="gb-tag">Strategy &middot; by Coro, spot-checked</div><p>The complete Tailings strategy guide: trade loops, ship upgrades, and fights.</p><div class="gb-actions"><a class="btn-lair" href="guides/starfall-strategy.html">Read Strategy &rarr;</a></div></div>
-    </article>
-    <article class="frame-gamebox" style="--c:#6effa5">
-      <div class="gb-top"></div>
-      <div class="gb-thumb"><img src="img/welcome/children-of-the-rift.jpg" alt="Children of the Rift strategy guide" loading="lazy" width="960" height="540"></div>
-      <div class="gb-body"><h4>Children of the Rift Strategy</h4><div class="gb-tag">Strategy &middot; by Coro, spot-checked</div><p>The complete Elysium Drift strategy guide: factions, Approaches, and vaults.</p><div class="gb-actions"><a class="btn-lair" href="guides/children-of-the-rift-strategy.html">Read Strategy &rarr;</a></div></div>
     </article>
   </div>
 
