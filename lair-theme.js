@@ -1,18 +1,18 @@
-/* The Dragon Lair: holiday trimmings (Webs, GEM-355; Prism art and date switch added by Webz, GEM-377, 2026-12-21).
-   Holiday trimmings default ON Dec 1 - Jan 6; visitor toggle persisted in localStorage.
+/* The Dragon Lair: New Year trimmings (Muse, 2026-12-28, on Michael word; holiday original by Webs/Webz).
+   New Year trimmings default ON Dec 28 - Jan 6; Christmas garland, wreath, holly, stockings and tree retired. visitor toggle persisted in localStorage.
    Never covers text/buttons; respects prefers-reduced-motion. */
 (function () {
   "use strict";
-  var d = document, b = d.body, KEY = "dragonlair:holiday";
+  var d = document, b = d.body, KEY = "dragonlair:newyear";
   var now = new Date(), m = now.getMonth(), day = now.getDate();
-  var inSeason = (m === 11) || (m === 0 && day <= 6);
+  var inSeason = (m === 11 && day >= 28) || (m === 0 && day <= 6);
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   var on = saved ? (saved === "on") : inSeason;
 
   var header = d.querySelector("header.lair-head");   // the shop front has one; reader pages do not
-  // Date switch (GEM-377): outside Dec 1 - Jan 6 nothing below runs, whatever a visitor saved earlier.
-  if (!inSeason) { b.classList.remove("holiday"); return; }
+  // Date switch (GEM-377): outside Dec 28 - Jan 6 nothing below runs, whatever a visitor saved earlier.
+  if (!inSeason) { b.classList.remove("newyear"); return; }
 
   // Prism's painted trimmings (GEM-354), found next to this script so sub-pages can share it.
   var ART = (d.currentScript && d.currentScript.src ? d.currentScript.src.replace(/[^\/]*$/, "") : "") + "art/storefront/";
@@ -24,18 +24,11 @@
     return im;
   }
 
-  var g = d.createElement("div");
-  g.className = "hol hol-garland";
-  g.setAttribute("aria-hidden", "true");
-  g.style.backgroundImage = "url(" + ART + "hol_garland.png)";
-  if (header) header.insertBefore(g, header.firstChild);
 
-  var crest = d.querySelector(".lair-crest-wrap");
-  if (crest) pic("hol_wreath.png", "hol-wreath", 400, 400, crest, crest.firstChild);
 
   var greet = d.createElement("div");
   greet.className = "hol hol-greet";
-  greet.textContent = "Happy holidays from the Lair";
+  greet.textContent = "Happy New Year from the Lair";
   if (header) header.appendChild(greet);
 
   var btn = d.createElement("button");
@@ -44,15 +37,9 @@
   var foot = d.querySelector("footer");
   (header || foot || b).appendChild(btn);
 
-  // Holly on the vellum scroll (Welcome tab, article and story pages)
-  var wl = d.querySelector(".wl, .page");
-  if (wl) pic("hol_holly.png", "hol-holly", 240, 180, wl);
 
-  // Stockings above the footer; the tree stands in the right margin on wide screens only
-  if (foot) pic("hol_stocking_row.png", "hol-stockings", 1000, 250, foot, foot.firstChild);
-  pic("hol_tree.png", "hol-tree", 360, 540, b);
 
-  // Gentle snowfall canvas (paused when tab is hidden, disabled under prefers-reduced-motion)
+  // Gentle gold sparks canvas (paused when tab is hidden, disabled under prefers-reduced-motion)
   var cv = null, raf = 0, flakes = [];
   function snow(start) {
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -79,7 +66,7 @@
       if (!cv) return;
       if (!d.hidden) {
         c.clearRect(0, 0, W, H);
-        c.fillStyle = "rgba(255,255,255,0.72)";
+        c.fillStyle = "rgba(240,200,110,0.75)";
         for (var j = 0; j < flakes.length; j++) {
           var f = flakes[j];
           f.y += f.v;
@@ -95,8 +82,8 @@
   }
 
   function apply() {
-    b.classList.toggle("holiday", on);
-    btn.textContent = on ? "Holiday trimmings: on" : "Holiday trimmings: off";
+    b.classList.toggle("newyear", on);
+    btn.textContent = on ? "New Year trimmings: on" : "New Year trimmings: off";
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     snow(on);
   }

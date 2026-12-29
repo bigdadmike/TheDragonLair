@@ -1,7 +1,7 @@
 /* The Dragon Lair — Unified Storefront Theme (Webs, GEM-355, 2026-12-21)
    Stone-and-ember lair, brass shop-sign tabs, vellum scroll Welcome,
    6 semantic item frames (gamebox, cinema, book, tool, crate, noticeboard),
-   holiday trimmings under body.holiday, and 400px phone-first layout.
+   holiday trimmings under body.newyear, and 400px phone-first layout.
    Prism GEM-354 final art drops into art/storefront/ by exact filename. */
 
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap");
@@ -852,7 +852,7 @@ h2.row:after {
 .banner-foot .bf-copy { margin-top: 4px; }
 .banner-foot .bf-note { margin-top: 4px; font-size: 13px; opacity: 0.88; }
 
-/* ==================== HOLIDAY TRIMMINGS (body.holiday) ==================== */
+/* ==================== NEW YEAR TRIMMINGS (body.newyear) ==================== */
 .hol-toggle {
   font-family: "Cinzel", Georgia, serif;
   font-size: 12px;
@@ -869,7 +869,7 @@ h2.row:after {
 .hol-toggle:hover { border-color: var(--gold2); color: #fff; }
 
 .hol { display: none; }
-body.holiday .hol { display: block; }
+body.newyear .hol { display: block; }
 
 .hol-garland {
   width: 100%;
@@ -887,15 +887,15 @@ body.holiday .hol { display: block; }
   margin-top: 8px;
 }
 .hol-greet:before, .hol-greet:after {
-  content: "\2744";
+  content: "\2726";
   color: #cfe6ff;
   margin: 0 10px;
 }
 
-body.holiday .tabs button[aria-selected="true"] {
+body.newyear .tabs button[aria-selected="true"] {
   box-shadow: 0 0 18px rgba(224,177,90,0.45), 0 3px 0 rgba(0,0,0,0.55), inset 0 -3px 0 var(--berry);
 }
-body.holiday .wl:before, body.holiday .wl:after {
+body.newyear .wl:before, body.newyear .wl:after {
   box-shadow: 0 6px 12px -4px rgba(0,0,0,0.7), inset 0 -2px 3px rgba(0,0,0,0.35), 0 0 0 3px var(--pine), 0 0 0 4px var(--berry);
 }
 
@@ -1019,7 +1019,7 @@ body.has-lair-bg:before { opacity: 0.35; }
 }
 .wl:before, .page:before { top: -24px; }
 .wl:after, .page:after { bottom: -24px; }
-body.holiday .wl:before, body.holiday .wl:after { box-shadow: none; }
+body.newyear .wl:before, body.newyear .wl:after { box-shadow: none; }
 @media (max-width: 980px) {
   .wl:before, .wl:after, .page:before, .page:after { left: -9px; right: -9px; height: 34px; }
   .wl:before, .page:before { top: -18px; }
@@ -1062,7 +1062,7 @@ body.holiday .wl:before, body.holiday .wl:after { box-shadow: none; }
 /* Thumbnails always fill their frame */
 .gb-thumb img, .tool-thumb img, .crate-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* Holiday trimmings, painted (all under body.holiday; lair-theme.js adds none of it after Jan 6) */
+/* Holiday trimmings, painted (all under body.newyear; lair-theme.js adds none of it after Jan 6) */
 .hol-garland {
   height: clamp(40px, 9vw, 96px);
   max-height: none;
@@ -1083,8 +1083,8 @@ img.hol-wreath {
   pointer-events: none;
   filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6));
 }
-body.holiday .lair-crest-wrap { margin: 30px auto 34px; }
-body.holiday .lair-crest { width: 92px; height: 92px; margin: 10px; }
+body.newyear .lair-crest-wrap { margin: 30px auto 34px; }
+body.newyear .lair-crest { width: 92px; height: 92px; margin: 10px; }
 img.hol-holly {
   position: absolute;
   left: clamp(-10px, 1vw, 10px);
@@ -1103,7 +1103,7 @@ img.hol-stockings {
 }
 img.hol-tree { display: none !important; }
 @media (min-width: 1500px) {
-  body.holiday img.hol-tree {
+  body.newyear img.hol-tree {
     display: block !important;
     position: fixed;
     right: max(12px, calc((100vw - 1120px) / 2 - 190px));
@@ -1118,8 +1118,8 @@ img.hol-tree { display: none !important; }
 @media (max-width: 560px) {
   img.hol-holly { width: 62px; top: 6px; left: -4px; }
   img.hol-wreath { width: 150px; height: 150px; }
-  body.holiday .lair-crest { width: 78px; height: 78px; margin: 17px; }
-  body.holiday .lair-crest-wrap { margin: 20px auto 22px; }
+  body.newyear .lair-crest { width: 78px; height: 78px; margin: 17px; }
+  body.newyear .lair-crest-wrap { margin: 20px auto 22px; }
   .wl-seal { width: 62px; height: 62px; }
 }
 
@@ -1154,20 +1154,24 @@ img.hol-tree { display: none !important; }
 .wn-item span { font-size: 16.5px; line-height: 1.4; color: var(--ink); flex: 1; }
 .wn-item em { font-style: normal; font-family: "Cinzel", Georgia, serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
 a.hol-banner { display: none; }
-body.holiday a.hol-banner {
+body.newyear a.hol-banner {
   display: grid; grid-template-columns: minmax(120px, 240px) 1fr auto; align-items: center; gap: 16px;
   margin: 0 0 24px; padding: 10px 16px 10px 10px;
   text-decoration: none; color: var(--ink);
-  background: linear-gradient(90deg, #1f3d2b, #23180f 70%);
+  background: linear-gradient(90deg, #141c40, #23180f 70%);
   border: 1px solid var(--brass); border-radius: 6px;
-  box-shadow: 0 0 0 3px rgba(31,91,58,0.55), 0 12px 24px -12px rgba(0,0,0,0.85);
+  box-shadow: 0 0 0 3px rgba(224,177,90,0.45), 0 12px 24px -12px rgba(0,0,0,0.85);
 }
 a.hol-banner img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 4px solid #fbf4dd; display: block; }
 a.hol-banner span { font-size: 17px; line-height: 1.4; }
 a.hol-banner span b { display: block; font-family: "Cinzel", Georgia, serif; font-size: clamp(15px, 2.4vw, 19px); color: var(--gold2); margin-bottom: 3px; }
 a.hol-banner em { font-style: normal; font-family: "Cinzel", Georgia, serif; font-weight: 800; font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #241406; background: linear-gradient(180deg, var(--gold2), var(--gold) 65%, #b88735); border: 1px solid #6b4c18; border-radius: 4px 4px 10px 10px; padding: 10px 14px; white-space: nowrap; }
 @media (max-width: 640px) {
-  body.holiday a.hol-banner { grid-template-columns: 1fr; padding: 10px; text-align: center; }
+  body.newyear a.hol-banner { grid-template-columns: 1fr; padding: 10px; text-align: center; }
   a.hol-banner em { justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { .wn-item { transition: none; } }
+
+/* New Year welcome note */
+.wl-newyear{border-left:4px solid var(--gold);padding-left:14px}
+body.newyear .hol-greet{color:var(--gold2)}
