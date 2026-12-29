@@ -1,0 +1,7 @@
+body{margin:0;background:#14100d;color:#f3e9d2;font-family:Georgia,serif;line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+a{color:#e8b34b} h1{line-height:1.15;margin:.2em 0} .meta{color:#c9b48a;font-size:.95em}
+.hero{width:100%;border-radius:12px;border:1px solid #5a4632;margin:18px 0}
+.card{background:#1c1511;border:1px solid #5a4632;border-radius:12px;padding:18px;margin:18px 0}
+.card img{width:100%;border-radius:8px} .btn{display:inline-block;background:#7a4a1f;color:#fff;padding:9px 16px;border-radius:8px;text-decoration:none}
+figure{margin:20px 0} figcaption{color:#c9b48a;font-size:.9em;text-align:center}
