@@ -17,6 +17,43 @@ sys.argv = [os.path.join(HERE, 'view', 'play.py')]
 import pygame
 import websave
 
+try:
+    import wave                              # the Arena table's sound file asks for it; a browser's Python has none
+except ImportError:
+    import struct, types
+
+    class _WavOut(object):
+        """The little of `wave` the game uses: one PCM file written into a buffer."""
+        def __init__(self, f):
+            self.f, self.ch, self.width, self.rate, self.data = f, 1, 2, 22050, bytearray()
+
+        def setnchannels(self, n): self.ch = n
+        def setsampwidth(self, n): self.width = n
+        def setframerate(self, n): self.rate = int(n)
+        def writeframes(self, b): self.data.extend(b)
+        writeframesraw = writeframes
+
+        def close(self):
+            if self.f is None:
+                return
+            n, f = len(self.data), self.f
+            f.write(b'RIFF' + struct.pack('<I', 36 + n) + b'WAVEfmt ' + struct.pack(
+                '<IHHIIHH', 16, 1, self.ch, self.rate, self.rate * self.ch * self.width, self.ch * self.width, self.width * 8)
+                + b'data' + struct.pack('<I', n) + bytes(self.data))
+            self.f = None
+
+        def __enter__(self): return self
+        def __exit__(self, *a): self.close()
+
+    def _wav_open(f, mode='wb'):
+        if 'w' not in mode:
+            raise OSError('this page can only write sound files')
+        return _WavOut(open(f, 'wb') if isinstance(f, str) else f)
+
+    wave = types.ModuleType('wave')
+    wave.open, wave.Error = _wav_open, OSError
+    sys.modules['wave'] = wave
+
 SIZE = (1920, 1080)                          # the Arena table's own size, so it is drawn once and not scaled again
 KEY = 'radfallcards'
 DECKS = os.path.join(HERE, 'radfall', 'data', 'decks')
@@ -268,12 +305,19 @@ async def main():
     pygame.display.set_mode(SIZE)
     notice(['RADFALL: the Card Game', 'Setting the table...'])
     await asyncio.sleep(0)
-    import play as V
-    import table2 as T2
-    V.first_size = lambda: SIZE
-    T2.fit_window_size = lambda *a, **k: SIZE
-    yielding(V, V.App, 'self.clock.tick(')
-    yielding(T2, T2.Table2App, 'while not self.switch:')
+    try:
+        import play as V
+        import table2 as T2
+        V.first_size = lambda: SIZE
+        T2.fit_window_size = lambda *a, **k: SIZE
+        yielding(V, V.App, 'self.clock.tick(')
+        yielding(T2, T2.Table2App, 'while not self.switch:')
+    except Exception as e:
+        traceback.print_exc()
+        notice(['The game could not start in this browser. It is our fault, not yours.',
+                '%s: %s' % (type(e).__name__, str(e)[:70]), 'Please tell us: mtkinsac@gmail.com'])
+        while True:
+            await asyncio.sleep(1)
     arena = websave.get(KEY + ':table') != 'old'
     trips = 0
     print('RADFALL cards on a page: %d kept files brought back; the %s table opens' % (back, 'Arena' if arena else 'old'))
