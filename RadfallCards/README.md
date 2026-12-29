@@ -8,8 +8,8 @@ Engine, tables and tests: NetRunner (GEM-343) to 0.4.14, Duet from 0.4.15.
 2. Double-click **Install-Game.cmd** once. It finds a Python that can draw the window, and puts **RADFALL the Card Game** on your Desktop and in Start.
 3. Double-click the shortcut. The welcome asks how hard, who rolls the dice, and which Citadels.
 
-- **The table:** the shortcut opens the table the game has always had (0.4.42.1). The new Arena-style table is not finished yet; to look at it, double-click **Play-RadfallCards-Arena.cmd**.
-- **Old window table:** click a glowing card or a line on the right. Hover any card to read it. F1 is the three-minute how-to.
+- **Two tables, one game.** The shortcut opens the old table: click a glowing card or a line on the right, hover any card to read it, F1 is the three-minute how-to.
+- **The Arena table:** press **The Arena table** on the welcome, or double-click **Play-RadfallCards-Arena.cmd**. Play a card, a person or the one big button. **Change the way you play** has the way back. Your kept game, your story, your decks and your wall are the same on both.
 - **Two players, one screen:** tick it on the welcome. The screen hides between seats.
 - **The story:** seven Chiefs on one road, with side stories, jobs and three endings. Pick it on the welcome (on the text table, `s` at the rival question, or `--story`).
 - **No mouse?** Arrows, Enter, Space and 1 to 9 work every screen.

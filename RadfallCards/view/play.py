@@ -1214,7 +1214,7 @@ class App:
         self.button((220, H - 44, 200, 34), "Build your own deck", ("builder",), font="s")
         self.button((430, H - 44, 210, 34), "New here? Your first game", ("first",), on=not p["diff"] and self.waiting is None, font="s")
         self.button((650, H - 44, 100, 34), "The wall", ("wall",), font="s")
-        self.text("Arrows and Enter work too.", (762, H - 35), "s", DIM, 206)
+        self.button((760, H - 44, 130, 34), "The Arena table", ("other_table",), font="s")
         d = self.waiting
         if d is not None:
             who = "%s v %s" % tuple(d["names"])
@@ -2470,6 +2470,8 @@ class App:
             self.resume()
         elif action[0] == "wall":
             self.wall, self.stage = WALL.load(), "wall"
+        elif action[0] == "other_table":
+            self.switch = True
         elif action[0] == "builder":
             self.open_builder()
         elif action[0] == "pick":
@@ -2579,8 +2581,10 @@ class App:
             words = X.why_still(self.g, self.g.pending["pid"], pm) if pm is not None and self.g.p[self.g.pending["pid"]].human else ""
             self.tip = (len(self.g.log), self.g.pending, words) if words else None
 
+    switch = False                                           # the player asked for the other table
+
     def loop(self):
-        while True:
+        while not self.switch:
             for ev in pygame.event.get():
                 if ev.type == pygame.QUIT:
                     if self.stage == "table" and self.g is not None and not self.g.over and not self.ask_quit and not self.kept:
@@ -2620,6 +2624,8 @@ class App:
                             self.help = self.recap = False
                         elif self.ask_quit:
                             self.ask_quit = False
+                        elif self.stage == "table" and self.sub is not None:
+                            self.sub = None                  # an open list closes first; only then does Esc mean the game
                         elif self.stage == "table" and self.g is not None and not self.g.over:
                             self.ask_quit = True             # a slip of the key must not throw the game away
                         elif self.stage in ("table", "builder", "story", "wall"):
@@ -2991,12 +2997,21 @@ def stopped(app):
 
 
 def main():
-    # 0.4.42.1: the old table is the table again until the Arena table (view/table2.py) is whole. The Arena table opens
-    # with --arena (Play-RadfallCards-Arena.cmd); --table2 still means the same. --classic is still taken and changes nothing.
+    # The old table opens unless the Arena table is asked for (Doc, Dec 28 2026): --arena (or --table2), which is what
+    # Play-RadfallCards-Arena.cmd does. Each table has a button for the other.
     arena = ("--arena" in sys.argv or "--table2" in sys.argv) and "--classic" not in sys.argv
-    if arena:
-        import table2
-        return table2.main()
+    while True:
+        if arena:
+            import table2
+            out = table2.main()
+        else:
+            out = old_table()
+        if out != "switch":
+            return out
+        arena = not arena
+
+
+def old_table():
     app = App()
     if SHOTS:
         shots(app, SHOTS)
@@ -3008,7 +3023,7 @@ def main():
         pygame.quit()
         return 3                                             # Play-RadfallCards.cmd: the window did open, so don't switch to the text table
     pygame.quit()
-    return 0
+    return "switch" if app.switch else 0
 
 
 if __name__ == "__main__":

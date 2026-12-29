@@ -1,5 +1,37 @@
 # RADFALL: the Card Game: changes
 
+## 0.4.44 (12-28, Duet): the Arena table is whole, and the old table opens first
+
+Built on `0.4.42-arena-artwave4` (12-26, Anvil), with the battlefield mend from 0.4.43. The rules, Gandor's cards (v0.4.11), the eight decks, the ten pairs and every file in `radfall/` are the same, so a game or a story kept in 0.4.22 to 0.4.42 opens. The 520 paintings, with Crystal's seven repaints and CREDITS.txt if they are in, come from the full copy this goes on: 0.4.42, 0.4.42.1 or 0.4.42.2.
+Files with text a player reads that changed: README.md, view/play.py, view/table2.py, view/table2_home.py, the three Play files.
+Tests: `python -m unittest discover -s tests`. Last line: Ran 578 tests, OK.
+
+**Which table opens (Doc, 12-28).** `Play-RadfallCards.cmd` and the desktop icon open the old table. The Arena table is one press away: "The Arena table" on the welcome, or `Play-RadfallCards-Arena.cmd`. "Play on the old table" in the Arena's "Change the way you play" goes back. Both tables keep the same games, story, wall and decks. `--arena` and `--table2` open the Arena, `--classic` the old one.
+
+**Mended on the Arena table** (Bosun's Windows run, Codez' reading and a check by hand of 0.4.42):
+
+1. **Every legal move has something to press.** Several had no button at all: who a loose Gear goes to, using a Site, some choices from the deck, lists longer than the box. In 24 whole games, each question was checked against what a press can reach: none is missing. A long list has pages.
+2. **The story works in it.** Its pages came up black. They fill the window now, and "Go on" takes you to the page or the fight you left.
+3. **Play no longer throws away the game you left.** It waits on the home page, and a new deal asks first.
+4. **No made-up numbers.** The jobs and caps on the home page were samples. What stands there now is your story, your wall, your last deck.
+5. **Each people has its own ground.** The battlefields never showed (`"group"`, not `"id"`, in `_faction_id`: Codez' find in 0.4.43).
+6. **The log and the help keep inside their frames**, and so do the long words on a card, a tile and the end page.
+7. **A crowd fits.** Nineteen on one side ran off both edges. Up to nine stand in one row. Above that the fighters stand in front, with Gear and Outposts low behind them.
+
+**New on its home page:** the difficulty, your own dice or the game's, the rival you want, two players at one screen, the ten pairs, the deck builder, the wall with what you're nearest to, and your first game.
+
+**From two games by hand on it, and the story:**
+
+- Wenna's tips for a first game spoke of a list and a green edge that only the old table has. They speak of this one now.
+- With five attackers coming, nothing said which one the table was asking about. Now it does: "Block this one? It hits for 5".
+- The big card's note lay over the sum of the fight just as you picked somebody. It stands beside the card.
+- Gear that's Seized or rusting says so on its bearer, in red.
+- The deck you've just built is the one Play deals.
+- Esc closes an open list before it asks about leaving the game. On the old table too.
+- Pale words on the home page have something dark behind them.
+
+Known and left: a Windows run hasn't been done on this build. Sound was checked only for starting, not by ear.
+
 ## 0.4.42.2 (12-28): seven pictures painted again, and a credits file
 
 - New pictures for `rf_vault_030` The Long Walk Out, `rf_vault_013` Combat Exosuit, `rf_neutral_006` Hatch Guardian, `rf_spire_001` Archivist Idony, `rf_road_010` Toll Breaker, `rf_road_025` Glass Road Racer and `rf_hollow_013` Well-Rope Twins, each 360 by 270 like the rest. Still 520 of 520.

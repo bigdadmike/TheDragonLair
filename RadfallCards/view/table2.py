@@ -81,6 +81,8 @@ FREE_PILL = (236, 194, 84)
 NEW_PILL = (128, 214, 206)
 USE_PILL = (124, 218, 226)
 
+CIT_WORDS = {"chief": "Chief", "lieutenant": "Lieut.", "warden": "Warden", "kit": "Kit", "rig": "Rig", "banner": "Banner", "icon": "Icon", "gate": "Gate", "well": "Well"}
+
 NUM_KW_RE = re.compile(r"^([A-Za-z][A-Za-z -]*?)\s+(\d+)$")
 
 
@@ -214,6 +216,11 @@ def _draw_gradient_button(surf, rect, top_col, bot_col, border_col, radius=10):
     pygame.draw.rect(surf, border_col, r, 2, border_radius=radius)
 
 
+SAID_HERE = (("read the lines under the list before you send them", "read this note before you send them"),
+             ("Each line says who would fall if you block that way.", "Point at anybody with a bright blue edge to see who would fall if they block."),
+             ("the cards with a green edge", "the cards with a bright blue edge"))
+
+
 class Table2App(V.App):
     """Arena-style 1920x1080 table + home screen inheriting all modes & rules wiring from play.App."""
 
@@ -229,8 +236,8 @@ class Table2App(V.App):
             self.win = pygame.display.set_mode(target_size, 0)
         self.canvas = pygame.Surface((TW, TH))
         self.f2 = {
-            "xs": pygame.font.Font(None, 20),
-            "s": pygame.font.Font(None, 24),
+            "xs": pygame.font.Font(None, 22),
+            "s": pygame.font.Font(None, 25),
             "m": pygame.font.Font(None, 30),
             "l": pygame.font.Font(None, 42),
             "xl": pygame.font.Font(None, 54),
@@ -244,8 +251,10 @@ class Table2App(V.App):
             cards=self.cards,
             factions=self.fac,
             decks=self.decks,
+            pairs=self.pairs,
             fx=self.fx,
         )
+        self._home_key = None                                # what the home was last told
         self.fx.play_music("title")
         self._fx_life = {}
         self._fx_uids = set()
@@ -265,6 +274,11 @@ class Table2App(V.App):
         self.t2_hover_spot = None
         self.t2_hover_rect = None
         self.t2_log_scroll = 0
+        self.t2_note_y = 742                                 # where the note beside the button begins
+        self.t2_page, self.t2_page_of = 0, None              # which page of a long list, and whose
+        self.t2_box = None                                   # the choice box, while one is open
+        self._late = []                                      # small notes drawn over everything else
+        self.switch = False                                  # the player asked for the old table
 
     def _f2(self, name):
         return self.f2.get(name, self.f2["s"])
@@ -342,7 +356,7 @@ class Table2App(V.App):
         fids = pl.deckinfo.get("factions") or [pl.deckinfo.get("faction")]
         for f in fids:
             if f in self.fac:
-                return self.fac[f].get("id")
+                return self.fac[f].get("group")            # "id" is no key of a faction, so none of the eight battlefields ever showed (Bosun, on Windows)
         return None
 
     def _primary_col(self, pl):
@@ -389,23 +403,33 @@ class Table2App(V.App):
         if self.stage == "table":
             self._present_surface(self.canvas)
             return
-        if self.stage == "welcome" and not self.hot:
+        if self.stage == "welcome":
             self._present_surface(self.home.canvas)
             return
-        self.refit(1.5)
+        # Never refit here: that hands present() a new, empty page (0.4.42: the story, the wall and the builder were black in any window but 1920x1080).
         self._present_surface(self.screen.surf)
 
     def draw(self):
-        if self.stage == "welcome" and not self.hot:
+        if self.stage == "welcome":
+            self.tell_home()
             self.home.draw()
+            if self.help:
+                self._draw_help_overlay(self.home.canvas)
             self.present()
             return
         if self.stage != "table":
-            self.refit(1.5)
             super().draw()
             return
         self.draw_table2()
         self.present()
+
+    def tell_home(self):
+        """The welcome came up, or something on it changed: tell it what there is to go on with."""
+        key = (id(self.waiting), id(self.told), self.told.short() if self.told is not None else "", self.note, len(self.decks), tuple(self.fresh))
+        if self._home_key != key:
+            self._home_key = key
+            last = self.pick.get("you") if self.pick.get("you") in self.decks or self.pick.get("you") in self.pairs else ((self.waiting or {}).get("view") or {}).get("you")
+            self.home.sync(self.waiting, self.told, None, self.note, self.trouble, self.fresh, last)
 
     def _sync_fx(self, g, me, foe, foe_chief_pos, me_chief_pos):
         """Drive Step 4 TableFX (life countdown, hit shake, card slide, turn/win SFX) from engine state."""
@@ -495,6 +519,7 @@ class Table2App(V.App):
         self.t2_zones = []
         self.zones = []
         self.rows_at = []
+        self.t2_box, self._late = None, []
 
         # 1. Background: faction battlefield art -> glass fallback
         near_col = self._primary_col(g.p[me])
@@ -580,7 +605,7 @@ class Table2App(V.App):
 
         # 5. Sites Stacks (rival upper-left, yours lower-left)
         self._draw_sites_stack(surf, g, foe, (268, 178))
-        self._draw_sites_stack(surf, g, me, (292, 690))
+        self._draw_sites_stack(surf, g, me, (292, 690), opts, act)
 
         # 6. Left Dock: Citadel & Stockpile + Gamerz Fix 3 Progress Strip
         self._draw_left_dock(surf, g, me, foe, by_card, act)
@@ -603,11 +628,12 @@ class Table2App(V.App):
         self._draw_action_area(surf, g, me, d, opts)
 
         # 10. Wenna's Tips / Combat Preview / Why-Not Callout Bubble (dark ink on parchment)
-        self._draw_callout_bubble(surf, g, me, d, opts)
+        floor = self._draw_callout_bubble(surf, g, me, d, opts)
+        self._draw_side_notes(surf, g, me, foe)
 
         # 11. Zero-orphan WAIT strip & Large Right-Side Waiting Card + Modal prompts
         if not g.over and opts:
-            self._draw_wait_strip(surf, g, me, d, opts)
+            self._draw_wait_strip(surf, g, me, d, opts, by_card, floor)
             self._draw_prompt_overlay(surf, g, me, d, opts)
 
         # 12. Hovered Card Preview (big readable frame when hovering board/citadel/stockpile)
@@ -636,8 +662,19 @@ class Table2App(V.App):
         if g.over and not self.look:
             self._draw_end_overlay(surf, g)
 
+        for tip_r, det in self._late:
+            pygame.draw.rect(surf, PARCH_BG, tip_r, border_radius=6)
+            pygame.draw.rect(surf, PARCH_BORDER, tip_r, 2, border_radius=6)
+            for li, ln in enumerate(det):
+                self._txt(surf, ln, (tip_r.x + 8, tip_r.y + 7 + li * 18), "xs", DARK_INK)
         # Sync zones for keyboard/click resolution
         self.zones = list(self.t2_zones)
+        if not self.help:                                    # the keyboard's light: it moved, and nobody could see where it was
+            self.lit_new = False
+            lit = self.lit_action()
+            r = next((r for a, r in self.stops() if a == lit), None) if lit is not None else None
+            if r is not None:
+                pygame.draw.rect(surf, RAD_GREEN, r.inflate(8, 8), 4, border_radius=12)
 
     def _draw_utility_bar(self, surf):
         bx = TW - 270
@@ -662,7 +699,7 @@ class Table2App(V.App):
             return
         cw, ch = 82, 114
         back = D.back("main", cw, ch)
-        cx = 1230
+        cx = 1310
         for i in range(n):
             ang = (i - (n - 1) / 2.0) * 6.5
             x = cx + (i - (n - 1) / 2.0) * 34
@@ -738,7 +775,7 @@ class Table2App(V.App):
         # Stats to the right of portrait: Keys, Rads, Reckoning (+ Shards/Debt)
         sx = cx + rad + 22
         sy = cy - 34
-        self._txt(surf, "%d Keys" % pl.keys, (sx, sy), "s", PURPLE_BADGE if pl.keys else DIM_TXT)
+        self._txt(surf, "%d Key%s" % (pl.keys, "" if pl.keys == 1 else "s"), (sx, sy), "s", PURPLE_BADGE if pl.keys else DIM_TXT)
         sy += 24
         self._txt(surf, "Rads %d/10" % pl.rads, (sx, sy), "s", RAD_WARN if pl.rads >= 7 else RAD_GREEN)
         sy += 24
@@ -760,7 +797,7 @@ class Table2App(V.App):
         if chief_card is not None:
             self.t2_zones.append((hit_r, ("hover", chief_card, g.chief(pid), None)))
 
-    def _draw_sites_stack(self, surf, g, pid, pos):
+    def _draw_sites_stack(self, surf, g, pid, pos, opts=(), act=None):
         sites = [x for x in g.mine(pid) if x.kind == "Site"]
         ready = sum(1 for s in sites if not s.tapped)
         total = len(sites)
@@ -768,26 +805,31 @@ class Table2App(V.App):
         pl = g.p[pid]
         res = self.fac.get(pl.deckinfo.get("faction"), {}).get("resource", "Sites")
         col = self._primary_col(pl)
+        uids = {s.uid for s in sites}
+        uses = [i for i, o in enumerate(opts) if o.get("uid") in uids and o.get("tag") != "equip"]
 
         # Fanned card outlines (like Doc's mockup)
         vis = min(max(total, 1), 5)
         cw, ch = 58, 78
         for i in range(vis):
-            sx = x + i * 11
-            sy = y - i * 3
             is_ready = i >= (vis - min(vis, ready)) if total else False
-            fill = (32, 36, 40) if is_ready else (22, 24, 26)
-            bcol = col if is_ready else (74, 70, 64)
-            r = pygame.Rect(sx, sy, cw, ch)
-            pygame.draw.rect(surf, fill, r, border_radius=6)
-            pygame.draw.rect(surf, bcol, r, 2, border_radius=6)
+            r = pygame.Rect(x + i * 11, y - i * 3, cw, ch)
+            pygame.draw.rect(surf, (32, 36, 40) if is_ready else (22, 24, 26), r, border_radius=6)
+            pygame.draw.rect(surf, CYAN_GLOW if uses else col if is_ready else (74, 70, 64), r, 2, border_radius=6)
 
         # Label next to stack
-        lx = x + vis * 11 + cw + 14
-        self._txt(surf, res, (lx, y + 14), "s", col if ready else DIM_TXT)
-        self._txt(surf, "%d of %d ready" % (ready, total), (lx, y + 40), "s", CREAM if ready else DIM_TXT)
+        lx = x + vis * 11 + cw + 8
+        self._txt(surf, res, (lx, y + 2), "s", col if ready else DIM_TXT)
+        self._txt(surf, "%d of %d ready" % (ready, total), (lx, y + 25), "s", CREAM if ready else DIM_TXT)
+        scrap = sum(1 for q in g.mine(pid) if q.token and q.name == "Scrap")
+        if uses:                                             # a Site with a use of its own had no button at all
+            self._txt(surf, "Use a Site", (lx, y + 48), "s", CYAN_GLOW)
+        elif scrap:
+            self._txt(surf, "Scrap %d" % scrap, (lx, y + 48), "xs", DIM_TXT)
         if sites:
             stack_r = pygame.Rect(x, y - 15, vis * 11 + cw + 130, ch + 20)
+            if uses:
+                self.t2_zones.append((stack_r, act(uses[0] if len(uses) == 1 else tuple(uses))))
             self.t2_zones.append((stack_r, ("hover", sites[-1].card, sites[-1], None)))
 
     def _draw_left_dock(self, surf, g, me, foe, by_card, act):
@@ -803,7 +845,7 @@ class Table2App(V.App):
         self._txt(surf, "Rival Citadel %d  Stock %d" % (foe_cit_left, foe_v_left), (rc_r.x + 10, rc_r.y + 8), "xs", CREAM, maxw=206)
         self.t2_zones.append((rc_r, ("t2_rival_cit",)))
 
-        # Citadel section
+        # Citadel section: all of it. It showed six of twelve, and the Rig, the Icon, the Banners, the Gate and the Well could not be played
         cy = 344
         cit_items = []
         for slot, st in pl.cit.items():
@@ -818,16 +860,10 @@ class Table2App(V.App):
         self._txt(surf, "%d left" % len(cit_items), (x0 + 216, cy + 5), "xs", DIM_TXT, right=True)
         cy += 34
 
-        # 2-column grid of square art tiles
-        tw, th = 102, 86
-        gap = 10
-        max_show = min(len(cit_items), 6)
-        for idx in range(max_show):
-            zone_name, slot, card = cit_items[idx]
-            col_i = idx % 2
-            row_i = idx // 2
-            rx = x0 + col_i * (tw + gap)
-            ry = cy + row_i * (th + gap)
+        cols, tw, th, gap = (2, 102, 86, 10) if len(cit_items) <= 6 else (3, 94, 63, 6)
+        for idx, (zone_name, slot, card) in enumerate(cit_items):
+            rx = x0 + idx % cols * (tw + gap)
+            ry = cy + idx // cols * (th + gap)
             r = pygame.Rect(rx, ry, tw, th)
             oi = by_card.get((zone_name, slot))
             playable = oi is not None
@@ -836,30 +872,28 @@ class Table2App(V.App):
             if pic is not None:
                 surf.blit(pic, (rx + 2, ry + 2))
             surf.blit(self._tile_gradient(tw - 4, th - 4), (rx + 2, ry + 2))
-            bcol = CYAN_GLOW if playable else DARK_BORDER
-            pygame.draw.rect(surf, bcol, r, 3 if playable else 1, border_radius=7)
-            self._txt(surf, V.short_name(card), (rx + 6, ry + th - 22), "xs", CREAM, maxw=tw - 12)
-            # Free Relic tag (dark ink on warm yellow pill)
-            if slot in ("relic1", "relic2"):
-                pr = pygame.Rect(rx + tw - 44, ry + th - 42, 40, 19)
-                pygame.draw.rect(surf, FREE_PILL, pr, border_radius=4)
-                self._txt(surf, "free", (pr.centerx, pr.y + 2), "xs", DARK_INK, center=True)
-            elif slot == "chief" and pl.toll:
-                pr = pygame.Rect(rx + 4, ry + 4, 58, 19)
-                pygame.draw.rect(surf, DARK_PANEL, pr, border_radius=4)
-                self._txt(surf, "Toll +%d" % pl.toll, (pr.x + 5, pr.y + 2), "xs", GOLD_TXT)
+            pygame.draw.rect(surf, CYAN_GLOW if playable else DARK_BORDER, r, 3 if playable else 1, border_radius=7)
+            self._txt(surf, V.short_name(card), (rx + 6, ry + th - 21), "xs", CREAM, maxw=tw - 12)
+            # What sort of piece it is, or what is special about it (dark ink on warm yellow)
+            tag = "free" if slot in ("relic1", "relic2") else "Toll +%d" % pl.toll if slot == "chief" and pl.toll else CIT_WORDS.get(slot.rstrip("12"), "")
+            if tag:
+                pw = self._f2("xs").size(tag)[0] + 10
+                pr = pygame.Rect(rx + 4, ry + 4, pw, 18)
+                free = tag == "free"
+                pygame.draw.rect(surf, FREE_PILL if free else DARK_PANEL, pr, border_radius=4)
+                self._txt(surf, tag, (pr.x + 5, pr.y + 2), "xs", DARK_INK if free else GOLD_TXT)
             if playable:
                 self.t2_zones.append((r, act(oi)))
             self.t2_zones.append((r, ("hover", card, None, (zone_name, slot))))
 
-        rows_used = max(1, (max_show + 1) // 2)
-        ny = cy + rows_used * (th + gap) + 6
+        rows_used = max(1, (len(cit_items) + cols - 1) // cols)
+        ny = cy + rows_used * (th + gap) + 4
 
         # Gamerz Fix 3: Left-Dock Citadel Stands Progress Line
         prog = self._citadel_progress(g, me)
         self.citadel_focus = False
         if prog is not None:
-            pr = pygame.Rect(x0, ny, 218, 48)
+            pr = pygame.Rect(x0, ny, 218, 46)
             hot = pr.collidepoint(self._mpos2()) if not V.SHOTS else False
             if hot:
                 self.citadel_focus = True
@@ -867,28 +901,24 @@ class Table2App(V.App):
             pygame.draw.rect(surf, GOLD_BORDER, pr, 2, border_radius=6)
             lines = self._wrap2(prog["line"], "xs", 204)[:2]
             for li, ln in enumerate(lines):
-                self._txt(surf, ln, (pr.x + 7, pr.y + 6 + li * 18), "xs", DARK_INK if hot else GOLD_TXT)
+                self._txt(surf, ln, (pr.x + 7, pr.y + 5 + li * 18), "xs", DARK_INK if hot else GOLD_TXT)
             if hot:
-                # Hover detail pill above dock (dark ink on parchment)
-                tip_r = pygame.Rect(x0, ny - 54, 340, 48)
-                pygame.draw.rect(surf, PARCH_BG, tip_r, border_radius=6)
-                pygame.draw.rect(surf, PARCH_BORDER, tip_r, 2, border_radius=6)
-                for li, ln in enumerate(self._wrap2(prog["detail"], "xs", 324)[:2]):
-                    self._txt(surf, ln, (tip_r.x + 8, tip_r.y + 6 + li * 18), "xs", DARK_INK)
+                # Hover detail pill beside the dock (dark ink on parchment), as tall as its words
+                det = self._wrap2(prog["detail"], "xs", 344)
+                tip_r = pygame.Rect(x0 + 226, ny - 6, 360, 14 + len(det) * 18)
+                self._late.append((tip_r, det))
             self.t2_zones.append((pr, ("t2_citadel_focus",)))
-            ny += 56
+            ny += 50
 
         # Stockpile section
-        sy = max(ny + 6, 650)
+        sy = max(ny + 4, 650)
         shut = g.stockpile_shut(me)
         vault_left = [v for v in pl.vault if not v["used"]]
         vault_playable = any(by_card.get(("vault", i)) is not None for i, v in enumerate(pl.vault) if not v["used"])
         self._txt(surf, "Stockpile", (x0, sy), "m", CREAM)
         status_txt = "open" if not shut else ("opens turn 5" if g.round_no() < 5 else "shut")
-        self._txt(surf, status_txt, (x0 + 216, sy + 5), "xs",
-                  RAD_GREEN if not shut else DIM_TXT, right=True)
-        sy += 34
-
+        self._txt(surf, status_txt, (x0 + 216, sy + 5), "xs", RAD_GREEN if not shut else DIM_TXT, right=True)
+        sy += 32
         vr = pygame.Rect(x0, sy, 214, 128)
         bw, bh = 86, 118
         vback = D.back("vault", bw, bh)
@@ -899,24 +929,17 @@ class Table2App(V.App):
             else:
                 pygame.draw.rect(surf, (44, 34, 54), (vx, sy + 4, bw, bh), border_radius=6)
             pygame.draw.rect(surf, CYAN_GLOW if vault_playable else DARK_BORDER, (vx, sy + 4, bw, bh), 2 if vault_playable else 1, border_radius=6)
-        self._txt(surf, str(len(vault_left)), (x0 + 148, sy + 44), "xl", PURPLE_BADGE)
+        self._txt(surf, str(len(vault_left)), (x0 + 148, sy + 30), "xl", PURPLE_BADGE)
+        self._txt(surf, "open it" if vault_playable else "look", (x0 + 148, sy + 74), "xs", CYAN_GLOW if vault_playable else DIM_TXT)
         self.t2_zones.append((vr, ("t2_vault",)))
 
     def _draw_battlefield_side(self, surf, g, pid, is_me, by_uid, carry, asked_about, d, act):
+        me = self.viewer
         perms = [x for x in g.mine(pid) if x.kind not in ("Site", "Token") and x.att is None]
         rects = {}
         if not perms:
             return rects
-
-        n = len(perms)
-        # Centered across the battlefield (x = 480..1620, width 1140)
-        area_x, area_w = 460, 1160
-        gap = 22
-        cw = min(164, max(108, (area_w - gap * max(0, n - 1)) // max(1, n)))
-        ch = int(cw * 0.96)
-        total_w = n * cw + (n - 1) * gap
-        start_x = area_x + (area_w - total_w) // 2
-        base_y = 490 if is_me else 258
+        small = len(perms) > 7
 
         # Check if currently hovering/selecting Gear to equip (Gamerz Fix 2 live keyword preview)
         equip_gear_card = None
@@ -925,11 +948,10 @@ class Table2App(V.App):
             if gp is not None:
                 equip_gear_card = gp.card
 
-        for i, pm in enumerate(perms):
-            tx = start_x + i * (cw + gap)
-            ty = base_y
+        for pm, tx, ty, cw, ch in self._places(perms, is_me):
             if pm.attacking:
-                ty = base_y - 26 if is_me else base_y + 34
+                step = 6 if small else 26 if is_me else 34
+                ty = ty - step if is_me else ty + step
             sx, sy = self.fx.get_card_pos(str(pm.uid), (tx, ty))
             x, y = int(sx), int(sy)
             r = pygame.Rect(x, y, cw, ch)
@@ -938,17 +960,9 @@ class Table2App(V.App):
             oi = by_uid.get(pm.uid)
             selected = d is not None and d["multi"] and oi is not None and oi in self.multi
             playable = oi is not None or pm.uid in carry
-            is_asked = pm.uid == asked_about
-
-            # Border colour
             fcol = self.colour_of(pm.card)
-            bcol = fcol
-            bw = 3
-            if is_asked:
-                bcol, bw = AMBER_GLOW, 4
-            elif selected:
-                bcol, bw = AMBER_GLOW, 4
-            elif pm.attacking:
+            bcol, bw = fcol, 2 if small else 3
+            if pm.uid == asked_about or selected or pm.attacking or (self.acting and pm.uid in self.lit):
                 bcol, bw = AMBER_GLOW, 4
             elif playable:
                 bcol, bw = CYAN_GLOW, 4
@@ -967,47 +981,63 @@ class Table2App(V.App):
 
             # Bottom name + P/T box (matching Doc's mockup)
             has_stats = pm.kind in ("Survivor", "Rig", "Icon") or pm.card.get("power") is not None
-            pt_w = 56 if has_stats else 0
-            name_lines = self._wrap2(V.short_name(pm.card), "xs", cw - pt_w - 14)[:2]
-            ny = y + ch - 10 - len(name_lines) * 18
+            pt_w = (48 if small else 56) if has_stats else 0
+            # The name whole: beside the numbers when it fits there, over them when it does not
+            wide = self._f2("xs").size
+            whole = lambda w: self._wrap2(" ".join(q if wide(q)[0] <= w else q.replace("-", "- ") for q in V.short_name(pm.card).split()), "xs", w - 2)
+            most = 1 if ch < 70 else 2
+            name_w = cw - pt_w - 12
+            name_lines = whole(name_w)
+            ny = y + ch - (6 if small else 10) - min(most, len(name_lines)) * 17
+            if ch >= 100 and has_stats and (len(name_lines) > most or any(wide(ln)[0] > name_w for ln in name_lines)):
+                name_w, most = cw - 12, 3 if ch >= 130 else 2
+                name_lines = whole(name_w)
+                ny = y + ch - 34 - min(most, len(name_lines)) * 17
+            name_lines = name_lines[:most] if most > 1 else [V.short_name(pm.card)]
             for ln in name_lines:
-                self._txt(surf, ln, (x + 8, ny), "xs", CREAM, maxw=cw - pt_w - 14)
-                ny += 18
-
+                self._txt(surf, ln, (x + 7, ny), "xs", CREAM, maxw=name_w)
+                ny += 17
             if has_stats:
                 p, t = g.stats(pm)
                 rem_t = max(0, t - pm.damage)
-                pt_r = pygame.Rect(x + cw - pt_w - 6, y + ch - 34, pt_w, 28)
+                pt_h = 24 if small else 28
+                pt_r = pygame.Rect(x + cw - pt_w - 5, y + ch - pt_h - 5, pt_w, pt_h)
                 pygame.draw.rect(surf, (18, 18, 20), pt_r, border_radius=5)
                 pygame.draw.rect(surf, bcol, pt_r, 1, border_radius=5)
-                pt_col = RAD_WARN if pm.damage > 0 else CREAM
-                self._txt(surf, "%d/%d" % (p, rem_t), (pt_r.centerx, pt_r.y + 5), "s", pt_col, center=True)
+                self._txt(surf, "%d/%d" % (p, rem_t), (pt_r.centerx, pt_r.y + (4 if small else 5)), "s", RAD_WARN if pm.damage > 0 else CREAM, center=True)
 
-            # Attached Gear badge
+            # What it wears, and its Rust: small dark plates under the top edge
             attached = [eq for eq in g.board if eq.att == pm.uid]
+            plates = []
             if attached:
-                gr = pygame.Rect(x + 6, y + 6, cw - 12, 20)
+                attached.sort(key=lambda q: -q.rust)             # the one in trouble is named, with the word in front
+                q = attached[0]
+                rusty = "Seized: " if q.rust and g.seized(q) else "Rust %d: " % q.rust if q.rust else "+"
+                plates.append((rusty + V.short_name(q.card) + (" +%d" % (len(attached) - 1) if len(attached) > 1 else ""), RAD_WARN if q.rust else GOLD_TXT))
+            if pm.rust:
+                plates.append(("Seized" if small and g.seized(pm) else "Seized, Rust %d" % pm.rust if g.seized(pm) else "Rust %d" % pm.rust, RAD_WARN))
+            py = y + 10 if not small else y + 22 if (pm.tapped or is_me and playable or pm.sick and is_me) else y + 4
+            for words, ink in plates[:1 if ch < 80 else 2]:
+                gr = pygame.Rect(x + 6, py, cw - 12, 19)
                 pygame.draw.rect(surf, (24, 24, 28), gr, border_radius=4)
-                self._txt(surf, "+%s" % V.short_name(attached[0].card), (gr.x + 5, gr.y + 2), "xs", GOLD_TXT, maxw=cw - 20)
+                self._txt(surf, words, (gr.x + 5, gr.y + 2), "xs", ink, maxw=cw - 20)
+                py += 21
 
-            # Top status pills ("Use", "new", "spent") - DARK INK on light pills!
+            # Top status pills ("Use", "new", "spent") - DARK INK on light pills
             pill_txt, pill_col = None, None
             if is_me and pm.kind == "Survivor" and pm.sick and not pm.tapped:
                 pill_txt, pill_col = "new", NEW_PILL
-            elif is_me and oi is not None and d and d["kind"] == "main":
-                pill_txt, pill_col = "Use", USE_PILL
+            elif is_me and playable and d and d["kind"] == "main":
+                pill_txt, pill_col = "Equip" if pm.uid in carry and oi is None else "Use", USE_PILL
             elif pm.tapped:
-                pill_txt, pill_col = "spent", None
+                pill_txt = "spent"
             if pill_txt:
-                pw = max(54, self._f2("xs").size(pill_txt)[0] + 18)
-                pr = pygame.Rect(x + (cw - pw) // 2, y - 13, pw, 22)
-                if pill_col is not None:
-                    pygame.draw.rect(surf, pill_col, pr, border_radius=6)
-                    self._txt(surf, pill_txt, (pr.centerx, pr.y + 3), "xs", DARK_INK, center=True)
-                else:
-                    pygame.draw.rect(surf, DARK_BTN, pr, border_radius=6)
+                pw = max(46 if small else 54, self._f2("xs").size(pill_txt)[0] + 18)
+                pr = pygame.Rect(x + (cw - pw) // 2, y + 2 if small else y - 13, pw, 18 if small else 22)
+                pygame.draw.rect(surf, pill_col or DARK_BTN, pr, border_radius=6)
+                if pill_col is None:
                     pygame.draw.rect(surf, DARK_BORDER, pr, 1, border_radius=6)
-                    self._txt(surf, pill_txt, (pr.centerx, pr.y + 3), "xs", DIM_TXT, center=True)
+                self._txt(surf, pill_txt, (pr.centerx, pr.y + (1 if small else 3)), "xs", DARK_INK if pill_col else DIM_TXT, center=True)
 
             # Gamerz Fix 2: Live keyword cap preview when equipping Gear onto this Survivor
             if equip_gear_card is not None and pm.ctrl == me and pm.kind == "Survivor":
@@ -1066,7 +1096,7 @@ class Table2App(V.App):
 
         # 2. Declared attackers & blockers during combat (block / respond) + live hover block preview BEFORE confirm
         if g.phase == "fight":
-            attackers = [x for x in g.board if x.attacking]
+            attackers, late = [x for x in g.board if x.attacking], None
             for att in attackers:
                 ar = rects.get(att.uid)
                 if ar is None:
@@ -1081,13 +1111,17 @@ class Table2App(V.App):
                         end = (ar.centerx, ar.bottom) if br.y > ar.y else (ar.centerx, ar.y)
                         _draw_arrow(surf, start, end, CYAN_GLOW, width=8)
                         outcome = X.block_words(g, att, blk)
-                        if len(outcome) > 22:
-                            outcome = outcome[:20] + ".."
+                        outcome = re.split(r"[,.]", outcome)[0]
                         pw = max(72, self._f2("xs").size(outcome)[0] + 18)
                         pr = pygame.Rect(br.centerx - pw // 2, br.y - 14, pw, 24)
                         pygame.draw.rect(surf, CYAN_GLOW, pr, border_radius=6)
                         self._txt(surf, outcome, (pr.centerx, pr.y + 4), "xs", DARK_INK, center=True)
-                elif att.ctrl == foe:
+                elif d and d["kind"] == "block" and d["pid"] == me and opts and opts[0].get("attacker") == att.uid:
+                    tag = "Block this one? It hits for %d" % g.stats(att)[0]      # they are asked about one at a time
+                    pw = self._f2("xs").size(tag)[0] + 20
+                    pr = pygame.Rect(ar.centerx - pw // 2, ar.bottom + 6, pw, 26)
+                    late = (pr, tag)
+                elif att.ctrl == foe and len(attackers) <= 6:    # with a crowd the plates lay over each other; the note at the right has the sum
                     dmg = g.stats(att)[0]
                     tag = "nobody blocks: %d" % dmg
                     pw = self._f2("xs").size(tag)[0] + 20
@@ -1095,6 +1129,12 @@ class Table2App(V.App):
                     pygame.draw.rect(surf, DARK_RED, pr, border_radius=5)
                     pygame.draw.rect(surf, DARK_RED_BORDER, pr, 1, border_radius=5)
                     self._txt(surf, tag, (pr.centerx, pr.y + 4), "xs", CREAM, center=True)
+
+            if late:                                             # over its neighbours' plates
+                pr, tag = late
+                pygame.draw.rect(surf, GOLD_TXT, pr, border_radius=6)
+                pygame.draw.rect(surf, DARK_INK, pr, 1, border_radius=6)
+                self._txt(surf, tag, (pr.centerx, pr.y + 5), "xs", DARK_INK, center=True)
 
             # Live block outcome preview BEFORE confirm when hovering an eligible blocker!
             if d and d["kind"] == "block" and d["pid"] == me and opts:
@@ -1111,10 +1151,9 @@ class Table2App(V.App):
                         if br is not None and blk is not None and br.collidepoint(mpos):
                             _draw_arrow(surf, (br.centerx, br.y), (ar.centerx, ar.bottom), GOLD_BORDER, width=7)
                             outcome = X.block_words(g, att_p, blk)
-                            if len(outcome) > 24:
-                                outcome = outcome[:22] + ".."
-                            pw = max(84, self._f2("xs").size(outcome)[0] + 20)
+                            pw = max(84, self._f2("xs").size(outcome)[0] + 20)     # one plate at a time, so it may say all of it
                             pr = pygame.Rect(br.centerx - pw // 2, br.y - 18, pw, 26)
+                            pr.clamp_ip(pygame.Rect(400, 0, 1080, TH))
                             pygame.draw.rect(surf, PARCH_BG, pr, border_radius=6)
                             pygame.draw.rect(surf, GOLD_BORDER, pr, 2, border_radius=6)
                             self._txt(surf, outcome, (pr.centerx, pr.y + 4), "xs", DARK_INK, center=True)
@@ -1159,7 +1198,7 @@ class Table2App(V.App):
             if dragging_card is card and self.drag.get("hand_idx") == i:
                 continue
 
-            self._draw_hand_card(surf, g, me, card, r, playable=playable, large=False)
+            self._draw_hand_card(surf, g, me, card, r, playable=playable, large=False, dearer=self._dearer(g, me, card))
             if playable:
                 action = act(oi)
                 self.t2_zones.append((r, action))
@@ -1177,14 +1216,14 @@ class Table2App(V.App):
             lx = max(250, min(TW - 380 - lw, orig_r.centerx - lw // 2))
             ly = TH - lh - 26
             big_r = pygame.Rect(lx, ly, lw, lh)
-            self._draw_hand_card(surf, g, me, card, big_r, playable=playable, large=True)
+            self._draw_hand_card(surf, g, me, card, big_r, playable=playable, large=True, dearer=self._dearer(g, me, card))
             if playable:
                 action = act(oi)
                 self.t2_zones.append((big_r, action))
                 self._drag_sources.append((big_r, card, action, i))
             self.t2_zones.append((big_r, ("hover", card, None, ("hand", None))))
 
-    def _draw_hand_card(self, surf, g, me, card, r, playable=False, large=False):
+    def _draw_hand_card(self, surf, g, me, card, r, playable=False, large=False, dearer=0):
         fcol = self.colour_of(card)
         bcol = CYAN_GLOW if playable else fcol
         bw = 4 if playable else 2
@@ -1193,34 +1232,46 @@ class Table2App(V.App):
         if iron is not None:
             surf.blit(iron, r.topleft)
         pygame.draw.rect(surf, bcol, r, bw, border_radius=12)
-
-        # Art window
         pad = 12 if large else 8
-        art_h = int(r.h * (0.46 if large else 0.54))
-        art_r = pygame.Rect(r.x + pad, r.y + pad, r.w - pad * 2, art_h)
+        body, art_part = [], 0.54
+        if large:                                            # the picture gives way to the words: a long card used to stop in the middle of a sentence
+            words = card.get("show") or card.get("text") or ""
+            if not str(words).strip():
+                words = card.get("flavor", "")
+            body = self._wrap2(words, "xs", r.w - 2 * pad - 16)
+            need = 34 + 19 * len(body) + (26 if card.get("power") is not None else 0)
+            art_part = max(0.12, min(0.46, (r.h - 2 * pad - 40 - need) / r.h))
+        art_r = pygame.Rect(r.x + pad, r.y + pad, r.w - pad * 2, int(r.h * art_part))
         pic = self._art_cut(card, art_r.w, art_r.h)
         if pic is not None:
             surf.blit(pic, art_r.topleft)
         pygame.draw.rect(surf, (20, 20, 22), art_r, 2)
 
         # Cost badge top-right
-        cost_txt = self.short_cost(card)
+        cost_txt = V.keys_words(card) if card.get("vault") else self.short_cost(card)
+        if dearer:
+            cost_txt = "%s, %+d" % (cost_txt, dearer) if cost_txt else "%+d" % dearer
         if cost_txt:
-            cw_b = max(34, self._f2("s" if large else "xs").size(cost_txt)[0] + 14)
-            cr = pygame.Rect(r.right - pad - cw_b, r.y + pad, cw_b, 28 if large else 22)
+            f = "s" if large else "xs"
+            cw_b = max(34, self._f2(f).size(cost_txt)[0] + 14)
+            cr = pygame.Rect(r.right - pad - cw_b if large else r.x + pad, r.y + pad, cw_b, 28 if large else 22)      # at the left in the hand: the next card lies over the right
             pygame.draw.rect(surf, (26, 26, 28), cr, border_radius=5)
-            pygame.draw.rect(surf, bcol, cr, 1, border_radius=5)
-            self._txt(surf, cost_txt, (cr.centerx, cr.y + (5 if large else 3)), "s" if large else "xs", CREAM, center=True)
+            pygame.draw.rect(surf, RAD_WARN if dearer > 0 else bcol, cr, 1, border_radius=5)
+            self._txt(surf, cost_txt, (cr.centerx, cr.y + (5 if large else 3)), f, RAD_WARN if dearer > 0 else RAD_GREEN if dearer else CREAM, center=True)
 
         # Title bar (solid dark)
         ty = art_r.bottom + 4
         th = 32 if large else 24
         tr = pygame.Rect(r.x + pad, ty, r.w - pad * 2, th)
         pygame.draw.rect(surf, (26, 28, 30), tr, border_radius=5)
-        self._txt(surf, card["name"] if large else V.short_name(card),
-                  (tr.centerx, tr.y + (6 if large else 4)), "s" if large else "xs", CREAM, maxw=tr.w - 10, center=True)
+        name = card["name"] if large else V.short_name(card)
+        f = "s" if large and self._f2("s").size(name)[0] <= tr.w - 10 else "xs"
+        if large:
+            self._txt(surf, name, (tr.centerx, tr.y + (6 if f == "s" else 9)), f, CREAM, maxw=tr.w - 10, center=True)
+        else:                                                # from the left: in the hand the next card lies over the right
+            self._txt(surf, name, (tr.x + 5, tr.y + 4), f, CREAM, maxw=tr.w - 8)
 
-        # Parchment rules box (STRICT DARK INK on warm parchment!)
+        # Parchment rules box (STRICT DARK INK on warm parchment)
         py = tr.bottom + 4
         ph = r.bottom - py - pad
         if ph > 24:
@@ -1229,13 +1280,11 @@ class Table2App(V.App):
             pygame.draw.rect(surf, PARCH_BORDER, pr, 1, border_radius=6)
             if large:
                 self._txt(surf, card.get("type", card.get("kind", "")), (pr.x + 8, pr.y + 6), "xs", DARK_SUB, maxw=pr.w - 16)
-                body = card.get("show", "")
-                ly = pr.y + 28
-                for ln in self._wrap2(body, "xs", pr.w - 16):
-                    if ly + 18 > pr.bottom - 6:
-                        break
+                ly = pr.y + 26
+                for ln in body:
                     self._txt(surf, ln, (pr.x + 8, ly), "xs", DARK_INK)
                     ly += 19
+                self._body_end = (ly, pr.bottom - (26 if card.get("power") is not None else 0))
                 if card.get("power") is not None:
                     pt_s = "%s/%s" % (card["power"], card.get("toughness", 0))
                     pt_r = pygame.Rect(pr.right - 56, pr.bottom - 28, 50, 24)
@@ -1269,12 +1318,12 @@ class Table2App(V.App):
 
         # Compute ONE big primary action button + smaller secondary button (all labels <= 5 words!)
         prim_label, prim_sub, prim_act = None, "", None
-        sec_label, sec_act = None, None
+        sec_label, sec_act, third = None, None, None
         back_txt = self.can_go_back() if (d and not d["multi"]) else None
 
         if g.over:
             prim_label, prim_sub, prim_act = "End screen", "see the final tally", ("look",)
-            sec_label, sec_act = ("Next story fight", ("story_on",)) if self.in_story else ("Back to welcome", ("again",))
+            sec_label, sec_act = ("Go on with the story", ("story_on",)) if self.in_story else ("Back to welcome", ("again",))
         elif self.acting:
             prim_label, prim_sub, prim_act = "Skip rival turn", "Space", ("skip",)
         elif d and opts and d["pid"] == me:
@@ -1284,13 +1333,13 @@ class Table2App(V.App):
                 ei = next((i for i, o in enumerate(opts) if o.get("tag") == "end"), None)
                 if fi is not None:
                     self._bound_opts.add(fi)
-                    prim_label, prim_sub, prim_act = "Fight", "or keep playing cards", ("opt", fi)
+                    prim_label, prim_sub, prim_act = "Fight", "when your cards are down", ("opt", fi)
                     if ei is not None:
                         self._bound_opts.add(ei)
                         sec_label, sec_act = "End turn", ("opt", ei)
                 elif ei is not None:
                     self._bound_opts.add(ei)
-                    prim_label, prim_sub, prim_act = "End turn", "or keep playing cards", ("opt", ei)
+                    prim_label, prim_sub, prim_act = "End turn", "when you are done", ("opt", ei)
             elif kind == "attackers":
                 n_sel = len(self.multi)
                 if n_sel:
@@ -1301,17 +1350,25 @@ class Table2App(V.App):
                     prim_sub = "skip the Fight"
                 prim_act = ("confirm",)
                 if len(opts) > 2:
-                    sec_label = "Clear all" if len(self.multi) == len(opts) else "Pick all"
+                    sec_label = "Clear all (A)" if len(self.multi) == len(opts) else "Pick all (A)"
                     sec_act = ("every",)
-                elif self.can_go_back():
-                    sec_label, sec_act = "Back to Main", ("back",)
+                if self.can_go_back():
+                    if sec_act is None:
+                        sec_label, sec_act = "Back to Main (Z)", ("back",)
+                    else:
+                        third = ("Back to Main (Z)", ("back",))
             elif kind == "at_icon":
                 n_sel = len(self.multi)
                 prim_label = "Hit the Icon" if n_sel else "Ignore Icon"
-                prim_sub = "%d aimed at Icon" % n_sel if n_sel else "all hit Chief"
+                prim_sub = "%d aimed at Icon" % n_sel if n_sel else "all go for %s" % g.p[1 - me].name
                 prim_act = ("confirm",)
+                if len(opts) > 2:
+                    sec_label, sec_act = "Clear all (A)" if len(self.multi) == len(opts) else "Pick all (A)", ("every",)
                 if self.can_go_back():
-                    sec_label, sec_act = "Back to Main", ("back",)
+                    if sec_act is None:
+                        sec_label, sec_act = "Back to Main (Z)", ("back",)
+                    else:
+                        third = ("Back to Main (Z)", ("back",))
             elif kind == "block":
                 no_i = next((i for i, o in enumerate(opts) if o.get("tag") == "pass" or o["label"].startswith("Nobody") or o["label"].startswith("Done")), None)
                 att_uid = opts[0].get("attacker") if opts else None
@@ -1363,14 +1420,18 @@ class Table2App(V.App):
                 else:
                     prim_label, prim_sub, prim_act = "Choose option", "pick from list", None
 
-            if back_txt and sec_act is None:
+            if back_txt:
                 undo_map = {
                     "Back to your last block": "Undo last block",
                     "Back to who attacks": "Back to attackers",
                     "Back to your Main step": "Back to Main",
                     "Take the card back": "Take card back",
                 }
-                sec_label, sec_act = undo_map.get(back_txt, "Take card back"), ("back",)
+                words = undo_map.get(back_txt, "Take card back") + " (Z)"
+                if sec_act is None:
+                    sec_label, sec_act = words, ("back",)
+                else:
+                    third = (words, ("back",))
 
         # Draw BIG primary action button (DARK INK on warm amber/gold)
         big_r = pygame.Rect(1554, 812, 336, 114)
@@ -1395,70 +1456,59 @@ class Table2App(V.App):
             self._txt(surf, sec_label, (sec_r.centerx, sec_r.y + 15), "m", CREAM, maxw=312, center=True)
             self.t2_zones.append((sec_r, sec_act))
             self.rows_at.append((sec_act, None, 0, None, None))
+        if third:
+            r3 = pygame.Rect(1554, 1006, 336, 40)
+            hot = r3.collidepoint(self._mpos2()) if not V.SHOTS else False
+            pygame.draw.rect(surf, DARK_BTN_HOT if hot else DARK_BTN, r3, border_radius=8)
+            pygame.draw.rect(surf, DARK_BORDER, r3, 1, border_radius=8)
+            self._txt(surf, third[0], (r3.centerx, r3.y + 11), "s", CREAM, center=True)
+            self.t2_zones.append((r3, third[1]))
+            self.rows_at.append((third[1], None, 0, None, None))
 
-    def _draw_wait_strip(self, surf, g, me, d, opts):
-        """Step 3 Large Right-Side Waiting Card + Archimedes zero-orphan WAIT strip."""
+    def _draw_wait_strip(self, surf, g, me, d, opts, by_card=None, floor=742):
+        """The large waiting card at the right, and under it a button for every answer that has no spot on the table."""
         show_cards = list(d.get("show") or [])
-        waiting_card = show_cards[0] if show_cards else None
+        waiting_card = show_cards[0] if len(show_cards) == 1 else None
         if waiting_card is None and d["kind"] in ("counter", "toll", "ransom"):
             waiting_card = next((o.get("card") for o in opts if o.get("card")), None)
-
-        unbound = []
-        if self.sub is None and d["kind"] in ("main", "respond", "counter", "block"):
-            for i, o in enumerate(opts):
-                if i in self._bound_opts:
-                    continue
-                tag = o.get("tag")
-                if tag == "shard":
-                    lab = "Break Shard: Dig 1"
-                elif tag == "stand":
-                    lab = "Ready spent Survivor"
-                elif tag == "own":
-                    short = o["label"].split(":")[0].split(",")[0][:18]
-                    lab = "%s (once)" % short
-                elif tag == "debtrad":
-                    lab = "Rad for 1 Debt"
-                else:
-                    lab = _clean_target_label(g, o, me)
-                unbound.append((i, lab, o.get("card")))
-
-        if waiting_card is None and not unbound:
+        rows = self._strip_rows(g, me, d, opts, by_card or {})
+        if waiting_card is None and not rows:
             return
-
-        wx = 1594
-        wy = 128
+        wx, wy = 1594, 72
         if waiting_card is not None:
-            title_map = {
-                "counter": "Waiting to resolve",
-                "toll": "Pay toll or cancel",
-                "ransom": "Pay ransom or cancel",
-                "look": "Revealed card",
-                "seer": "Top of deck",
-                "swap": "Offered card",
-                "yesno": "Rolled Stockpile",
-            }
-            hdr = title_map.get(d["kind"], "Waiting card")
-            hr = pygame.Rect(wx, wy, 296, 32)
+            title_map = {"counter": "Waiting to resolve", "toll": "Pay toll or cancel", "ransom": "Pay ransom or cancel", "look": "Revealed card",
+                         "seer": "Top of deck", "swap": "Offered card", "yesno": "Rolled Stockpile"}
+            hr = pygame.Rect(wx, wy, 296, 30)
             pygame.draw.rect(surf, DARK_PANEL, hr, border_radius=8)
             pygame.draw.rect(surf, AMBER_GLOW, hr, 2, border_radius=8)
-            self._txt(surf, hdr, (hr.centerx, hr.y + 6), "s", GOLD_TXT, center=True)
-            cr = pygame.Rect(wx, wy + 38, 296, 418)
+            self._txt(surf, title_map.get(d["kind"], "Waiting card"), (hr.centerx, hr.y + 6), "s", GOLD_TXT, center=True)
+            cr = pygame.Rect(wx, wy + 34, 296, 400)
             self._draw_hand_card(surf, g, me, waiting_card, cr, playable=False, large=True)
             pygame.draw.rect(surf, AMBER_GLOW, cr, 3, border_radius=12)
             self.t2_zones.append((cr, ("hover", waiting_card, None, None)))
-            wy = cr.bottom + 14
-
-        for i, lab, card in unbound[:5]:
-            br = pygame.Rect(wx, wy, 296, 40)
+            wy = cr.bottom + 8
+        fit = max(1, (floor - wy) // 42)
+        if len(rows) > fit:                                  # the rest is one click further, never lost
+            rest = [a[1] for w, a, c in rows[fit - 1:] if a[0] == "opt"]
+            more = [a[1] for w, a, c in rows[fit - 1:] if a[0] == "sub"]
+            rest += [i for i, o in enumerate(opts) if o.get("tag") == "equip" and o.get("gear") in more]
+            rows = rows[:fit - 1] + [("%d more you can do" % (len(rows) - fit + 1), ("sub", rest), None)]
+        for lab, action, card in rows:
+            br = pygame.Rect(wx, wy, 296, 38)
             hot = br.collidepoint(self._mpos2()) if not V.SHOTS else False
             pygame.draw.rect(surf, DARK_BTN_HOT if hot else DARK_BTN, br, border_radius=8)
             pygame.draw.rect(surf, CYAN_GLOW if hot else GOLD_BORDER, br, 1, border_radius=8)
-            self._txt(surf, lab, (br.x + 12, br.y + 10), "xs", CREAM, maxw=br.w - 24)
-            self.t2_zones.append((br, ("opt", i)))
-            self.rows_at.append((("opt", i), None, 0, card, None))
+            two = self._wrap2(lab, "xs", br.w - 20)
+            if len(two) == 1:
+                self._txt(surf, lab, (br.x + 10, br.y + 11), "xs", CREAM)
+            else:
+                self._txt(surf, two[0], (br.x + 10, br.y + 3), "xs", CREAM)
+                self._txt(surf, " ".join(two[1:]), (br.x + 10, br.y + 20), "xs", CREAM, maxw=br.w - 20)
+            self.t2_zones.append((br, action))
+            self.rows_at.append((action, None, 0, card, None))
             if card is not None:
                 self.t2_zones.append((br, ("hover", card, None, None)))
-            wy += 46
+            wy += 42
 
     def _draw_drag_overlay(self, surf, g, me):
         """Step 3: Draw table drop zone highlight + floating card while dragging from hand."""
@@ -1496,195 +1546,192 @@ class Table2App(V.App):
             surf.blit(im, (int(px - im.get_width() // 2), int(py - im.get_height() // 2)))
 
     def _draw_callout_bubble(self, surf, g, me, d, opts):
-        """Warm parchment callout with STRICT DARK INK for Wenna's tips, combat math, or why-not."""
-        msg_lines = []
-        title = None
-        show_no_tips = False
-
-        # Priority 1: Wenna's first-game tip
-        coach = self.coach_line()
-        if coach:
-            title = K.VOICE
-            msg_lines = self._wrap2(coach, "s", 376)
-            show_no_tips = True
-        # Priority 2: Click feedback (why card didn't play / forgot)
-        elif self.tip and self.tip[0] == len(g.log) and d is self.tip[1]:
-            msg_lines = self._wrap2(self.tip[2], "s", 376)
-        # Priority 3: Combat damage / blocking math summary (like Doc's blocking mockup)
-        elif d and opts and d["pid"] == me and d["kind"] in ("block", "respond", "attackers", "at_icon"):
-            notes = []
-            if d["kind"] == "attackers":
-                notes = X.attack_notes(g, me, [opts[i]["value"] for i in sorted(self.multi)])
-            elif d["kind"] == "at_icon":
-                notes = X.icon_notes(g, me, [opts[i]["value"] for i in sorted(self.multi)])
-            else:
-                notes = self.fight_lines(d)
-            for n in notes[:3]:
-                msg_lines.extend(self._wrap2(n, "s", 376))
-        # Priority 4: Clock warnings (Citadel Stands / Glow Out / Reckoning)
-        elif d and d["pid"] == me:
-            clocks = X.clock_notes(g, me)
-            if clocks:
-                msg_lines = self._wrap2(clocks[0][0], "s", 376)
-
-        if not msg_lines:
-            return
-
-        msg_lines = msg_lines[:4]
-        bw = 408
-        bh = 24 + (22 if title else 0) + len(msg_lines) * 24
-        bx = 1482
-        by = 752 - bh - 12
-        r = pygame.Rect(bx, by, bw, bh)
+        """Warm parchment callout with STRICT DARK INK for Wenna's tips, combat math, or why-not. Returns where it begins, so nothing is laid over it."""
+        title, lines, tips = self._callout_lines(g, me, d, opts)
+        self.t2_note_y = 742
+        if not lines:
+            return 742
+        most = 12
+        if len(lines) > most:
+            lines = lines[:most - 1] + [("...", False)]
+        small = len(lines) > 7
+        step, font = (19, "xs") if small else (24, "s")
+        if small and font == "xs":                           # the same words fill fewer lines in the smaller letters
+            pass
+        bh = 20 + (22 if title else 0) + len(lines) * step
+        r = pygame.Rect(1482, 742 - bh, 408, bh)
+        self.t2_note_y = r.y
         pygame.draw.rect(surf, PARCH_BG, r, border_radius=10)
         pygame.draw.rect(surf, PARCH_BORDER, r, 2, border_radius=10)
         yy = r.y + 10
         if title:
             self._txt(surf, title, (r.x + 14, yy), "xs", DARK_SUB)
-            if show_no_tips:
+            if tips:
                 nt_r = pygame.Rect(r.right - 110, r.y + 7, 98, 22)
                 pygame.draw.rect(surf, (224, 212, 184), nt_r, border_radius=5)
                 pygame.draw.rect(surf, PARCH_BORDER, nt_r, 1, border_radius=5)
                 self._txt(surf, "No more tips", (nt_r.centerx, nt_r.y + 3), "xs", DARK_INK, center=True)
                 self.t2_zones.append((nt_r, ("tips_off",)))
             yy += 22
-        for ln in msg_lines:
-            self._txt(surf, ln, (r.x + 14, yy), "s", DARK_INK)
-            yy += 24
+        for ln, bad in lines:
+            self._txt(surf, ln, (r.x + 14, yy), font, DARK_RED if bad else DARK_INK)
+            yy += step
+        return r.y - 8
 
     def _draw_prompt_overlay(self, surf, g, me, d, opts):
-        """Compact dark-slate choice box for prompts that need explicit selection (Haul, Target, Equip, Search, Die, Sure, Sub)."""
-        kind = d["kind"]
-        haul = _is_haul_prompt(d)
-        # Main/attackers/at_icon/block/respond/mulligan play directly on the table unless a sub-menu is open!
-        needs_box = (
-            self.sub is not None
-            or haul
-            or kind not in ("main", "attackers", "at_icon", "block", "respond", "mulligan")
-        )
-        if not needs_box:
+        """Compact dark-slate choice box for prompts that need explicit selection (Haul, Target, Equip, Search, Die, Sure, Sub).
+        All of its words and all of its lines: long ones take a second line, long lists a second column, and longer ones a page."""
+        got = self._prompt_rows(g, me, d, opts)
+        if got is None:
             return
-
-        rows = []  # (label, action, card, perm, is_default)
-        header = d["prompt"].replace("%s, your" % g.p[d["pid"]].name, "Your")
-
-        if isinstance(self.sub, tuple) and self.sub[1] < len(opts):
-            o = opts[self.sub[1]]
-            bad = X.ends_you(g, d["pid"], o)
-            who = o["card"]["name"].split(",")[0] if o.get("card") else "it"
-            header = bad or "You hold nothing it would work on."
-            rows = [
-                ("Keep %s" % who, ("sub", None), None, None, True),
-                ("Use %s anyway" % who, ("sure", self.sub[1]), o.get("card"), None, False),
-            ]
-        elif isinstance(self.sub, list):
-            header = "Choose an action"
-            rows = [(opts[i]["label"], ("opt", i), opts[i].get("card"), None, False) for i in self.sub if i < len(opts)]
-            rows.append(("Back", ("sub", None), None, None, False))
-        elif self.sub is not None:
-            gear = g.perm(self.sub)
-            header = "Equip %s onto:" % (gear.name if gear else "Gear")
-            for i, o in enumerate(opts):
-                if o.get("tag") == "equip" and o.get("gear") == self.sub and g.perm(o["uid"]):
-                    pm = g.perm(o["uid"])
-                    lab = _clean_target_label(g, o, me)
-                    badge = _merged_keyword_badge(g, gear.card if gear else None, pm)
-                    if badge:
-                        lab += "  [%s]" % badge
-                    rows.append((lab, ("opt", i), pm.card, pm, False))
-            rows.append(("Back", ("sub", None), None, None, False))
-        elif haul:
-            # Gamerz Fix 1: One compact Haul box with "Keep Gear as is" lit default
-            header = "Haul - Move Gear?"
-            for i, o in enumerate(opts):
-                low = o["label"].lower()
-                if "leave" in low or "keep" in low:
-                    rows.insert(0, ("Keep Gear as is", ("opt", i), None, None, True))
-                else:
-                    rows.append(("Move Gear: " + o["label"], ("opt", i), o.get("card"), g.perm(o["uid"]) if o.get("uid") is not None else None, False))
+        header, rows = got
+        show = [c for c in d.get("show") or [] if not any(o.get("card") is c for o in opts)] if self.sub is None else []
+        top = 150
+        if len(show) > 1:                                    # the Stockpile, rolled in front of you: all three of it
+            w = min(286, 1240 // len(show) - 14)
+            x0 = (TW - len(show) * (w + 14) + 14) // 2
+            for i, c in enumerate(show):
+                cr = pygame.Rect(x0 + i * (w + 14), 72, w, 400)
+                self._draw_hand_card(surf, g, me, c, cr, large=True)
+                self.t2_zones.append((cr, ("hover", c, None, None)))
+            top = 486
+        die = d["kind"] == "die" and self.sub is None and len(rows) > 6
+        per_page = 60 if die else 20
+        pages = (len(rows) + per_page - 1) // per_page
+        self.t2_page = self.t2_page % max(1, pages) if self.t2_page_of == (len(g.answers), str(self.sub)) else 0
+        self.t2_page_of = (len(g.answers), str(self.sub))
+        if pages > 1:
+            last = [q for q in rows if q[1] == ("sub", None)]
+            core = [q for q in rows if q[1] != ("sub", None)]
+            rows = core[self.t2_page * per_page:(self.t2_page + 1) * per_page] + last
+        # When everything to choose from lies on the table the box stands aside, and the cards themselves can be clicked
+        on_table = self.sub is None and not show and len(rows) <= 8 and all(q[3] is not None and q[3].uid in self._board_rects or q[1][0] != "opt" or str(q[0]).startswith(("Rival Chief", "Your Chief")) or opts[q[1][1]].get("tag") == "pass" for q in rows)
+        cols = 1 if die or len(rows) <= 9 else 2
+        cw = 412 if on_table else 560
+        mw = cw * cols + (12 if cols == 2 else 0)
+        heads = self._wrap2(header, "m", mw - 40)[:5]
+        shaped = []
+        for idx, q in enumerate(rows):
+            words = self._wrap2(("%d. " % (idx + 1) if idx < 9 and not q[0][:1].isdigit() else "") + q[0], "s", cw - 64)[:3]
+            shaped.append((words, 26 + 22 * (len(words) - 1) + (12 if len(rows) <= 9 else 8)))
+        half = (len(rows) + cols - 1) // cols
+        if die:
+            body = 62 * ((len(rows) + 4) // 5)
         else:
-            for i, o in enumerate(opts):
-                pm = g.perm(o["uid"]) if o.get("uid") is not None else None
-                lab = _clean_target_label(g, o, me)
-                if kind == "search" and o.get("card"):
-                    lab += X.in_the_deck(o["card"], self.cost_words(o["card"]))
-                elif o.get("tag") == "x" and kind == "x":
-                    lab += ": " + X.x_words(g, d["pid"], o["value"])
-                rows.append((lab, ("opt", i), o.get("card") or (pm.card if pm else None), pm, False))
-
-        # Centered modal card
-        mw = 560
-        row_h = 44
-        max_vis = min(len(rows), 9)
-        mh = 76 + max_vis * (row_h + 6)
-        mx = (TW - mw) // 2
-        my = max(170, (TH - mh) // 2 - 40)
+            body = max(sum(h + 6 for w, h in shaped[c * half:(c + 1) * half]) for c in range(cols)) if rows else 0
+        mh = 26 + 28 * len(heads) + body + 16 + (48 if pages > 1 else 0)
+        mx = 1478 if on_table else (TW - mw) // 2
+        my = 72 if on_table else max(66, min(top, TH - 24 - mh)) if len(show) > 1 else max(66, min((TH - mh) // 2 - 40, 700 - mh) if mh < 620 else 66)
         mr = pygame.Rect(mx, my, mw, mh)
+        self.t2_box = mr
         pygame.draw.rect(surf, DARK_PANEL, mr, border_radius=12)
         pygame.draw.rect(surf, GOLD_BORDER, mr, 2, border_radius=12)
-        self._txt(surf, header, (mr.x + 20, mr.y + 18), "m", GOLD_TXT, maxw=mw - 40)
-
-        ry = mr.y + 62
-        for idx, (lab, act_t, card, pm, is_def) in enumerate(rows[:max_vis]):
-            rr = pygame.Rect(mr.x + 18, ry, mw - 36, row_h)
-            hot = rr.collidepoint(self._mpos2()) if not V.SHOTS else False
+        self.t2_zones.append((mr, ("noop",)))                # a click beside a line must not play a card that lies under the box
+        for i, l in enumerate(heads):
+            self._txt(surf, l, (mr.x + 20, mr.y + 16 + 28 * i), "m", GOLD_TXT)
+        y0 = mr.y + 22 + 28 * len(heads)
+        mine = []
+        mouse = self._mpos2() if not V.SHOTS else (-9, -9)
+        for idx, ((lab, act_t, card, pm, is_def), (words, h)) in enumerate(zip(rows, shaped)):
+            if die:
+                rr = pygame.Rect(mr.x + 20 + idx % 5 * 105, y0 + idx // 5 * 62, 98, 54)
+                words = [lab]
+            else:
+                c, k = divmod(idx, half)
+                rr = pygame.Rect(mr.x + 18 + c * (cw + 6), y0 + sum(q[1] + 6 for q in shaped[c * half:idx]), cw - 36, h)
+            hot = rr.collidepoint(mouse)
             if is_def:
                 _draw_gradient_button(surf, rr, GOLD_BTN_TOP, GOLD_BTN_BOT, GOLD_BORDER, radius=8)
-                self._txt(surf, "%d. %s" % (idx + 1, lab), (rr.x + 14, rr.y + 11), "s", DARK_INK, maxw=rr.w - 28)
             else:
                 pygame.draw.rect(surf, DARK_BTN_HOT if hot else DARK_BTN, rr, border_radius=8)
                 pygame.draw.rect(surf, GOLD_TXT if hot else DARK_BORDER, rr, 1, border_radius=8)
-                self._txt(surf, "%d. %s" % (idx + 1, lab), (rr.x + 14, rr.y + 11), "s", CREAM, maxw=rr.w - 28)
+            ink = DARK_INK if is_def else CREAM
+            if die:
+                self._txt(surf, lab, (rr.centerx, rr.y + 13), "l" if len(lab) < 5 else "xs", ink, maxw=90, center=True)
+            else:
+                yy = rr.y + (rr.h - 22 * len(words)) // 2 + 2
+                for l in words:
+                    self._txt(surf, l, (rr.x + 14, yy), "s", ink, maxw=rr.w - 20)
+                    yy += 22
             self.t2_zones.append((rr, act_t))
-            self.rows_at.append((act_t, None, 0, card, pm))
+            mine.append((act_t, None, 0, card, pm))
             if card is not None:
                 self.t2_zones.append((rr, ("hover", card, pm, None)))
-            ry += row_h + 6
+        if pages > 1:
+            rr = pygame.Rect(mr.centerx - 150, mr.bottom - 54, 300, 40)
+            pygame.draw.rect(surf, DARK_BTN, rr, border_radius=8)
+            pygame.draw.rect(surf, GOLD_BORDER, rr, 1, border_radius=8)
+            self._txt(surf, "More (page %d of %d)" % (self.t2_page + 1, pages), (rr.centerx, rr.y + 11), "s", CREAM, center=True)
+            self.t2_zones.append((rr, ("t2_more",)))
+            mine.append((("t2_more",), None, 0, None, None))
+        self.rows_at = mine + self.rows_at                   # 1 to 9 are the lines you see numbered: 1 used to press the big button
 
     def _draw_hover_card(self, surf, g, me):
-        if self.t2_hover is None or self.help or self.log_open or self.settings_open or g.over:
+        if self.t2_hover is None or self.help or self.log_open or self.settings_open or (g.over and not self.look):
             return
-        # Hand cards already rise large when hovered; show big reader for board/citadel/stockpile cards
-        if self.t2_hover_spot == ("hand", None):
-            return
+        # Hand cards already rise large when hovered; what the table says of them stands beside them
+        in_hand = self.t2_hover_spot == ("hand", None)
         card = self.t2_hover
         lw, lh = 286, 408
         mx, _my = self._mpos2()
-        lx = 1580 if mx < 1200 else 258
-        ly = 178
-        big_r = pygame.Rect(lx, ly, lw, lh)
-        self._draw_hand_card(surf, g, me, card, big_r, playable=False, large=True)
+        if in_hand:
+            big_r = pygame.Rect(1180, 560, lw, 0)
+        else:
+            big_r = pygame.Rect(1580 if mx < 1200 else 258, 72, lw, lh)
+            self._draw_hand_card(surf, g, me, card, big_r, playable=False, large=True)
+        notes = []
+        for line, ink in self.table_notes(card, self.t2_hover_perm, self.t2_hover_spot):
+            for l in self._wrap2(line, "xs", lw - 20):
+                notes.append((l, DARK_RED if ink == V.HURT else DARK_INK if ink == V.INK else DARK_SUB))
+        if not notes:
+            return
+        room = 18 if in_hand else (TH - 60 - big_r.bottom) // 18
+        notes = notes[:room]
+        nr = pygame.Rect(big_r.x, big_r.bottom + 6, lw, 14 + 18 * len(notes))
+        if not in_hand and big_r.x > 1200 and nr.bottom > self.t2_note_y - 6:      # it lay over the sum of the fight, just as you picked somebody
+            nr.topleft = (big_r.x - lw - 8, big_r.y)
+        if in_hand:                                          # left of the card that rose, or right of it when that is the first in the hand
+            up = next((r for r, a in reversed(self.t2_zones) if a[0] == "hover" and a[1] is card and r.h > 300), None)
+            if up is None:
+                return
+            nr = pygame.Rect(up.x - lw - 8 if up.x - lw - 8 >= 250 else up.right + 8, 0, lw, nr.h)
+            nr.bottom = TH - 30
+        pygame.draw.rect(surf, PARCH_BG, nr, border_radius=8)
+        pygame.draw.rect(surf, PARCH_BORDER, nr, 2, border_radius=8)
+        for i, (l, ink) in enumerate(notes):
+            self._txt(surf, l, (nr.x + 10, nr.y + 7 + i * 18), "xs", ink)
 
     def _draw_vault_drawer(self, surf, g, me, by_card, act):
         pl = g.p[me]
         cards = [(i, g.cards[v["id"]]) for i, v in enumerate(pl.vault) if not v["used"]]
-        mw = min(1180, max(420, len(cards) * 210 + 48))
-        mh = 350
-        mr = pygame.Rect((TW - mw) // 2, 340, mw, mh)
+        mw = max(420, len(cards) * 250 + 40)
+        mr = pygame.Rect((TW - mw) // 2, 250, mw, 440)
+        self.t2_zones.append((mr, ("noop",)))
         pygame.draw.rect(surf, DARK_PANEL, mr, border_radius=12)
         pygame.draw.rect(surf, PURPLE_BADGE, mr, 2, border_radius=12)
         shut = g.stockpile_shut(me)
-        self._txt(surf, "Your Stockpile (%s)" % (shut or "open"), (mr.x + 22, mr.y + 18), "m", CREAM)
+        self._txt(surf, "Your Stockpile (%s). You have %d Key%s." % (shut or "open", pl.keys, "" if pl.keys == 1 else "s"), (mr.x + 22, mr.y + 18), "m" if mw > 700 else "s", CREAM, maxw=mw - 130)
         close_r = pygame.Rect(mr.right - 92, mr.y + 14, 74, 32)
         pygame.draw.rect(surf, DARK_BTN, close_r, border_radius=6)
         pygame.draw.rect(surf, DARK_BORDER, close_r, 1, border_radius=6)
         self._txt(surf, "Close", (close_r.centerx, close_r.y + 7), "xs", CREAM, center=True)
         self.t2_zones.append((close_r, ("t2_vault",)))
         cx = mr.x + 24
-        for idx, card in cards[:5]:
-            cr = pygame.Rect(cx, mr.y + 62, 194, 266)
+        for idx, card in cards:
+            cr = pygame.Rect(cx, mr.y + 60, 236, 360)
             oi = by_card.get(("vault", idx))
-            self._draw_hand_card(surf, g, me, card, cr, playable=(oi is not None), large=False)
+            self._draw_hand_card(surf, g, me, card, cr, playable=(oi is not None), large=True)
             if oi is not None:
                 self.t2_zones.append((cr, act(oi)))
             self.t2_zones.append((cr, ("hover", card, None, ("vault", None))))
-            cx += 208
+            cx += 250
 
     def _draw_rival_citadel_drawer(self, surf, g, foe):
         pl = g.p[foe]
         cards = [g.cards[st["id"]] for slot, st in pl.cit.items() if st["state"] == "zone" and not (slot == "icon" and pl.icon_cast)]
         cards += [g.cards[v["id"]] for v in pl.vault if not v["used"]]
         mr = pygame.Rect(24, 64, 520, min(640, 86 + len(cards) * 32))
+        self.t2_zones.append((mr, ("noop",)))
         pygame.draw.rect(surf, DARK_PANEL, mr, border_radius=10)
         pygame.draw.rect(surf, GOLD_BORDER, mr, 2, border_radius=10)
         self._txt(surf, "Rival Citadel and Stockpile", (mr.x + 16, mr.y + 14), "m", GOLD_TXT)
@@ -1698,6 +1745,7 @@ class Table2App(V.App):
 
     def _draw_log_drawer(self, surf, g):
         mr = pygame.Rect(TW - 520, 70, 500, TH - 110)
+        self.t2_zones.append((mr, ("noop",)))
         pygame.draw.rect(surf, DARK_PANEL, mr, border_radius=12)
         pygame.draw.rect(surf, GOLD_BORDER, mr, 2, border_radius=12)
         self._txt(surf, "Game Log", (mr.x + 20, mr.y + 16), "m", GOLD_TXT)
@@ -1718,18 +1766,23 @@ class Table2App(V.App):
             yy += 22
 
     def _draw_settings_drawer(self, surf):
-        mr = pygame.Rect(TW - 330, 70, 310, 300)
+        btns = [
+            ("Rival pace: %s (P)" % ("Quick" if self.quick else "Steady"), ("pace",)),
+            ("Movement: %s (M)" % ("Off" if self.still else "On"), ("t2_still",)),
+            ("Sound: %s" % ("Off" if self.fx.muted else "On"), ("t2_mute",)),
+            ("Fullscreen (F11)", ("t2_full",)),
+            ("Tips: %s" % ("Off" if self.tips is None else "On"), ("t2_tips_toggle",)),
+            ("The old table", ("t2_classic",)),
+            ("Leave game", ("leave",)),
+        ]
+        if self.hot:
+            btns.pop(0)
+        mr = pygame.Rect(TW - 330, 70, 310, 64 + 46 * len(btns))
+        self.t2_zones.append((mr, ("noop",)))
         pygame.draw.rect(surf, DARK_PANEL, mr, border_radius=12)
         pygame.draw.rect(surf, GOLD_BORDER, mr, 2, border_radius=12)
         self._txt(surf, "Settings", (mr.x + 18, mr.y + 16), "m", GOLD_TXT)
-        btns = [
-            ("Rival pace: %s (P)" % ("Quick" if self.quick else "Steady"), ("pace",)),
-            ("Motion: %s (M)" % ("Still" if self.still else "On"), ("t2_still",)),
-            ("Fullscreen (F11)", ("t2_full",)),
-            ("Wenna tips: %s" % ("Off" if self.tips is None else "On"), ("t2_tips_toggle",)),
-            ("Leave game", ("leave",)),
-        ]
-        by = mr.y + 58
+        by = mr.y + 54
         for lab, act_t in btns:
             br = pygame.Rect(mr.x + 16, by, mr.w - 32, 40)
             hot = br.collidepoint(self._mpos2()) if not V.SHOTS else False
@@ -1743,78 +1796,115 @@ class Table2App(V.App):
         veil = pygame.Surface((TW, TH), pygame.SRCALPHA)
         veil.fill((0, 0, 0, 175))
         surf.blit(veil, (0, 0))
-        mr = pygame.Rect(160, 70, TW - 320, TH - 140)
+        mr = pygame.Rect(160, 40, TW - 320, TH - 80)
         pygame.draw.rect(surf, DARK_PANEL, mr, border_radius=14)
         pygame.draw.rect(surf, GOLD_BORDER, mr, 2, border_radius=14)
-        self._txt(surf, "How to play RADFALL: the Card Game", (mr.x + 28, mr.y + 22), "l", GOLD_TXT)
-        yy = mr.y + 74
-        for item in V.HELP:
-            for ln in self._wrap2(item, "s", mr.w - 56):
-                if yy < mr.bottom - 36:
-                    self._txt(surf, ln, (mr.x + 28, yy), "s", CREAM)
-                    yy += 24
-            yy += 8
-        self._txt(surf, "Click anywhere or press F1 / Esc to close.", (mr.centerx, mr.bottom - 34), "xs", DIM_TXT, center=True)
+        self._txt(surf, "How to play, in three minutes", (mr.x + 28, mr.y + 20), "l", GOLD_TXT)
+        paras = [self._wrap2(C.shown(q).replace("The lines there say who would fall.", "Point at a blocker to see who would fall."), "s", mr.w - 56) for q in V.HELP]
+        n = sum(len(q) for q in paras)
+        step = min(24, (mr.h - 116 - 6 * len(paras)) // n)      # every line of it: the last ones used to fall off the page
+        gap = min(12, (mr.h - 116 - step * n) // len(paras))
+        yy = mr.y + 68
+        for q in paras:
+            for ln in q:
+                self._txt(surf, ln, (mr.x + 28, yy), "s", CREAM)
+                yy += step
+            yy += gap
+        self._help_end = (yy, mr.bottom - 36)
+        self._txt(surf, "Click anywhere, or press F1 or Esc, to close.", (mr.centerx, mr.bottom - 32), "xs", DIM_TXT, center=True)
 
     def _draw_quit_overlay(self, surf):
         veil = pygame.Surface((TW, TH), pygame.SRCALPHA)
         veil.fill((0, 0, 0, 170))
         surf.blit(veil, (0, 0))
-        mr = pygame.Rect(TW // 2 - 240, TH // 2 - 110, 480, 220)
+        self.t2_zones = []
+        mr = pygame.Rect(TW // 2 - 300, TH // 2 - 110, 600, 220)
         pygame.draw.rect(surf, DARK_PANEL, mr, border_radius=12)
         pygame.draw.rect(surf, GOLD_BORDER, mr, 2, border_radius=12)
         self._txt(surf, "Leave this game?", (mr.centerx, mr.y + 28), "l", GOLD_TXT, center=True)
-        self._txt(surf, "Your game is kept so you can come back.", (mr.centerx, mr.y + 84), "s", CREAM, center=True)
-        yes_r = pygame.Rect(mr.x + 36, mr.bottom - 74, 190, 48)
-        no_r = pygame.Rect(mr.right - 226, mr.bottom - 74, 190, 48)
-        _draw_gradient_button(surf, yes_r, GOLD_BTN_TOP, GOLD_BTN_BOT, GOLD_BORDER, radius=8)
-        self._txt(surf, "Leave", (yes_r.centerx, yes_r.y + 11), "m", DARK_INK, center=True)
-        pygame.draw.rect(surf, DARK_BTN, no_r, border_radius=8)
-        pygame.draw.rect(surf, DARK_BORDER, no_r, 1, border_radius=8)
-        self._txt(surf, "Stay", (no_r.centerx, no_r.y + 11), "m", CREAM, center=True)
+        words = "This game could not be saved: the folder can't be written." if not self.kept else "The story keeps it. Press Go on to come back." if self.in_story else "Your game is kept. Press Go on to come back."
+        self._txt(surf, words, (mr.centerx, mr.y + 84), "s", CREAM if self.kept else RAD_WARN, center=True)
+        yes_r = pygame.Rect(mr.x + 60, mr.bottom - 74, 220, 48)
+        no_r = pygame.Rect(mr.right - 280, mr.bottom - 74, 220, 48)
+        pygame.draw.rect(surf, DARK_BTN, yes_r, border_radius=8)
+        pygame.draw.rect(surf, DARK_BORDER, yes_r, 1, border_radius=8)
+        self._txt(surf, "Leave", (yes_r.centerx, yes_r.y + 13), "m", CREAM, center=True)
+        _draw_gradient_button(surf, no_r, GOLD_BTN_TOP, GOLD_BTN_BOT, GOLD_BORDER, radius=8)
+        self._txt(surf, "Keep playing (Esc)", (no_r.centerx, no_r.y + 13), "m", DARK_INK, center=True)
         self.t2_zones.append((yes_r, ("quit_yes",)))
         self.t2_zones.append((no_r, ("quit_no",)))
 
     def _draw_curtain_overlay(self, surf, g):
+        self.t2_zones, self.rows_at = [], []                 # the cards under it are the other player's
         surf.fill(DARK_BG)
-        who = g.p[self.curtain].name
-        self._txt(surf, "Pass the seat to %s" % who, (TW // 2, TH // 2 - 60), "xl", GOLD_TXT, center=True)
-        r = pygame.Rect(TW // 2 - 160, TH // 2 + 20, 320, 68)
+        who = g.p[self.curtain]
+        chief = self.cards.get(who.deckinfo["citadel"].get("chief"))
+        if chief is not None:
+            surf.blit(self._chief_portrait(chief, 130), (TW // 2 - 130, 190))
+        self._txt(surf, "Pass the screen to %s" % who.name, (TW // 2, TH // 2 - 60), "xl", GOLD_TXT, center=True)
+        r = pygame.Rect(TW // 2 - 260, TH // 2 + 20, 520, 68)
         _draw_gradient_button(surf, r, GOLD_BTN_TOP, GOLD_BTN_BOT, GOLD_BORDER, radius=10)
-        self._txt(surf, "Ready", (r.centerx, r.y + 18), "l", DARK_INK, center=True)
+        self._txt(surf, "I am %s. Show me." % who.name, (r.centerx, r.y + 22), "m", DARK_INK, maxw=490, center=True)
         self.t2_zones.append((r, ("uncurtain",)))
 
     def _draw_end_overlay(self, surf, g):
         veil = pygame.Surface((TW, TH), pygame.SRCALPHA)
         veil.fill((0, 0, 0, 175))
         surf.blit(veil, (0, 0))
-        mr = pygame.Rect(TW // 2 - 340, TH // 2 - 180, 680, 360)
+        self.t2_zones, self.rows_at = [], []
+        mr = pygame.Rect(TW // 2 - 560, 110, 1120, 830)
         pygame.draw.rect(surf, DARK_PANEL, mr, border_radius=14)
         pygame.draw.rect(surf, GOLD_BORDER, mr, 2, border_radius=14)
-        win_pid, way = g.over.get("winner"), g.over.get("why", "")
+        win_pid, way = g.over.get("winner"), g.over.get("why", "").split(":")[0]
         if win_pid is None:
-            self._txt(surf, "Game drawn", (mr.centerx, mr.y + 34), "xl", GOLD_TXT, center=True)
-            self._txt(surf, way, (mr.centerx, mr.y + 102), "l", CREAM, center=True)
-            desc = "Neither side walked away with the road."
+            title, desc = "Nobody wins", g.over.get("why", "").rstrip(".") + "."
         else:
-            w_name = g.p[win_pid].name
-            l_name = g.p[1 - win_pid].name
-            self._txt(surf, "%s wins" % w_name, (mr.centerx, mr.y + 34), "xl", GOLD_TXT, center=True)
-            self._txt(surf, way, (mr.centerx, mr.y + 102), "l", CREAM, center=True)
-            desc = V.WINS.get(way, ("{w} won the game.", "{w} won the game."))[0].format(w=w_name, l=l_name)
-        yy = mr.y + 160
-        for ln in self._wrap2(desc, "s", mr.w - 64)[:3]:
-            self._txt(surf, ln, (mr.centerx, yy), "s", DIM_TXT, center=True)
+            win, lose = g.p[win_pid], g.p[1 - win_pid]
+            title = "You win" if win.human and not self.hot else C.many("%s wins" % win.name)
+            desc = V.WINS.get(way, (way + ".",) * 2)[0 if win.human else 1].format(w=win.name, l=lose.name)
+        self._txt(surf, title, (mr.x + 40, mr.y + 28), "xl", GOLD_TXT)
+        self._txt(surf, C.shown(way[:1].upper() + way[1:]), (mr.x + 40, mr.y + 82), "l", CREAM)
+        chief = self.cards.get(g.p[win_pid].deckinfo["citadel"].get("chief")) if win_pid is not None else None
+        if chief is not None:
+            surf.blit(self._chief_portrait(chief, 105), (mr.right - 250, mr.y + 26))
+        yy = mr.y + 128
+        for ln in self._wrap2(C.shown(desc), "s", 780)[:3]:
+            self._txt(surf, ln, (mr.x + 40, yy), "s", CREAM)
             yy += 26
-        b1 = pygame.Rect(mr.x + 48, mr.bottom - 86, 268, 56)
-        b2 = pygame.Rect(mr.right - 316, mr.bottom - 86, 268, 56)
-        _draw_gradient_button(surf, b1, GOLD_BTN_TOP, GOLD_BTN_BOT, GOLD_BORDER, radius=10)
-        self._txt(surf, "Go on with story" if self.in_story else "Back to welcome", (b1.centerx, b1.y + 14), "m", DARK_INK, center=True)
-        pygame.draw.rect(surf, DARK_BTN, b2, border_radius=10)
-        pygame.draw.rect(surf, DARK_BORDER, b2, 1, border_radius=10)
-        self._txt(surf, "Look at table", (b2.centerx, b2.y + 14), "m", CREAM, center=True)
-        self.t2_zones.append((b1, ("story_on",) if self.in_story else ("again",)))
-        self.t2_zones.append((b2, ("look",)))
+        if self.fresh:
+            self._txt(surf, "New on the wall: " + ", ".join(self.fresh[:3]) + (" and %d more" % (len(self.fresh) - 3) if len(self.fresh) > 3 else ""), (mr.x + 40, yy + 4), "s", RAD_GREEN, maxw=800)
+        yy = mr.y + 254
+        cols = (40, 330, 430, 550, 700, 850, 960)
+        for x, head in zip(cols, ("Round %d" % g.round_no(), "Life", "Rads", "Reckoning", "Survivors", "Hand", "Deck")):
+            self._txt(surf, head, (mr.x + x, yy), "s", GOLD_TXT)
+        for i, pl in enumerate(g.p):
+            for x, v in zip(cols, (pl.name, max(0, pl.life), "%d of 10" % pl.rads, "%d of 15" % pl.reck, len(g.survivors(i)), len(pl.hand), len(pl.deck))):
+                self._txt(surf, v, (mr.x + x, yy + 28 + 26 * i), "s", CREAM, maxw=280 if x == 40 else None)
+        yy += 104
+        self._txt(surf, "How it ended", (mr.x + 40, yy), "m", GOLD_TXT)
+        yy += 34
+        heads = [i for i, l in enumerate(g.log) if l.startswith("---")] or [0]
+        at = heads[-1] if len(g.log) - heads[-1] > 3 or len(heads) < 2 else heads[-2]
+        last = [w for l in g.log[at:] if l.strip("- ") for w in self._wrap2(l.strip("- ") if l.startswith("---") else l, "xs", mr.w - 80)]
+        after = self._wrap2("%s: %s" % (K.VOICE, K.after(g)), "s", mr.w - 80) if self.tips is not None else []
+        room = (mr.bottom - 96 - yy - 26 * len(after)) // 20
+        for l in (["..."] + last[-(room - 1):] if len(last) > room else last):
+            self._txt(surf, l, (mr.x + 40, yy), "xs", CREAM)
+            yy += 20
+        for i, l in enumerate(after):
+            self._txt(surf, l, (mr.x + 40, mr.bottom - 92 - 26 * (len(after) - i)), "s", RAD_GREEN)
+        btns = [("Go on with the story", ("story_on",)), ("Look at the table", ("look",))] if self.in_story else \
+               [("Deal again, same decks", ("redeal",)), ("Look at the table", ("look",)), ("Back to the welcome", ("again",))]
+        for i, (lab, a) in enumerate(btns):
+            b = pygame.Rect(mr.x + 40 + i * 350, mr.bottom - 80, 330, 56)
+            if i == 0:
+                _draw_gradient_button(surf, b, GOLD_BTN_TOP, GOLD_BTN_BOT, GOLD_BORDER, radius=10)
+            else:
+                pygame.draw.rect(surf, DARK_BTN, b, border_radius=10)
+                pygame.draw.rect(surf, DARK_BORDER, b, 1, border_radius=10)
+            self._txt(surf, lab, (b.centerx, b.y + 18), "m", DARK_INK if i == 0 else CREAM, center=True)
+            self.t2_zones.append((b, a))
+            self.rows_at.append((a, None, 0, None, None))
 
     # ---------- Input & Actions ----------
 
@@ -1829,37 +1919,67 @@ class Table2App(V.App):
             self.full = False
             self.win = pygame.display.set_mode(self.t2_size0, pygame.RESIZABLE)
 
-    def start(self, seed=None, tips=None):
+    def _fresh_table(self):
         self._fx_life = {}
         self._fx_uids = set()
         self._fx_turn = None
         self._fx_over = False
         self.drag = None
-        super().start(seed=seed, tips=tips)
+        self.log_open = self.settings_open = self.vault_open = self.rival_cit_open = False
         self.fx.play_music("fight")
+
+    def start(self, seed=None, tips=None):
+        super().start(seed=seed, tips=tips)
+        if self.stage == "table":
+            self._fresh_table()
+
+    def turn_page(self, i):
+        super().turn_page(i)
+        if self.stage == "table":                            # a chapter's game was dealt: its Life must not count down from the last one's
+            self._fresh_table()
 
     def _handle_home_action(self, act):
         if not act:
             return
         kind = act.get("action")
         if kind == "play":
-            you = act.get("deck_key") or "glass"
-            diff = act.get("difficulty") or "thick"
-            others = [k for k in HOME.ALL_DECK_ORDER if k in self.decks and k != you]
-            rival = random.choice(others) if others else ("rust" if you != "rust" else "glass")
-            self.hot = self.telling = False
-            self.side = {"you": False, "rival": False}
-            self.pick.update(diff=diff, dice="game", you=you, rival=rival)
+            you, two = act.get("deck_key") or "glass", bool(act.get("two"))
+            rival = act.get("rival")
+            if rival is None:
+                rival = random.choice([k for k in self.home.deck_list("one") if k != you])
+            self.hot, self.telling = two, False
+            self.side = {"you": you in self.pairs, "rival": rival in self.pairs}
+            self.pick.update(diff=act.get("difficulty") or "thick", dice=act.get("dice") or "game", you=you, rival=rival)
             self.start()
-        elif kind == "story":
-            you = self.home.selected_deck_key or "glass"
-            diff = HOME.DIFFICULTIES[self.home.difficulty_idx][0]
-            self.hot = False
-            self.telling = True
-            self.pick.update(diff=diff, dice="game", you=you, rival=None)
+        elif kind == "resume" and self.waiting is not None:
+            self.resume()
+            if self.stage == "table":
+                self._fresh_table()
+        elif kind == "story_go" and self.told is not None:
+            self.go_on_with_story()
+            if self.stage == "table":
+                self._fresh_table()
+        elif kind == "story_begin":
+            self.hot, self.telling = False, True
+            self.pick.update(diff=act.get("difficulty") or "thick", dice=act.get("dice") or "game", you=act["deck_key"], rival=None)
             self.begin_story()
+        elif kind == "first":
+            self.first_game()
+        elif kind == "builder":
+            d = self.deck(act["deck_key"])
+            fs = d.get("factions") or [d["faction"]]
+            self.open_builder(d["faction"], next((f for f in fs if f != d["faction"]), None))
+        elif kind == "help":
+            self.help = not self.help
+        elif kind == "classic":
+            self.switch = True
 
     def click(self, action):
+        if action[0] == "b_save":
+            super().click(action)
+            if self.b["note"].startswith("Saved."):    # you've just built it, so it's the one Play means now
+                self.home._activate("select_deck", C.my_key(self.fac, self.b["deck"]))
+            return
         if action[0] == "t2_log":
             self.log_open = not self.log_open
             self.recap = False
@@ -1882,6 +2002,14 @@ class Table2App(V.App):
         if action[0] == "t2_citadel_focus":
             self.citadel_focus = not self.citadel_focus
             self.fx.play("ui_click")
+            return
+        if action[0] == "t2_more":
+            self.t2_page += 1
+            self.fx.play("ui_click")
+            return
+        if action[0] == "t2_classic":
+            self.keep()
+            self.switch = True
             return
         if action[0] == "t2_still":
             self.still = not self.still
@@ -1906,12 +2034,14 @@ class Table2App(V.App):
                 self.fx.play("block")
             else:
                 self.fx.play("ui_click")
+        if action[0] in ("opt", "sure", "back", "leave", "look", "again", "quit_yes", "uncurtain"):
+            self.log_open = self.settings_open = self.vault_open = self.rival_cit_open = False
         super().click(action)
         if self.stage == "welcome":
             self.fx.play_music("title")
 
     def loop(self):
-        while True:
+        while not self.switch:
             dt = self.clock.tick(60 if (self.busy() or self.fx.is_busy() or (self.drag and self.drag.get("active"))) else 30) / 1000.0
             self.fx.update(dt)
             for ev in pygame.event.get():
@@ -1929,8 +2059,12 @@ class Table2App(V.App):
                     self._toggle_fullscreen()
                     continue
                 # Step 5: HomeScreen owns the welcome stage (Home, Decks, Cards, The story, The wall)
-                if self.stage == "welcome" and not self.hot:
-                    if ev.type == pygame.KEYDOWN and ev.key == pygame.K_ESCAPE and not self.home.show_diff_menu:
+                if self.stage == "welcome":
+                    if self.help:                            # a page is open: any key or click closes it
+                        if ev.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
+                            self.help = False
+                        continue
+                    if ev.type == pygame.KEYDOWN and ev.key == pygame.K_ESCAPE and not self.home.show_diff_menu and self.home.ask is None:
                         return
                     act = self.home.handle_event(ev, self.win.get_size())
                     if act is not None:
@@ -1957,13 +2091,10 @@ class Table2App(V.App):
                             self.log_open = not self.log_open
                         elif ev.key == pygame.K_p:
                             self.click(("pace",))
-                            self.fx.toggle_pause()
                         elif ev.key == pygame.K_a:
                             self.click(("every",))
                         elif ev.key == pygame.K_m:
-                            self.fx.toggle_mute()
-                            self.still = not self.still
-                            self.fx.set_reduced_motion(self.still)
+                            self.click(("t2_still",))
                         elif ev.key == pygame.K_z and self.can_go_back():
                             self.click(("back",))
                         elif ev.key == pygame.K_SPACE and self.acting and not self.log_open:
@@ -1975,6 +2106,8 @@ class Table2App(V.App):
                             self.help = self.recap = False
                         elif self.ask_quit:
                             self.ask_quit = False
+                        elif self.stage == "table" and self.sub is not None:
+                            self.sub = None                  # an open list closes first; only then does Esc mean the game
                         elif self.stage == "table" and self.g is not None and not self.g.over:
                             self.ask_quit = True
                         elif self.stage in ("table", "builder", "story", "wall"):
@@ -2048,6 +2181,184 @@ class Table2App(V.App):
             self.note_turn()
             self.draw()
 
+    @staticmethod
+    def _row(perms, x, w, y, cw, ch, gap):
+        left = x + (w - len(perms) * cw - (len(perms) - 1) * gap) // 2
+        return [(pm, left + i * (cw + gap), y, cw, ch) for i, pm in enumerate(perms)]
+
+    def _places(self, perms, is_me):
+        """[(who, x, y, width, height)]. Up to nine lie in one row. Above that those who fight stand in front, near the middle line, and Gear and
+        Outposts lie behind them on low tiles; only a real crowd falls back on a plain grid. (Nineteen in one row ran off both edges.)"""
+        n, x, w = len(perms), 460, 1010
+        if n <= 9:
+            gap = 22 if n <= 7 else 12
+            cw = min(164, (w - gap * (n - 1)) // n)
+            return self._row(perms, x, w, 490 if is_me else 258 if n <= 7 else 262, cw, max(138, int(cw * 0.96)), gap)
+        front = [q for q in perms if q.kind not in ("Gear", "Outpost", "Banner")]
+        back = [q for q in perms if q not in front]
+        if front and back and len(front) <= 10 and len(back) <= 12:
+            cw = min(132, (w - 10 * (len(front) - 1)) // len(front))
+            low = min(118, (860 - 8 * (len(back) - 1)) // len(back))       # behind, clear of the Sites at the left
+            return self._row(front, x, w, 490 if is_me else 308, cw, 138 if is_me else 130, 10) + \
+                self._row(back, 570, 860, 640 if is_me else 238, low, 62, 8)
+        perms = front + back if is_me else back + front
+        rows = 2 if n <= 20 else 3
+        per, tall = (n + rows - 1) // rows, 256 if is_me else 178
+        cw = min(118, (w - 8 * (per - 1)) // per)
+        ch = min(int(cw * 0.96), (tall - 8 * (rows - 1)) // rows)
+        return [q for r in range(rows) for q in self._row(perms[r * per:(r + 1) * per], x, w, (480 if is_me else 262) + r * (ch + 8), cw, ch, 8)]
+
+    def _reached(self, g, opts, by_card):
+        """The answers some spot on the table already gives, read from the spots themselves and not from what was meant to be drawn."""
+        got = {v for k, vs in by_card.items() if k[0] == "vault" for v in ((vs,) if isinstance(vs, int) else vs)}      # one click further, in the Stockpile's drawer
+        for r, a in self.t2_zones:
+            if a[0] == "opt":
+                got.add(a[1])
+            elif a[0] == "sub" and isinstance(a[1], list):
+                got.update(a[1])
+            elif a[0] == "sub" and isinstance(a[1], int):
+                got.update(i for i, o in enumerate(opts) if o.get("tag") == "equip" and o.get("gear") == a[1])
+        return got
+
+    def _strip_rows(self, g, me, d, opts, by_card):
+        """[(words, action, card)] for every answer that has no spot of its own."""
+        rows, gear = [], []
+        if self.sub is not None or d["kind"] not in ("main", "respond", "counter", "block", "mulligan"):
+            return rows
+        got = self._reached(g, opts, by_card)
+        for i, o in sorted(enumerate(opts), key=lambda q: q[1].get("tag") not in ("own", "stand")):
+            if i in got:
+                continue
+            tag, pm = o.get("tag"), g.perm(o["uid"]) if o.get("uid") is not None else None
+            if tag == "equip":
+                if o["gear"] not in gear:
+                    gear.append(o["gear"])
+                    q = g.perm(o["gear"])
+                    on = g.perm(q.att) if q.att is not None else None
+                    rows.append(("%s %s%s" % ("Move" if on else "Equip", V.short_name(q.card), " (on %s)" % V.short_name(on.card) if on else ""), ("sub", o["gear"]), q.card))
+                continue
+            lab = {"shard": "Break a Shard: Dig 1", "debtrad": "Take a Rad to clear 1 Debt"}.get(tag) or o["label"].replace("(1 Rads", "(1 Rad")
+            rows.append((lab, ("opt", i), o.get("card") or (pm.card if pm else None)))
+        return rows
+
+    def _dearer(self, g, me, card):
+        return 0 if card.get("vault") else sum(k for k, _ in g.cost_parts(me, card))
+
+    def _prompt_rows(self, g, me, d, opts):
+        """(header, [(words, action, card, perm, is default)]) of the list that lies open, or None when the table itself is the question."""
+        kind, haul = d["kind"], _is_haul_prompt(d)
+        # Main/attackers/at_icon/block/respond/mulligan play directly on the table unless a sub-menu is open
+        if self.sub is None and not haul and kind in ("main", "attackers", "at_icon", "block", "respond", "mulligan"):
+            return None
+        rows, back = [], ("Back", ("sub", None), None, None, False)
+        header = d["prompt"].replace("%s, your" % g.p[d["pid"]].name, "Your")
+        where = lambda o: g.perm(o["uid"]) if o.get("uid") is not None else None
+        if isinstance(self.sub, tuple) and self.sub[1] < len(opts):
+            o = opts[self.sub[1]]
+            bad = X.ends_you(g, d["pid"], o)
+            who = o["card"]["name"].split(",")[0] if o.get("card") else "it"
+            header = bad or "You hold nothing it would work on."
+            rows = [("Keep %s" % who, ("sub", None), None, None, True),
+                    ("Use %s and lose" % who if bad else "Use %s anyway" % who, ("sure", self.sub[1]), o.get("card"), None, False)]
+        elif isinstance(self.sub, list):
+            header = "Choose an action"
+            seen = set()
+            for i in self.sub:
+                if i >= len(opts):
+                    continue
+                o = opts[i]
+                if o.get("tag") == "equip":
+                    if o["gear"] not in seen:
+                        seen.add(o["gear"])
+                        q = g.perm(o["gear"])
+                        rows.append(("Equip %s" % q.name, ("sub", o["gear"]), q.card, q, False))
+                    continue
+                pm = where(o)
+                rows.append((o["label"].replace("(1 Rads", "(1 Rad") + X.relic_words(g, d["pid"], o), ("opt", i), o.get("card") or (pm.card if pm else None), pm, False))
+            rows.append(back)
+        elif self.sub is not None:
+            gear = g.perm(self.sub)
+            header = "Equip %s onto:" % (gear.name if gear else "Gear")
+            for i, o in enumerate(opts):
+                if o.get("tag") == "equip" and o.get("gear") == self.sub and g.perm(o["uid"]):
+                    pm = g.perm(o["uid"])
+                    lab = _clean_target_label(g, o, me)
+                    if "): " in o["label"]:                  # moving it would drop a hurt survivor
+                        header += " " + o["label"].split("): ", 1)[1].rstrip("!.") + "."
+                    badge = _merged_keyword_badge(g, gear.card if gear else None, pm)
+                    if badge:
+                        lab += "  [%s]" % badge
+                    rows.append((lab, ("opt", i), pm.card, pm, False))
+            rows.append(back)
+        elif haul:
+            # Gamerz Fix 1: One compact Haul box with "Keep Gear as is" lit default
+            header = "Haul - Move Gear?"
+            for i, o in enumerate(opts):
+                low = o["label"].lower()
+                if "leave" in low or "keep" in low:
+                    rows.insert(0, ("Keep Gear as is", ("opt", i), None, None, True))
+                else:
+                    rows.append(("Move Gear: " + o["label"], ("opt", i), o.get("card"), where(o), False))
+        else:
+            for i, o in enumerate(opts):
+                pm = where(o)
+                lab = _clean_target_label(g, o, me)
+                if kind == "search" and o.get("card"):
+                    lab += X.in_the_deck(o["card"], self.cost_words(o["card"]))
+                elif o.get("tag") == "x" and kind == "x":
+                    lab += ": " + X.x_words(g, d["pid"], o["value"])
+                rows.append((lab, ("opt", i), o.get("card") or (pm.card if pm else None), pm, bool(d["multi"]) and i in self.multi))
+        return header, rows
+
+    def _callout_lines(self, g, me, d, opts):
+        """(who speaks, [(line, bad)], has it the tips button)."""
+        coach = self.coach_line()
+        if coach:
+            for old, new in SAID_HERE:                       # the tips were written for the old table's list of lines
+                coach = coach.replace(old, new)
+            out = [(l, False) for l in self._wrap2(coach, "s", 376)]
+            if d and opts and d["pid"] == me and self.multi and d["kind"] in ("attackers", "at_icon"):      # the sum, once somebody is picked
+                notes = (X.attack_notes if d["kind"] == "attackers" else X.icon_notes)(g, me, [opts[i]["value"] for i in sorted(self.multi)])
+                out = [(l, False) for n in notes for l in self._wrap2(n, "s", 376)] or out
+            return K.VOICE, out, True
+        out = []
+        put = lambda words, bad=False: out.extend((l, bad) for l in self._wrap2(words, "s", 376))
+        if self.tip and self.tip[0] == len(g.log) and d is self.tip[1]:      # why the card just clicked does nothing
+            put(self.tip[2])
+        if d and opts and d["pid"] == me:
+            if d["kind"] == "attackers":
+                notes = X.attack_notes(g, me, [opts[i]["value"] for i in sorted(self.multi)])
+            elif d["kind"] == "at_icon":
+                notes = X.icon_notes(g, me, [opts[i]["value"] for i in sorted(self.multi)])
+            else:
+                notes = self.fight_lines(d)
+            for n in notes:
+                put(n)
+            gone = K.stopped(g, me) if d["kind"] == "main" else None
+            if gone:
+                put("They stopped %s: it did nothing, and it's spent." % gone, True)
+            for l, bad in X.clock_notes(g, me):
+                if d["kind"] != "main" and l.startswith("One more hit") and any("that ends it" in n for n in notes):
+                    continue                                 # the line above says this very fight does it
+                if d["kind"] == "main" or not l.startswith("To stop it"):
+                    put(l, bad)
+        elif self.acting:
+            for l in self.step[-6:]:
+                put(l.strip("- "))
+            out = out[-9:]
+        return None, out, False
+
+    def _draw_side_notes(self, surf, g, me, foe):
+        """What a card has left standing over a side: resources that wait, the weather, a top card that lies open."""
+        for q, y in ((foe, 172), (me, 896)):
+            x = 1100 if q == me else 1100
+            got = X.side_notes(g, me, q)
+            for l, c in got[:3]:
+                w, h = self._txt(surf, l, (x, y), "xs", GOLD_TXT, maxw=460)
+                if c is not None:
+                    self.t2_zones.append((pygame.Rect(x, y, w, h), ("hover", c, None, None)))
+                y += 18 if q == foe else -18
+
 
 def main():
     app = Table2App()
@@ -2067,7 +2378,7 @@ def main():
         pygame.quit()
         return 3
     pygame.quit()
-    return 0
+    return "switch" if app.switch else 0
 
 
 if __name__ == "__main__":

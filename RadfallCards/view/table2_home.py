@@ -62,6 +62,8 @@ COL_PARCHMENT_ALT = (214, 200, 172)
 COL_SOOT = (30, 23, 17)
 COL_SOOT_SOFT = (74, 58, 42)
 COL_DARK_TRACK = (56, 50, 44)
+COL_LIT = (150, 220, 90)
+COL_WARN = (255, 176, 140)
 COL_RULE = (210, 196, 172, 48)
 
 TABS = [
@@ -92,13 +94,6 @@ PLAYS_BLURB = {
 # Order matching Doc's approved home mockup (4 featured decks on Home shelf).
 FEATURED_DECK_ORDER = ["glass", "rust", "hollow", "road"]
 ALL_DECK_ORDER = ["glass", "rust", "hollow", "road", "spire", "ring", "glow", "choir"]
-
-# Sample jobs matching RADFALL_home_DOC_v1.jpg (ready for Step 6 live wiring).
-DEFAULT_JOBS = [
-    {"title": "Win a fight with a Rig", "have": 2, "need": 3, "reward": "50 Caps"},
-    {"title": "Play 10 Sites", "have": 7, "need": 10, "reward": "a Lens card"},
-    {"title": "Finish a story chapter", "have": 0, "need": 1, "reward": "a new table"},
-]
 
 CARD_KINDS = ["All", "Survivor", "Legend", "Site", "Tactic", "Gear", "Rig", "Outpost", "Icon"]
 
@@ -141,11 +136,12 @@ class FontRack:
         if key not in self._cache:
             path = self._bold_path if bold else self._reg_path
             try:
-                f = pygame.font.Font(path, size)
+                # pygame's own letters are a third smaller at the same number. Windows has none of the files above, so every word on the home was tiny there
+                f = pygame.font.Font(path, size if path else round(size * 1.35))
                 if bold and path == self._reg_path:
                     f.set_bold(True)
             except Exception:
-                f = pygame.font.Font(None, size)
+                f = pygame.font.Font(None, round(size * 1.35))
                 if bold:
                     f.set_bold(True)
             self._cache[key] = f
@@ -313,9 +309,6 @@ class HomeScreen:
         wall_data: Optional[Dict[str, Any]] = None,
         table_cfg: Optional[Dict[str, Any]] = None,
         fx: Optional[FX.TableFX] = None,
-        caps: int = 340,
-        jobs: Optional[List[Dict[str, Any]]] = None,
-        story_chapter_index: int = 2,
     ) -> None:
         self.cards = cards if cards is not None else C.load_cards()
         self.factions = factions if factions is not None else C.derive_factions(self.cards)
@@ -331,15 +324,20 @@ class HomeScreen:
         self.table_cfg["faction_colour_names"] = {f: v.get("colour") for f, v in self.factions.items()}
 
         self.fx = fx
-        self.caps = caps
-        self.jobs = jobs if jobs is not None else list(DEFAULT_JOBS)
-        self.story_chapter_index = story_chapter_index
+        # Nothing here is made up: what the page says of your story, your game and your wall comes in through sync()
+        self.waiting, self.told, self.note, self.trouble, self.fresh = None, None, "", [], []
+        self.marks: List[Dict[str, Any]] = []
+        self.dice, self.two, self.rival_key = "game", False, None
+        self.picked = False                                  # you chose a deck here yourself
+        self.ask: Optional[Dict[str, Any]] = None            # a question over the page
+        self.lit: Optional[Tuple[str, str]] = None           # the keyboard's place
+        self.deck_view, self.deck_page = "one", 0
 
         self.fonts = FontRack()
         self.canvas = pygame.Surface((BASE_W, BASE_H))
         self.active_tab = "home"
         self.selected_deck_key = "glass" if "glass" in self.decks else next(iter(self.decks))
-        self.last_played_deck_key = self.selected_deck_key
+        self.last_played_deck_key = None
         self.difficulty_idx = 1  # "In the thick of it"
         self.show_diff_menu = False
 
@@ -359,6 +357,7 @@ class HomeScreen:
         self._hitboxes: List[Tuple[pygame.Rect, str, Any]] = []
         self._hover_pos: Tuple[int, int] = (-1, -1)
 
+        self.sync()
         if self.fx is not None:
             self.fx.play_music("title")
 
@@ -379,7 +378,7 @@ class HomeScreen:
         return cols, fids
 
     def _deck_chief_card(self, deck_key: str) -> Dict[str, Any]:
-        deck = self.decks[deck_key]
+        deck = self.deck(deck_key)
         cid = deck.get("citadel", {}).get("chief")
         if cid and cid in self.cards:
             return self.cards[cid]
@@ -462,7 +461,7 @@ class HomeScreen:
 
     def _deck_curve(self, deck_key: str) -> List[int]:
         counts = [0] * 7  # 0, 1, 2, 3, 4, 5, 6+
-        deck = self.decks[deck_key]
+        deck = self.deck(deck_key)
         for cid in deck.get("main", []):
             card = self.cards.get(cid)
             if not card or card.get("kind") == "Site":
@@ -498,104 +497,111 @@ class HomeScreen:
     def handle_event(self, event: pygame.event.Event, win_size: Tuple[int, int] = (BASE_W, BASE_H)) -> Optional[Dict[str, Any]]:
         if event.type == pygame.MOUSEMOTION:
             self._hover_pos = self.window_to_logical(event.pos, win_size)
+            if getattr(event, "rel", (0, 0)) != (0, 0):
+                self.lit = None
             return None
-
         if event.type == pygame.KEYDOWN:
-            if self.fx is not None:
-                self.fx.handle_key(event.key)
-            if event.key == pygame.K_ESCAPE and self.show_diff_menu:
-                self.show_diff_menu = False
+            if event.key == pygame.K_ESCAPE:
+                self.show_diff_menu, self.ask, self.lit = False, None, None
                 return None
-            if self.active_tab == "cards":
-                total_pages = max(1, math.ceil(len(self._filtered_cards) / self.cards_per_page))
-                if event.key == pygame.K_RIGHT and self.cards_page + 1 < total_pages:
-                    self.cards_page += 1
-                    if self.fx:
-                        self.fx.play("page")
-                elif event.key == pygame.K_LEFT and self.cards_page > 0:
-                    self.cards_page -= 1
-                    if self.fx:
-                        self.fx.play("page")
-            return None
-
+            if event.key == pygame.K_F1:
+                return {"action": "help"}
+            if self.active_tab == "cards" and self.lit is None and event.key in (pygame.K_LEFT, pygame.K_RIGHT):
+                return self._activate("page_next" if event.key == pygame.K_RIGHT else "page_prev", None)
+            return self._key(event.key, bool(getattr(event, "mod", 0) & pygame.KMOD_SHIFT))[1]
+        if event.type == pygame.MOUSEWHEEL and self.active_tab == "cards":
+            return self._activate("page_next" if event.y < 0 else "page_prev", None)
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             pos = self.window_to_logical(event.pos, win_size)
-            self._hover_pos = pos
+            self._hover_pos, self.lit = pos, None
             for rect, kind, payload in reversed(self._hitboxes):
                 if rect.collidepoint(pos):
+                    if self.show_diff_menu and not kind.startswith("pick_") and kind not in ("noop", "toggle_diff", "classic"):
+                        self.show_diff_menu = False
                     return self._activate(kind, payload)
-            if self.show_diff_menu:
-                self.show_diff_menu = False
+            self.show_diff_menu = False
         return None
 
     def _activate(self, kind: str, payload: Any) -> Optional[Dict[str, Any]]:
+        if kind == "noop":
+            return None
+        if kind == "answer":                                 # a button of the question that lies over the page
+            self.ask, self.lit = None, None
+            self._click("bell" if payload else "click")
+            return payload
         if kind == "tab":
+            self.lit = None
             self.set_tab(payload)
             return None
-        if kind == "select_deck":
-            self.selected_deck_key = payload
-            if self.fx:
-                self.fx.play("click")
-            return None
         if kind == "play":
-            if self.fx:
-                self.fx.play("bell")
-            return {
-                "action": "play",
-                "deck_key": self.selected_deck_key,
-                "difficulty": DIFFICULTIES[self.difficulty_idx][0],
-            }
-        if kind == "toggle_diff":
-            self.show_diff_menu = not self.show_diff_menu
-            if self.fx:
-                self.fx.play("click")
-            return None
-        if kind == "pick_diff":
-            self.difficulty_idx = int(payload)
             self.show_diff_menu = False
-            if self.fx:
-                self.fx.play("click")
-            return None
+            if self.waiting is not None:                     # one press used to deal over the game you had left, and over its copy
+                return self._ask_first(self.act_play())
+            self._click("bell")
+            return self.act_play()
+        if kind == "resume":
+            self._click("bell")
+            return {"action": "resume"}
         if kind == "story_go":
-            if self.fx:
-                self.fx.play("bell")
-            return {"action": "story", "chapter": self.story_chapter_index + 1}
-        if kind == "browse_faction":
-            self.filter_faction = payload
-            self.filter_kind = "All"
+            self._click("bell")
+            return {"action": "story_go"} if self.told is not None else self.act_story()
+        if kind == "story_new":
+            if self.story_open():
+                self.ask = {"title": "Begin the story again?", "lines": [self.told.short(), "Beginning again replaces the story you left."],
+                            "buttons": [("Go on with the story", {"action": "story_go"}), ("Begin again", self.act_story()), ("Not now", None)]}
+                self._click()
+                return None
+            self._click("bell")
+            return self.act_story()
+        if kind == "first" and self.waiting is not None:
+            return self._ask_first({"action": "first"})
+        if kind in ("first", "help", "classic"):
+            self._click()
+            return {"action": kind}
+        if kind == "builder":
+            self._click()
+            return {"action": "builder", "deck_key": payload or self.selected_deck_key}
+        if kind == "select_deck":
+            self.selected_deck_key, self.picked = payload, True
+        elif kind == "toggle_diff":
+            self.show_diff_menu = not self.show_diff_menu
+        elif kind == "pick_diff":
+            self.difficulty_idx = int(payload)
+        elif kind == "pick_dice":
+            self.dice = payload
+        elif kind == "pick_two":
+            self.two = bool(payload)
+        elif kind == "pick_rival":                           # None is a surprise; the arrows go through all of them
+            keys = [None] + self.deck_list("one") + self.deck_list("two") + self.deck_list("mine")
+            self.rival_key = keys[(keys.index(self.rival_key) + payload) % len(keys)] if self.rival_key in keys else None
+        elif kind == "set_rival":
+            self.rival_key = payload
+            self.note = ""
+        elif kind == "deck_view":
+            self.deck_view, self.deck_page = payload, 0
+        elif kind == "deck_page":
+            self.deck_page += payload
+        elif kind == "browse_faction":
+            self.filter_faction, self.filter_kind = payload, "All"
             self._rebuild_card_filter()
             self.set_tab("cards")
             return None
-        if kind == "filter_faction":
+        elif kind == "filter_faction":
             self.filter_faction = payload
             self._rebuild_card_filter()
-            if self.fx:
-                self.fx.play("click")
-            return None
-        if kind == "filter_kind":
+        elif kind == "filter_kind":
             self.filter_kind = payload
             self._rebuild_card_filter()
-            if self.fx:
-                self.fx.play("click")
+        elif kind in ("page_prev", "page_next"):
+            total = max(1, math.ceil(len(self._filtered_cards) / self.cards_per_page))
+            self.cards_page = max(0, min(total - 1, self.cards_page + (1 if kind == "page_next" else -1)))
+            self._click("page")
             return None
-        if kind == "page_prev":
-            if self.cards_page > 0:
-                self.cards_page -= 1
-                if self.fx:
-                    self.fx.play("page")
-            return None
-        if kind == "page_next":
-            total_pages = max(1, math.ceil(len(self._filtered_cards) / self.cards_per_page))
-            if self.cards_page + 1 < total_pages:
-                self.cards_page += 1
-                if self.fx:
-                    self.fx.play("page")
-            return None
-        if kind == "select_card":
+        elif kind == "select_card":
             self.selected_card_id = payload
-            if self.fx:
-                self.fx.play("click")
+        else:
             return None
+        self._click()
         return None
 
     # -- Drawing --
@@ -604,20 +610,16 @@ class HomeScreen:
         """Render the current tab at 1920x1080 onto self.canvas (and optionally blit to target)."""
         self._hitboxes = []
         surf = self.canvas
-
-        if self.active_tab == "home":
-            self._draw_home(surf)
-        elif self.active_tab == "decks":
-            self._draw_decks(surf)
-        elif self.active_tab == "cards":
-            self._draw_cards(surf)
-        elif self.active_tab == "story":
-            self._draw_story(surf)
-        elif self.active_tab == "wall":
-            self._draw_wall(surf)
-
+        {"home": self._draw_home, "decks": self._draw_decks, "cards": self._draw_cards, "story": self._draw_story, "wall": self._draw_wall}[self.active_tab](surf)
         self._draw_topbar(surf)
-
+        if self.show_diff_menu:
+            self._draw_ways(surf)
+        if self.ask is not None:
+            self._draw_ask(surf)
+        if self.lit is not None:
+            r = next((r for r, k, p in reversed(self._hitboxes) if (k, repr(p)) == self.lit), None)
+            if r is not None:
+                pygame.draw.rect(surf, COL_LIT, r.inflate(10, 10), 4, border_radius=14)
         if target is not None:
             self.render_to_window(target)
         return surf
@@ -642,399 +644,168 @@ class HomeScreen:
         bar.fill((14, 13, 12, 224))
         surf.blit(bar, (0, 0))
         pygame.draw.line(surf, (130, 118, 98), (0, 87), (BASE_W, 87), 1)
-
-        # Logo on left
         logo_im = D.logo(50)
         if logo_im is not None:
             surf.blit(logo_im, (44, 19))
         else:
-            ft = self.fonts.get(44, bold=True)
-            surf.blit(ft.render("RADFALL", True, (186, 68, 52)), (44, 18))
-
-        # Navigation tabs
+            surf.blit(self.fonts.get(44, bold=True).render("RADFALL", True, (186, 68, 52)), (44, 18))
         x = 332
         f_nav = self.fonts.get(25, bold=True)
         for tab_id, label in TABS:
             active = tab_id == self.active_tab
-            txt_col = COL_CREAM if active else COL_MUTED
-            ts = f_nav.render(label, True, txt_col)
-            rect = pygame.Rect(x - 10, 18, ts.get_width() + 20, 56)
-            hovered = rect.collidepoint(self._hover_pos)
-            if hovered and not active:
-                ts = f_nav.render(label, True, COL_CREAM)
+            w = f_nav.size(label)[0]
+            rect = pygame.Rect(x - 10, 18, w + 20, 56)
+            ts = f_nav.render(label, True, COL_CREAM if active or rect.collidepoint(self._hover_pos) else COL_MUTED)
             surf.blit(ts, (x, 29))
             if active:
-                pygame.draw.rect(surf, COL_GOLD, (x, 66, ts.get_width(), 4), border_radius=2)
+                pygame.draw.rect(surf, COL_GOLD, (x, 66, w, 4), border_radius=2)
             self._hitboxes.append((rect, "tab", tab_id))
-            x += ts.get_width() + 46
-
-        # Right-hand Caps counter (plus subtle audio state if muted/paused)
-        f_caps = self.fonts.get(26, bold=True)
-        caps_txt = f"{self.caps} Caps"
-        cs = f_caps.render(caps_txt, True, COL_GOLD)
-        surf.blit(cs, (BASE_W - 48 - cs.get_width(), 28))
-
+            x += w + 46
+        self._btn(surf, pygame.Rect(BASE_W - 168, 22, 120, 44), "Help", "help", size=20)
+        got = sum(m["got"] for m in self.marks)
+        self._words(surf, "%d of %d marks" % (got, len(self.marks)), (BASE_W - 196, 29), 24, COL_GOLD, bold=True, right=True)
         if self.fx is not None and (self.fx.muted or self.fx.paused):
-            tag = "Muted" if self.fx.muted else "Paused"
-            f_tag = self.fonts.get(18, bold=False)
-            ts = f_tag.render(tag, True, COL_MUTED)
-            surf.blit(ts, (BASE_W - 48 - cs.get_width() - 28 - ts.get_width(), 34))
+            self._words(surf, "Sound off", (BASE_W - 420, 34), 18, COL_MUTED, right=True)
 
     # -- Tab 1: Home (matching RADFALL_home_DOC_v1.jpg) --
 
     def _draw_home(self, surf: pygame.Surface) -> None:
         surf.blit(self._backdrop("vista_gate", dim_cap=195), (0, 0))
 
-        # Left-upper Story Hero
-        ch_num = self.story_chapter_index + 1
-        hero_title = f"The story, chapter {ch_num}"
-        hero_blurb = "Bramwel wants the bridge. You want what is under it."
-        chapters = self.story.get("chapters")
-        if isinstance(chapters, dict):
-            order = self.story.get("order") or []
-            if 0 <= self.story_chapter_index < len(order):
-                ckey = order[self.story_chapter_index]
-                cdata = chapters.get(ckey) or {}
-                if ch_num != 3 and cdata.get("hook"):
-                    hero_blurb = str(cdata["hook"]).replace("!", ".")
+        # Left-upper: the story, as it stands
+        book, going = self.story, self.story_open()
+        if going:
+            title = "The story, chapter %d" % (self.told.s["at"] + 1)
+            blurb = "%s, against %s." % (self.told.chapter["title"], self.told.chief(self.told.fac)["name"].split(",")[0])
+        elif self.told is not None:
+            title, blurb = "The story, told", self.told.short()
+        else:
+            title, blurb = "The story", "Seven Chiefs, one road. Say who you are, and load the carts."
+        wide = max(self.fonts.get(62, True).size(title)[0], self.fonts.get(26).size(blurb)[0])
+        draw_panel(surf, pygame.Rect(36, 160, min(wide, 1200) + 48, 212), fill_rgba=(20, 18, 17, 190), border_col=(0, 0, 0), border_w=0, radius=14)
+        self._words(surf, title, (60, 172), 62, (244, 212, 128), bold=True, shadow=True)
+        self._words(surf, blurb, (60, 250), 26, COL_CREAM, maxw=1200, shadow=True)
+        self._btn(surf, pygame.Rect(60, 300, 200 if going else 260, 54), "Go on" if going else "Read how it ended" if self.told is not None else "Begin the story", "story_go", size=23)
+        if self.told is not None and not going:
+            self._btn(surf, pygame.Rect(334, 300, 220, 54), "Begin again", "story_new", size=23)
 
-        f_hero = self.fonts.get(62, bold=True)
-        f_sub = self.fonts.get(26, bold=False)
-        # Subtle drop shadow for outdoor readability
-        surf.blit(f_hero.render(hero_title, True, (12, 10, 8)), (62, 174))
-        surf.blit(f_hero.render(hero_title, True, (244, 212, 128)), (60, 172))
-        surf.blit(f_sub.render(hero_blurb, True, (12, 10, 8)), (62, 252))
-        surf.blit(f_sub.render(hero_blurb, True, COL_CREAM), (60, 250))
+        # The game you left
+        if self.waiting is not None:
+            box = pygame.Rect(60, 384, 760, 96)
+            draw_panel(surf, box, fill_rgba=(22, 20, 18, 236), border_col=COL_GOLD, border_w=2, radius=12)
+            self._words(surf, "%s v %s" % tuple(self.waiting["names"]), (84, 398), 26, COL_CREAM, bold=True, maxw=500)
+            self._words(surf, self._waiting_line() + " Kept where you left it.", (84, 438), 20, COL_MUTED, maxw=520)
+            self._btn(surf, pygame.Rect(630, 404, 170, 56), "Go on", "resume", on=True, size=24)
+        y = 500 if self.waiting is not None else 384
+        self._btn(surf, pygame.Rect(60, y, 330, 50), "New here? Your first game", "first", size=20)
+        lines = ([(self.note, COL_WARN)] if self.note else []) + [(t, COL_WARN) for t in self.trouble[:2]]
+        if self.fresh:
+            lines.insert(0, ("New on the wall: " + ", ".join(self.fresh[:3]) + (" and %d more" % (len(self.fresh) - 3) if len(self.fresh) > 3 else ""), (168, 214, 122)))
+        if lines:                                            # pale words on a pale castle wall, without something dark behind them
+            wide = max(self.fonts.get(19, True).size(l)[0] for l, _ in lines[:3])
+            draw_panel(surf, pygame.Rect(48, y + 56, min(wide, 1240) + 26, 12 + 26 * len(lines[:3])), fill_rgba=(20, 18, 17, 226), border_col=(0, 0, 0), border_w=0, radius=8)
+        for i, (l, col) in enumerate(lines[:3]):
+            self._words(surf, l, (60, y + 60 + 26 * i), 19, col, bold=True, maxw=1240, shadow=True)
 
-        go_rect = pygame.Rect(60, 304, 132, 54)
-        go_hover = go_rect.collidepoint(self._hover_pos)
-        draw_panel(
-            surf,
-            go_rect,
-            fill_rgba=(36, 32, 26, 230) if go_hover else (22, 20, 18, 210),
-            border_col=COL_GOLD,
-            border_w=2,
-            radius=10,
-        )
-        f_btn = self.fonts.get(24, bold=True)
-        gs = f_btn.render("Go on", True, COL_CREAM)
-        surf.blit(gs, (go_rect.centerx - gs.get_width() // 2, go_rect.centery - gs.get_height() // 2))
-        self._hitboxes.append((go_rect, "story_go", None))
-
-        # Right-upper Jobs Panel
-        jobs_rect = pygame.Rect(1418, 148, 464, 366)
-        draw_panel(surf, jobs_rect, fill_rgba=(20, 18, 17, 224), border_col=(104, 92, 76), border_w=2, radius=14)
-        f_jhead = self.fonts.get(28, bold=True)
-        surf.blit(f_jhead.render("Jobs on the board", True, COL_CREAM), (jobs_rect.x + 26, jobs_rect.y + 24))
-
-        f_jname = self.fonts.get(21, bold=True)
-        f_jprog = self.fonts.get(20, bold=False)
-        f_jrew = self.fonts.get(20, bold=False)
-        jy = jobs_rect.y + 82
-        for job in self.jobs[:3]:
-            title_s = f_jname.render(job["title"], True, COL_CREAM)
-            prog_s = f_jprog.render(f"{job['have']} of {job['need']}", True, COL_CREAM)
-            rew_s = f_jrew.render(job["reward"], True, COL_TEAL)
-
-            surf.blit(title_s, (jobs_rect.x + 26, jy))
-            surf.blit(prog_s, (jobs_rect.right - 26 - prog_s.get_width(), jy + 1))
-
-            bar_x = jobs_rect.x + 26
-            bar_y = jy + 36
-            bar_w = jobs_rect.w - 52 - max(100, rew_s.get_width() + 18)
-            bar_h = 10
-            pygame.draw.rect(surf, COL_DARK_TRACK, (bar_x, bar_y, bar_w, bar_h), border_radius=5)
-            frac = max(0.0, min(1.0, job["have"] / max(1, job["need"])))
-            if frac > 0.0:
-                pygame.draw.rect(surf, COL_GOLD, (bar_x, bar_y, max(10, int(bar_w * frac)), bar_h), border_radius=5)
-            surf.blit(rew_s, (jobs_rect.right - 26 - rew_s.get_width(), bar_y - 7))
+        # Right-upper: what you could try for next, from the wall
+        box = pygame.Rect(1418, 148, 464, 366)
+        draw_panel(surf, box, fill_rgba=(20, 18, 17, 232), border_col=(104, 92, 76), border_w=2, radius=14)
+        todo = sorted((m for m in self.marks if not m["got"]), key=lambda m: -(m["have"] / m["of"]))      # the nearest first
+        self._words(surf, "Next on the wall" if todo else "Every mark is yours", (box.x + 26, box.y + 20), 28, COL_CREAM, bold=True)
+        jy = box.y + 72
+        for m in todo[:3]:
+            self._words(surf, m["name"], (box.x + 26, jy), 21, COL_GOLD, bold=True, maxw=300)
+            if m["of"] > 1:
+                self._words(surf, "%d of %d" % (m["have"], m["of"]), (box.right - 26, jy + 1), 20, COL_CREAM, right=True)
+            for i, l in enumerate(wrap_lines(m["how"], self.fonts.get(18), box.w - 52, max_lines=2)):
+                self._words(surf, l, (box.x + 26, jy + 28 + 22 * i), 18, COL_CREAM)
             jy += 82
+        self._btn(surf, pygame.Rect(box.x + 26, box.bottom - 54, 200, 40), "See the wall", "tab", "wall", size=19)
 
-        f_jfoot = self.fonts.get(19, bold=False)
-        surf.blit(f_jfoot.render("Jobs wait for you. They never run out.", True, COL_MUTED), (jobs_rect.x + 26, jobs_rect.bottom - 42))
-
-        # Bottom-left Deck Shelf (4 featured decks + Build a deck slot)
-        shelf_keys = [k for k in FEATURED_DECK_ORDER if k in self.decks]
-        if len(shelf_keys) < 4:
-            for k in self.decks:
-                if k not in shelf_keys and len(shelf_keys) < 4:
-                    shelf_keys.append(k)
-
-        card_w, card_h = 236, 342
-        gap = 22
-        start_x, start_y = 60, 642
-        f_dname = self.fonts.get(27, bold=True)
-        f_dsub = self.fonts.get(18, bold=False)
-
-        for idx, dkey in enumerate(shelf_keys):
-            dx = start_x + idx * (card_w + gap)
-            rect = pygame.Rect(dx, start_y, card_w, card_h)
-            selected = dkey == self.selected_deck_key
-            hovered = rect.collidepoint(self._hover_pos)
-            lift = -8 if (hovered and not selected) else 0
-            draw_rect = rect.move(0, lift)
-
-            port = self._deck_portrait(dkey, card_w, card_h, radius=14)
-            surf.blit(port, draw_rect.topleft)
-
+        # Bottom-left Deck Shelf (the one you chose or played last, three more, and a place to build your own)
+        sel = self.selected_deck_key
+        shelf = [k for k in FEATURED_DECK_ORDER if k in self.decks]
+        for k in (self.last_played_deck_key, sel):
+            if k is not None and self.has(k) and k not in shelf:
+                shelf = [k] + shelf
+        shelf = [k for k in shelf if k == sel or k in shelf[:4]][:4] if sel in shelf[:4] else [sel] + shelf[:3]
+        card_w, card_h, gap, sx, sy = 236, 342, 22, 60, 642
+        for idx, dkey in enumerate(shelf):
+            rect = pygame.Rect(sx + idx * (card_w + gap), sy, card_w, card_h)
+            selected, hovered = dkey == sel, rect.collidepoint(self._hover_pos)
+            at = rect.move(0, -8 if hovered and not selected else 0)
+            surf.blit(self._deck_portrait(dkey, card_w, card_h, radius=14), at.topleft)
             if selected:
-                pygame.draw.rect(surf, COL_GOLD, draw_rect.inflate(4, 4), width=3, border_radius=16)
+                pygame.draw.rect(surf, COL_GOLD, at.inflate(4, 4), width=3, border_radius=16)
             else:
-                border_c = (176, 154, 118) if hovered else (96, 88, 76)
-                pygame.draw.rect(surf, border_c, draw_rect, width=2, border_radius=14)
-
-            fac_label = self.decks[dkey].get("faction", dkey)
-            ns = f_dname.render(fac_label, True, COL_CREAM)
-            sub_y = draw_rect.bottom - 34
-            if dkey == self.last_played_deck_key:
-                surf.blit(ns, (draw_rect.x + 18, sub_y - ns.get_height() - 2))
-                ss = f_dsub.render("last played", True, COL_GOLD if selected else COL_MUTED)
-                surf.blit(ss, (draw_rect.x + 18, sub_y))
-            else:
-                surf.blit(ns, (draw_rect.x + 18, draw_rect.bottom - ns.get_height() - 20))
-
+                pygame.draw.rect(surf, (176, 154, 118) if hovered else (96, 88, 76), at, width=2, border_radius=14)
+            last = dkey == self.last_played_deck_key
+            self._deck_name(surf, dkey, at.x + 18, at.bottom - (36 if last else 20), card_w - 32, 27)
+            if last:
+                self._words(surf, "last played", (at.x + 18, at.bottom - 34), 18, COL_GOLD if selected else COL_CREAM)
             self._hitboxes.append((rect, "select_deck", dkey))
+        bx = pygame.Rect(sx + len(shelf) * (card_w + gap), sy, card_w, card_h)
+        for i, (words, sub, kind, payload) in enumerate((("All the decks", "eight, and ten pairs", "tab", "decks"), ("Build a deck", "your own sixty cards", "builder", None))):
+            r = pygame.Rect(bx.x, bx.y + i * 176, card_w, 166)
+            hov = r.collidepoint(self._hover_pos)
+            draw_panel(surf, r, fill_rgba=(32, 29, 25, 232) if hov else (20, 19, 18, 226), border_col=(0, 0, 0), border_w=0, radius=14)
+            draw_dashed_rect(surf, r.inflate(-4, -4), COL_GOLD if hov else (112, 102, 88))
+            self._words(surf, words, (r.centerx, r.centery - 30), 25, COL_CREAM, bold=True, center=True)
+            self._words(surf, sub, (r.centerx, r.centery + 6), 17, COL_MUTED, center=True)
+            self._hitboxes.append((r, kind, payload))
 
-        # 5th slot: Build a deck
-        bx = start_x + len(shelf_keys) * (card_w + gap)
-        build_rect = pygame.Rect(bx, start_y, card_w, card_h)
-        b_hover = build_rect.collidepoint(self._hover_pos)
-        draw_panel(
-            surf,
-            build_rect,
-            fill_rgba=(32, 29, 25, 224) if b_hover else (20, 19, 18, 208),
-            border_col=(0, 0, 0),
-            border_w=0,
-            radius=14,
-        )
-        draw_dashed_rect(surf, build_rect.inflate(-4, -4), COL_GOLD if b_hover else (112, 102, 88), dash=12, gap=8, width=2)
-        f_build = self.fonts.get(25, bold=True)
-        bs = f_build.render("Build a deck", True, COL_CREAM)
-        surf.blit(bs, (build_rect.centerx - bs.get_width() // 2, build_rect.centery - bs.get_height() // 2))
-        self._hitboxes.append((build_rect, "tab", "decks"))
-
-        # Bottom-right Play CTA block
-        sel_fac = self.decks[self.selected_deck_key].get("faction", self.selected_deck_key)
-        diff_label = DIFFICULTIES[self.difficulty_idx][1]
-        play_rect = pygame.Rect(1554, 798, 328, 138)
-        draw_gold_button(
-            surf,
-            play_rect,
-            "Play",
-            f"{diff_label}, with {sel_fac}",
-            self.fonts,
-            hovered=play_rect.collidepoint(self._hover_pos),
-            radius=14,
-            title_size=54,
-        )
-        self._hitboxes.append((play_rect, "play", None))
-
-        mode_rect = pygame.Rect(1554, 952, 328, 52)
-        m_hover = mode_rect.collidepoint(self._hover_pos)
-        draw_panel(
-            surf,
-            mode_rect,
-            fill_rgba=(38, 34, 28, 232) if m_hover else (22, 20, 18, 218),
-            border_col=COL_GOLD if m_hover else (126, 114, 94),
-            border_w=2,
-            radius=10,
-        )
-        f_mode = self.fonts.get(21, bold=False)
-        ms = f_mode.render("Change the way you play", True, COL_CREAM)
-        surf.blit(ms, (mode_rect.centerx - ms.get_width() // 2, mode_rect.centery - ms.get_height() // 2))
-        self._hitboxes.append((mode_rect, "toggle_diff", None))
-
-        # Inline difficulty chooser popover
-        if self.show_diff_menu:
-            pop = pygame.Rect(1426, 566, 456, 218)
-            draw_panel(surf, pop, fill_rgba=(22, 20, 18, 246), border_col=COL_GOLD, border_w=2, radius=12)
-            f_dt = self.fonts.get(22, bold=True)
-            f_dd = self.fonts.get(17, bold=False)
-            for idx, (_, label, desc) in enumerate(DIFFICULTIES):
-                row = pygame.Rect(pop.x + 12, pop.y + 12 + idx * 66, pop.w - 24, 58)
-                active = idx == self.difficulty_idx
-                if active:
-                    pygame.draw.rect(surf, COL_GOLD, row, border_radius=8)
-                    surf.blit(f_dt.render(label, True, COL_SOOT), (row.x + 14, row.y + 6))
-                    surf.blit(f_dd.render(desc, True, COL_SOOT_SOFT), (row.x + 14, row.y + 33))
-                else:
-                    pygame.draw.rect(surf, (38, 34, 30), row, border_radius=8)
-                    surf.blit(f_dt.render(label, True, COL_CREAM), (row.x + 14, row.y + 6))
-                    surf.blit(f_dd.render(desc, True, COL_MUTED), (row.x + 14, row.y + 33))
-                self._hitboxes.append((row, "pick_diff", idx))
+        # Bottom-right Play CTA block: every word on it is what Play will do
+        rival = "a rival drawn by lot" if self.rival_key is None else self.label(self.rival_key)
+        info = pygame.Rect(1454, 640, 428, 144)
+        draw_panel(surf, info, fill_rgba=(20, 18, 17, 226), border_col=(104, 92, 76), border_w=2, radius=12)
+        self._words(surf, self.label(sel), (info.x + 22, info.y + 14), 24, COL_GOLD, bold=True, maxw=386)
+        self._words(surf, "against " + rival, (info.x + 22, info.y + 48), 20, COL_CREAM, maxw=386)
+        for i, l in enumerate(wrap_lines(self.ways_line() + ".", self.fonts.get(18), 386, max_lines=2)):
+            self._words(surf, l, (info.x + 22, info.y + 80 + 24 * i), 18, COL_CREAM)
+        play = pygame.Rect(1454, 798, 428, 138)
+        draw_gold_button(surf, play, "Play", "", self.fonts, hovered=play.collidepoint(self._hover_pos), radius=14, title_size=54)
+        self._hitboxes.append((play, "play", None))
+        self._btn(surf, pygame.Rect(1454, 952, 428, 52), "Change the way you play", "toggle_diff", size=21)
 
     # -- Tab 2: Decks (Full 8-Faction Deck Shelf + Inspector) --
 
     def _draw_decks(self, surf: pygame.Surface) -> None:
         surf.blit(self._backdrop("vista_spire", dim_cap=110), (0, 0))
-
-        f_head = self.fonts.get(40, bold=True)
-        f_sub = self.fonts.get(21, bold=False)
-        surf.blit(f_head.render("Deck shelf", True, COL_CREAM), (56, 114))
-        surf.blit(
-            f_sub.render("Eight faction starter decks from the basin. Pick one to inspect its Citadel and Site curve.", True, COL_MUTED),
-            (56, 166),
-        )
-
-        # 4x2 deck grid on the left
-        ordered = [k for k in ALL_DECK_ORDER if k in self.decks] + [k for k in self.decks if k not in ALL_DECK_ORDER]
-        cols_n = 4
-        card_w, card_h = 296, 384
-        gap_x, gap_y = 24, 24
-        grid_x, grid_y = 56, 218
-
-        f_name = self.fonts.get(26, bold=True)
-        f_res = self.fonts.get(18, bold=False)
-
-        for idx, dkey in enumerate(ordered[:8]):
-            col_i, row_i = idx % cols_n, idx // cols_n
-            rect = pygame.Rect(grid_x + col_i * (card_w + gap_x), grid_y + row_i * (card_h + gap_y), card_w, card_h)
-            selected = dkey == self.selected_deck_key
-            hovered = rect.collidepoint(self._hover_pos)
-
-            port = self._deck_portrait(dkey, card_w, card_h, radius=14)
-            surf.blit(port, rect.topleft)
-
-            fac_name = self.decks[dkey].get("faction", dkey)
-            fcol = self._faction_colour(fac_name)
-            # Top faction color accent bar
-            pygame.draw.rect(surf, fcol, (rect.x + 14, rect.y + 12, 64, 6), border_radius=3)
-
+        self._words(surf, "Deck shelf", (56, 108), 40, COL_CREAM, bold=True)
+        mine = self.deck_list("mine")
+        x = 330
+        for view, words in (("one", "One faction"), ("two", "Two together"), ("mine", "Your own (%d)" % len(mine))):
+            self._btn(surf, pygame.Rect(x, 114, 190, 44), words, "deck_view", view, on=self.deck_view == view, size=19)
+            x += 202
+        self._btn(surf, pygame.Rect(x, 114, 190, 44), "Build a deck", "builder", None, size=19)
+        sub = {"one": "Eight starter decks. Pick one to see its Citadel and what its cards cost.", "two": "Ten pairs that work together, and the cards only they can play.",
+               "mine": "The decks you saved in the builder." if mine else "None yet. Build one, save it, and it stands here."}[self.deck_view]
+        self._words(surf, sub, (56, 170), 21, COL_CREAM)
+        keys = self.deck_list(self.deck_view)
+        cols = 4 if self.deck_view == "one" else 5
+        per = cols * 2
+        pages = max(1, (len(keys) + per - 1) // per)
+        self.deck_page %= pages
+        if pages > 1:
+            self._btn(surf, pygame.Rect(1160, 164, 180, 40), "More (%d of %d)" % (self.deck_page + 1, pages), "deck_page", 1, size=18)
+        gap = 22
+        cw, ch = (1286 - gap * (cols - 1)) // cols, 384
+        for idx, dkey in enumerate(keys[self.deck_page * per:(self.deck_page + 1) * per]):
+            rect = pygame.Rect(56 + idx % cols * (cw + gap), 218 + idx // cols * (ch + gap), cw, ch)
+            selected, hovered = dkey == self.selected_deck_key, rect.collidepoint(self._hover_pos)
+            surf.blit(self._deck_portrait(dkey, cw, ch, radius=14), rect.topleft)
+            d = self.deck(dkey)
+            for i, f in enumerate((d.get("factions") or [d["faction"]])[:2]):
+                pygame.draw.rect(surf, self._faction_colour(f), (rect.x + 14 + i * 70, rect.y + 12, 64, 6), border_radius=3)
             if selected:
                 pygame.draw.rect(surf, COL_GOLD, rect.inflate(4, 4), width=3, border_radius=16)
             else:
                 pygame.draw.rect(surf, (176, 156, 120) if hovered else (96, 88, 76), rect, width=2, border_radius=14)
-
-            res = self.factions.get(fac_name, {}).get("resource", "")
-            ns = f_name.render(fac_name, True, COL_CREAM)
-            rs = f_res.render(f"Resource: {res}  |  60 cards", True, COL_GOLD if selected else COL_MUTED)
-            surf.blit(ns, (rect.x + 18, rect.bottom - 68))
-            surf.blit(rs, (rect.x + 18, rect.bottom - 34))
-
+            res = " and ".join(self.factions.get(f, {}).get("resource", "") for f in (d.get("factions") or [d["faction"]]))
+            self._deck_name(surf, dkey, rect.x + 16, rect.bottom - 36, cw - 28, 26)
+            self._words(surf, res, (rect.x + 16, rect.bottom - 34), 18, COL_GOLD if selected else COL_CREAM, maxw=cw - 28)
             self._hitboxes.append((rect, "select_deck", dkey))
-
-        # Right Inspector Panel
-        insp = pygame.Rect(1366, 118, 500, 892)
-        draw_panel(surf, insp, fill_rgba=(22, 20, 18, 236), border_col=(118, 104, 84), border_w=2, radius=16)
-
-        deck = self.decks[self.selected_deck_key]
-        fac_name = deck.get("faction", self.selected_deck_key)
-        finfo = self.factions.get(fac_name, {})
-        fcol = self._faction_colour(fac_name)
-
-        pygame.draw.rect(surf, fcol, (insp.x + 28, insp.y + 26, insp.w - 56, 6), border_radius=3)
-        surf.blit(self.fonts.get(34, bold=True).render(fac_name, True, COL_CREAM), (insp.x + 28, insp.y + 44))
-        surf.blit(
-            self.fonts.get(20, bold=False).render(
-                f"{deck.get('name', '')}  |  {finfo.get('resource', '')} ({finfo.get('basic_name', '')})",
-                True,
-                COL_GOLD,
-            ),
-            (insp.x + 28, insp.y + 88),
-        )
-
-        # Playstyle blurb
-        blurb = PLAYS_BLURB.get(fac_name, finfo.get("plays", ""))
-        y = insp.y + 126
-        for line in wrap_lines(blurb, self.fonts.get(20), insp.w - 56, max_lines=2):
-            surf.blit(self.fonts.get(20).render(line, True, COL_MUTED), (insp.x + 28, y))
-            y += 26
-
-        # Deck counts pill row (parchment pill with dark text)
-        y += 10
-        vc = deck.get("vault_chosen", [])
-        vc_count = len(vc) if isinstance(vc, (list, tuple, set)) else int(vc or 0)
-        pills = [
-            f"{len(deck.get('main', []))} Main",
-            f"{len(deck.get('citadel', {}))} Citadel",
-            f"{vc_count} Stockpile",
-        ]
-        px = insp.x + 28
-        f_pill = self.fonts.get(18, bold=True)
-        for ptxt in pills:
-            ps = f_pill.render(ptxt, True, COL_SOOT)
-            pr = pygame.Rect(px, y, ps.get_width() + 24, 34)
-            pygame.draw.rect(surf, COL_PARCHMENT, pr, border_radius=8)
-            surf.blit(ps, (pr.x + 12, pr.y + 6))
-            px += pr.w + 12
-
-        # Citadel Roster
-        y += 54
-        surf.blit(self.fonts.get(22, bold=True).render("Citadel roster", True, COL_CREAM), (insp.x + 28, y))
-        y += 34
-        citadel = deck.get("citadel", {})
-        slots = [
-            ("Chief", "chief"),
-            ("Lieutenant", "lieutenant"),
-            ("Warden", "warden"),
-            ("Icon", "icon"),
-            ("Relic 1", "relic1"),
-            ("Relic 2", "relic2"),
-            ("Kit", "kit"),
-            ("Rig", "rig"),
-        ]
-        f_slot = self.fonts.get(18, bold=True)
-        f_val = self.fonts.get(18, bold=False)
-        for label, skey in slots:
-            cid = citadel.get(skey)
-            cname = self.cards[cid]["name"] if cid in self.cards else "-"
-            if len(cname) > 30:
-                cname = cname[:28] + "..."
-            surf.blit(f_slot.render(label, True, COL_GOLD), (insp.x + 28, y))
-            surf.blit(f_val.render(cname, True, COL_CREAM), (insp.x + 150, y))
-            y += 29
-
-        # Cost Curve Chart
-        y += 18
-        surf.blit(self.fonts.get(22, bold=True).render("Site cost curve", True, COL_CREAM), (insp.x + 28, y))
-        y += 36
-        curve = self._deck_curve(self.selected_deck_key)
-        max_c = max(1, max(curve))
-        chart_h = 110
-        bar_w = 46
-        bar_gap = 16
-        bx0 = insp.x + 34
-        f_num = self.fonts.get(17, bold=True)
-        for i, cnt in enumerate(curve):
-            bx = bx0 + i * (bar_w + bar_gap)
-            bh = int((cnt / max_c) * (chart_h - 24))
-            by = y + chart_h - bh
-            pygame.draw.rect(surf, COL_DARK_TRACK, (bx, y, bar_w, chart_h), border_radius=5)
-            if bh > 0:
-                pygame.draw.rect(surf, COL_GOLD, (bx, by, bar_w, bh), border_radius=5)
-            cs = f_num.render(str(cnt), True, COL_CREAM)
-            surf.blit(cs, (bx + bar_w // 2 - cs.get_width() // 2, max(y + 2, by - 22)))
-            lbl = "6+" if i == 6 else str(i)
-            ls = f_num.render(lbl, True, COL_MUTED)
-            surf.blit(ls, (bx + bar_w // 2 - ls.get_width() // 2, y + chart_h + 6))
-
-        # Action Buttons
-        play_r = pygame.Rect(insp.x + 28, insp.bottom - 146, insp.w - 56, 68)
-        draw_gold_button(
-            surf,
-            play_r,
-            "Play this deck",
-            "",
-            self.fonts,
-            hovered=play_r.collidepoint(self._hover_pos),
-            radius=12,
-            title_size=28,
-        )
-        self._hitboxes.append((play_r, "play", None))
-
-        browse_r = pygame.Rect(insp.x + 28, insp.bottom - 66, insp.w - 56, 46)
-        bhov = browse_r.collidepoint(self._hover_pos)
-        draw_panel(
-            surf,
-            browse_r,
-            fill_rgba=(38, 34, 28, 230) if bhov else (26, 24, 21, 220),
-            border_col=COL_GOLD if bhov else COL_PANEL_BORDER,
-            border_w=2,
-            radius=10,
-        )
-        bs = self.fonts.get(20, bold=True).render(f"Browse {fac_name} cards", True, COL_CREAM)
-        surf.blit(bs, (browse_r.centerx - bs.get_width() // 2, browse_r.centery - bs.get_height() // 2))
-        self._hitboxes.append((browse_r, "browse_faction", fac_name))
+        self._draw_inspector(surf)
 
     # -- Tab 3: Cards (Card Collection Browser) --
 
@@ -1296,75 +1067,343 @@ class HomeScreen:
 
     def _draw_story(self, surf: pygame.Surface) -> None:
         surf.blit(self._backdrop("vista_gate", dim_cap=120), (0, 0))
-        surf.blit(self.fonts.get(44, bold=True).render("The story", True, COL_CREAM), (60, 122))
-        intro = self.story.get("intro") or []
-        y = 186
-        for para in intro[:2]:
-            for ln in wrap_lines(str(para).replace("!", "."), self.fonts.get(22), 1200, max_lines=3):
-                surf.blit(self.fonts.get(22).render(ln, True, COL_MUTED), (60, y))
-                y += 30
-            y += 12
-
-        order = self.story.get("order") or []
-        chapters = self.story.get("chapters") or {}
-        cx, cy = 60, 340
-        cw, ch = 430, 146
-        for idx, ckey in enumerate(order[:8]):
-            col_i, row_i = idx % 4, idx // 4
-            rect = pygame.Rect(cx + col_i * (cw + 26), cy + row_i * (ch + 24), cw, ch)
-            active = idx == self.story_chapter_index
-            draw_panel(
-                surf,
-                rect,
-                fill_rgba=(28, 25, 22, 232),
-                border_col=COL_GOLD if active else COL_PANEL_BORDER,
-                border_w=2 if active else 1,
-                radius=12,
-            )
-            cdata = chapters.get(ckey, {}) if isinstance(chapters, dict) else {}
-            title = cdata.get("title") or ckey.title()
-            surf.blit(self.fonts.get(18, bold=True).render(f"Chapter {idx + 1}", True, COL_GOLD), (rect.x + 18, rect.y + 16))
-            surf.blit(self.fonts.get(24, bold=True).render(str(title), True, COL_CREAM), (rect.x + 18, rect.y + 44))
-            fac_title = self.decks.get(ckey, {}).get("faction", ckey)
-            surf.blit(self.fonts.get(18).render(f"Rival: {fac_title}", True, COL_MUTED), (rect.x + 18, rect.y + 84))
-
-        go_r = pygame.Rect(60, 720, 320, 76)
-        draw_gold_button(surf, go_r, f"Play chapter {self.story_chapter_index + 1}", "", self.fonts, hovered=go_r.collidepoint(self._hover_pos), title_size=28)
-        self._hitboxes.append((go_r, "story_go", None))
+        self._words(surf, self.story.get("title") or "The story", (60, 112), 44, COL_CREAM, bold=True)
+        y = 176
+        for para in (self.story.get("intro") or [])[:2]:
+            for ln in wrap_lines(str(para), self.fonts.get(21), 1780, max_lines=3):
+                self._words(surf, ln, (60, y), 21, COL_CREAM)
+                y += 28
+            y += 8
+        going = self.told is not None
+        order = list(self.told.s["order"]) if going else [k for k in (self.story.get("order") or list(self.story.get("chapters") or {})) if k != self.factions.get(self.deck(self.story_key())["faction"], {}).get("group")][:7]
+        met, at = (self.told.s.get("met") or {}, self.told.s["at"]) if going else ({}, -1)
+        cw, ch, gap = 432, 196, 24
+        for idx, key in enumerate(order[:8]):
+            rect = pygame.Rect(60 + idx % 4 * (cw + gap), 338 + idx // 4 * (ch + gap), cw, ch)
+            here = idx == at and self.story_open()
+            draw_panel(surf, rect, fill_rgba=(28, 25, 22, 236), border_col=COL_GOLD if here else COL_PANEL_BORDER, border_w=3 if here else 1, radius=12)
+            chief = self.told.chief(key) if going else self._deck_chief_card(key) if key in self.decks else None
+            if chief is not None:
+                cols, fids = self._card_cols_and_fids(chief)
+                surf.blit(round_clip(P.cut(chief, cols, fids, 150, ch - 20), 10), (rect.x + 10, rect.y + 10))
+            data = (self.story.get("chapters") or {}).get(key) or {}
+            how = {"share": "With you", "toll": "Beaten", "round": "Passed by"}.get((met.get(key) or {}).get("how")) or ("You are here" if here else "")
+            tx, tw = rect.x + 174, cw - 188
+            self._words(surf, "Chapter %d" % (idx + 1), (tx, rect.y + 14), 18, COL_GOLD, bold=True)
+            yy = rect.y + 42
+            for l in wrap_lines(data.get("title") or key.title(), self.fonts.get(22, bold=True), tw, max_lines=2):
+                self._words(surf, l, (tx, yy), 22, COL_CREAM, bold=True)
+                yy += 28
+            self._words(surf, chief["name"].split(",")[0] if chief else "", (tx, rect.bottom - 62), 18, COL_CREAM, maxw=tw)
+            self._words(surf, how or self.decks.get(key, {}).get("faction", ""), (tx, rect.bottom - 36), 18, COL_TEAL if how else COL_MUTED, bold=bool(how), maxw=tw)
+        y = 338 + 2 * (ch + gap) + 14
+        if going:
+            self._words(surf, self.told.short(), (60, y), 24, COL_GOLD, bold=True)
+        else:
+            self._words(surf, "You walk it as %s. %s." % (C.deck_name(self.deck(self.story_key())), self.ways_line().replace(". Two players at this screen", "")), (60, y), 22, COL_CREAM)
+        r = pygame.Rect(60, y + 48, 380, 76)
+        words = "Go on with the story" if self.story_open() else "Read how it ended" if going else "Begin the story"
+        draw_gold_button(surf, r, words, "", self.fonts, hovered=r.collidepoint(self._hover_pos), title_size=27)
+        self._hitboxes.append((r, "story_go", None))
+        x = 464
+        if going:
+            self._btn(surf, pygame.Rect(x, y + 48, 260, 76), "Begin again", "story_new", size=22)
+            x += 284
+        self._btn(surf, pygame.Rect(x, y + 48, 330, 76), "Change the way you play", "toggle_diff", size=21)
+        self._btn(surf, pygame.Rect(x + 354, y + 48, 260, 76), "Pick another deck", "tab", "decks", size=21)
 
     # -- Tab 5: The wall --
 
     def _draw_wall(self, surf: pygame.Surface) -> None:
-        surf.blit(self._backdrop("vista_spire", dim_cap=110), (0, 0))
-        surf.blit(self.fonts.get(44, bold=True).render("The wall", True, COL_CREAM), (60, 122))
-        surf.blit(
-            self.fonts.get(22).render("Your games and story runs across the basin.", True, COL_MUTED),
-            (60, 182),
-        )
-        panel = pygame.Rect(60, 240, 1800, 680)
-        draw_panel(surf, panel, fill_rgba=(22, 20, 18, 232), border_col=COL_PANEL_BORDER, border_w=2, radius=16)
+        """What you've won: chalk for every game as each of the eight, and the eighteen marks. The same wall as the old table's, from the same file."""
+        surf.blit(self._backdrop("vista_spire", dim_cap=80), (0, 0))
+        b = WALL.book()
+        self._words(surf, b["title"], (60, 104), 42, COL_CREAM, bold=True)
+        self._words(surf, b["text"], (60, 162), 21, COL_CREAM, maxw=1300)
+        d = self.wall
+        won = sum(1 for g in d["games"] if g.get("won"))
+        self._words(surf, "%d game%s, %d won. The story told %d time%s." % (len(d["games"]), "" if len(d["games"]) == 1 else "s", won, len(d["stories"]), "" if len(d["stories"]) == 1 else "s") if d["games"] or d["stories"] else b["empty"], (1860, 112), 21, COL_GOLD, bold=True, right=True, maxw=1100)
+        t = WALL.tally(d)
+        x0, cols = 60, (300, 480, 660)
+        for x, words in zip(cols, ("Story-heavy", "In the thick", "Master")):
+            self._words(surf, words, (x0 + x, 208), 19, COL_GOLD, bold=True)
+        for i, key in enumerate(self.deck_list("one")[:8]):
+            r = pygame.Rect(x0, 240 + i * 96, 840, 88)
+            draw_panel(surf, r, fill_rgba=(24, 22, 20, 238), border_col=(96, 86, 72), border_w=1, radius=8)
+            f = self.decks[key].get("faction", key)
+            pygame.draw.rect(surf, self._faction_colour(f), (r.x, r.y + 6, 6, r.h - 12), border_radius=3)
+            chief = self._deck_chief_card(key)
+            pic = P.cut(chief, *self._card_cols_and_fids(chief), 96, 72)
+            surf.blit(round_clip(pic, 6), (r.x + 16, r.y + 8))
+            self._words(surf, f, (r.x + 126, r.y + 28), 22, COL_CREAM, bold=True, maxw=164)
+            for x, way in zip(cols, ("story", "thick", "master")):
+                self._chalk(surf, t.get(f, {}).get(way, 0), x0 + x, r.y + 24)
+        for i, m in enumerate(self.marks[:18]):
+            r = pygame.Rect(930 + i % 2 * 472, 208 + i // 2 * 90, 458, 82)
+            draw_panel(surf, r, fill_rgba=(64, 53, 28, 244) if m["got"] else (24, 22, 20, 238), border_col=COL_GOLD if m["got"] else (96, 86, 72), border_w=2 if m["got"] else 1, radius=8)
+            self._words(surf, m["name"], (r.x + 14, r.y + 6), 20, COL_GOLD if m["got"] else COL_CREAM, bold=True, maxw=340)
+            if m["of"] > 1:
+                self._words(surf, "%d of %d" % (m["have"], m["of"]), (r.right - 14, r.y + 8), 17, COL_CREAM, right=True)
+            for j, l in enumerate(wrap_lines(m["done"] if m["got"] else m["how"], self.fonts.get(16), r.w - 28, max_lines=2)):
+                self._words(surf, l, (r.x + 14, r.y + 34 + 20 * j), 16, COL_CREAM)
 
-        games = self.wall.get("games", []) if isinstance(self.wall, dict) else []
-        stories = self.wall.get("stories", []) if isinstance(self.wall, dict) else []
-        surf.blit(
-            self.fonts.get(28, bold=True).render(
-                f"Recorded games: {len(games)}    |    Completed story runs: {len(stories)}",
-                True,
-                COL_GOLD,
-            ),
-            (panel.x + 36, panel.y + 36),
-        )
-        if not games:
-            surf.blit(
-                self.fonts.get(22).render("No games recorded yet. Pick a deck on Home and play a match to mark the wall.", True, COL_MUTED),
-                (panel.x + 36, panel.y + 104),
-            )
+    def deck(self, key: str) -> Dict[str, Any]:
+        return self.decks[key] if key in self.decks else self.pairs[key]
+
+    def has(self, key: Any) -> bool:
+        return key in self.decks or key in self.pairs
+
+    def deck_list(self, view: str) -> List[str]:
+        two = lambda k: len(self.deck(k).get("factions") or ()) == 2
+        if view == "mine":
+            return sorted(k for k in self.decks if k.startswith("my-"))
+        if view == "two":
+            return sorted(self.pairs)
+        one = [k for k in self.decks if not k.startswith("my-") and not two(k)]
+        return [k for k in ALL_DECK_ORDER if k in one] + sorted(k for k in one if k not in ALL_DECK_ORDER)
+
+    def label(self, key: str) -> str:
+        return ("Yours: " if key.startswith("my-") else "") + C.deck_name(self.deck(key))
+
+    def sync(self, waiting=None, told=None, wall=None, note="", trouble=(), fresh=(), last=None) -> None:
+        """What the welcome has to know, given to it whenever it comes up."""
+        self.waiting, self.told, self.note, self.trouble, self.fresh = waiting, told, note, list(trouble), list(fresh)
+        self.wall = wall if wall is not None else WALL.load()
+        self.marks = WALL.marks(self.wall)
+        if last is None and self.wall["games"]:
+            me = self.wall["games"][-1].get("me") or []
+            last = next((k for k in self.deck_list("one") if len(me) == 1 and self.decks[k].get("faction") == me[0]), None)
+        if last is not None and self.has(last):
+            if not self.picked:                              # until you pick one yourself, the one you played last
+                self.selected_deck_key = last
+            self.last_played_deck_key = last
+        if not self.has(self.selected_deck_key):
+            self.selected_deck_key = self.deck_list("one")[0]
+        if self.rival_key is not None and not self.has(self.rival_key):
+            self.rival_key = None
+        self.ask, self.lit = None, None
+
+    def story_open(self) -> bool:
+        return self.told is not None and self.told.s["page"] not in ("end", "after")
+
+    def story_key(self) -> str:
+        """The story is walked with one faction: the deck you picked, or the first faction of a pair."""
+        k = self.selected_deck_key
+        d = self.deck(k)
+        if len(d.get("factions") or ()) != 2:
+            return k
+        f = d["factions"][0]
+        return next((q for q in self.deck_list("one") if self.decks[q].get("faction") == f), self.deck_list("one")[0])
+
+    def ways_line(self) -> str:
+        return "%s. %s%s" % (DIFFICULTIES[self.difficulty_idx][1], "You roll your own dice" if self.dice == "own" else "The game rolls the dice", ". Two players at this screen" if self.two else "")
+
+    def act_play(self) -> Dict[str, Any]:
+        return {"action": "play", "deck_key": self.selected_deck_key, "difficulty": DIFFICULTIES[self.difficulty_idx][0], "dice": self.dice, "two": self.two, "rival": self.rival_key}
+
+    def act_story(self) -> Dict[str, Any]:
+        return {"action": "story_begin", "deck_key": self.story_key(), "difficulty": DIFFICULTIES[self.difficulty_idx][0], "dice": self.dice}
+
+    def _waiting_line(self) -> str:
+        d = self.waiting
+        return "Round %s, Life %s to %s%s." % (d.get("round", "?"), d["life"][0], d["life"][1], ", two players" if all(d.get("humans") or [False]) else "")
+
+    def _ask_first(self, act: Dict[str, Any]) -> None:
+        self.ask = {"title": "You have a game waiting", "lines": ["%s v %s. %s" % (tuple(self.waiting["names"]) + (self._waiting_line(),)), "A new game takes its place."],
+                    "buttons": [("Go on with it", {"action": "resume"}), ("Deal a new game", act), ("Not now", None)]}
+        self._click()
+
+    def _click(self, name: str = "click") -> None:
+        if self.fx is not None:
+            self.fx.play(name)
+
+    def _key(self, key: int, back: bool = False) -> Tuple[bool, Optional[Dict[str, Any]]]:
+        """Arrows and Tab move a light over the buttons, Enter or Space takes the lit one. (did the key do something, what it asks for)"""
+        stops, seen = [], set()
+        for r, k, p in self._hitboxes:
+            tag = (k, repr(p))
+            if k != "noop" and tag not in seen:
+                seen.add(tag)
+                stops.append((r, k, p))
+        if not stops:
+            return False, None
+        at = next((i for i, (r, k, p) in enumerate(stops) if (k, repr(p)) == self.lit), None)
+        if key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE):
+            if at is not None:
+                return True, self._activate(stops[at][1], stops[at][2])
+            if key == pygame.K_SPACE:
+                return False, None
+            if self.ask is not None:
+                self.lit = (stops[0][1], repr(stops[0][2]))  # Enter lights the first answer, and takes nothing yet
+                return True, None
+            return True, self._activate("resume" if self.waiting is not None and self.active_tab == "home" else "story_go" if self.active_tab == "story" else "play", None)
+        if key == pygame.K_TAB:
+            at = 0 if at is None else (at + (-1 if back else 1)) % len(stops)
+        elif key in (pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT):
+            if at is None:
+                at = next((i for i, q in enumerate(stops) if q[1] == ("answer" if self.ask else "play")), 0)
+            else:
+                r, best = stops[at][0], None
+                for i, (q, _k, _p) in enumerate(stops):
+                    dx, dy = q.centerx - r.centerx, q.centery - r.centery
+                    if key in (pygame.K_LEFT, pygame.K_RIGHT):
+                        along, off = (dx if key == pygame.K_RIGHT else -dx), max(0, max(q.top - r.bottom, r.top - q.bottom)) + abs(dy) // 20
+                    else:
+                        along, off = (dy if key == pygame.K_DOWN else -dy), max(0, max(q.left - r.right, r.left - q.right)) + abs(dx) // 20
+                    if i != at and along > 4 and (best is None or along + off * 3 < best[0]):
+                        best = (along + off * 3, i)
+                at = best[1] if best else at
         else:
-            y = panel.y + 104
-            for g in games[-10:][::-1]:
-                line = f"{g.get('when', '')}  |  {g.get('you', '')} vs {g.get('rival', '')}  |  {g.get('result', '')}"
-                surf.blit(self.fonts.get(21).render(line, True, COL_CREAM), (panel.x + 36, y))
-                y += 40
+            return False, None
+        self.lit = (stops[at][1], repr(stops[at][2]))
+        return True, None
+
+    def _words(self, surf: pygame.Surface, s: str, pos: Tuple[int, int], size: int, col=COL_CREAM, bold: bool = False, maxw: Optional[int] = None, center: bool = False, right: bool = False, shadow: bool = False) -> int:
+        f = self.fonts.get(size, bold=bold)
+        s = str(s)
+        while maxw is not None and size > 13 and f.size(s)[0] > maxw:      # smaller letters before a cut word
+            size -= 1
+            f = self.fonts.get(size, bold=bold)
+        im = f.render(s, True, col)
+        x = pos[0] - (im.get_width() // 2 if center else im.get_width() if right else 0)
+        if shadow:
+            surf.blit(f.render(s, True, (12, 10, 8)), (x + 2, pos[1] + 2))
+        surf.blit(im, (x, pos[1]))
+        return im.get_height()
+
+    def _deck_name(self, surf: pygame.Surface, key: str, x: int, bottom: int, w: int, size: int) -> None:
+        """A deck's name over its picture, ending at bottom: a pair's on two lines, so it stays as large as the others."""
+        name = self.label(key)
+        lines = name.replace(" & ", " &\n").split("\n") if " & " in name else [name]
+        size = size if len(lines) == 1 else size - 3
+        h = self.fonts.get(size, bold=True).get_linesize()
+        for i, l in enumerate(lines):
+            self._words(surf, l, (x, bottom - h * (len(lines) - i)), size, COL_CREAM, bold=True, maxw=w)
+
+    def _btn(self, surf: pygame.Surface, rect: pygame.Rect, label: str, kind: str, payload: Any = None, on: bool = False, size: int = 21) -> None:
+        """A dark button with cream words, or a gold one with dark words when it is the one that is on."""
+        hov = rect.collidepoint(self._hover_pos)
+        if on:
+            pygame.draw.rect(surf, COL_GOLD, rect, border_radius=9)
+        else:
+            draw_panel(surf, rect, fill_rgba=(42, 37, 31, 240) if hov else (24, 22, 20, 236), border_col=COL_GOLD if hov else (126, 114, 94), border_w=2, radius=9)
+        f = self.fonts.get(size, bold=True)
+        h = f.size(label)[1]
+        self._words(surf, label, (rect.centerx, rect.centery - h // 2), size, COL_SOOT if on else COL_CREAM, bold=True, maxw=rect.w - 16, center=True)
+        self._hitboxes.append((rect, kind, payload))
+
+    def _draw_ways(self, surf: pygame.Surface) -> None:
+        """How hard, whose dice, how many at the screen, and against whom."""
+        pop = pygame.Rect(1330, 352, 552, 586)
+        draw_panel(surf, pop, fill_rgba=(22, 20, 18, 252), border_col=COL_GOLD, border_w=2, radius=12)
+        self._hitboxes.append((pop, "noop", None))
+        x, w, y = pop.x + 20, pop.w - 40, pop.y + 14
+        self._words(surf, "How do you want it?", (x, y), 21, COL_GOLD, bold=True)
+        y += 34
+        for i, (_k, name, desc) in enumerate(DIFFICULTIES):
+            r, on = pygame.Rect(x, y, w, 58), i == self.difficulty_idx
+            pygame.draw.rect(surf, COL_GOLD if on else (38, 34, 30), r, border_radius=8)
+            self._words(surf, name, (r.x + 14, r.y + 5), 21, COL_SOOT if on else COL_CREAM, bold=True)
+            self._words(surf, desc, (r.x + 14, r.y + 32), 16, COL_SOOT if on else COL_CREAM, maxw=w - 24)
+            self._hitboxes.append((r, "pick_diff", i))
+            y += 64
+        half = (w - 10) // 2
+        for head, kind, now, picks in (("Who rolls the dice?", "pick_dice", self.dice, (("game", "The game rolls them"), ("own", "I roll my own"))),
+                                       ("Who plays?", "pick_two", self.two, ((False, "Me against the rival"), (True, "Two players here")))):
+            self._words(surf, head, (x, y + 6), 21, COL_GOLD, bold=True)
+            y += 38
+            for i, (v, name) in enumerate(picks):
+                self._btn(surf, pygame.Rect(x + i * (half + 10), y, half, 46), name, kind, v, on=now == v, size=19)
+            y += 56
+        self._words(surf, "Player two's deck" if self.two else "The rival's deck", (x, y + 6), 21, COL_GOLD, bold=True)
+        y += 38
+        self._btn(surf, pygame.Rect(x, y, 56, 46), "<", "pick_rival", -1, size=24)
+        self._btn(surf, pygame.Rect(x + w - 56, y, 56, 46), ">", "pick_rival", 1, size=24)
+        mid = pygame.Rect(x + 64, y, w - 128, 46)
+        pygame.draw.rect(surf, (38, 34, 30), mid, border_radius=8)
+        self._words(surf, "Drawn by lot" if self.rival_key is None else self.label(self.rival_key), (mid.centerx, mid.y + 10), 21, COL_CREAM, bold=True, maxw=mid.w - 16, center=True)
+        y += 60
+        self._btn(surf, pygame.Rect(x, y, half, 44), "Done", "toggle_diff", on=True, size=19)
+        self._btn(surf, pygame.Rect(x + half + 10, y, half, 44), "Play on the old table", "classic", size=18)
+
+    def _draw_ask(self, surf: pygame.Surface) -> None:
+        veil = pygame.Surface((BASE_W, BASE_H), pygame.SRCALPHA)
+        veil.fill((0, 0, 0, 150))
+        surf.blit(veil, (0, 0))
+        self._hitboxes = []
+        a = self.ask
+        r = pygame.Rect(BASE_W // 2 - 420, 370, 840, 270)
+        draw_panel(surf, r, fill_rgba=(24, 22, 20, 252), border_col=COL_GOLD, border_w=2, radius=14)
+        self._words(surf, a["title"], (r.centerx, r.y + 26), 32, COL_GOLD, bold=True, center=True)
+        for i, l in enumerate(a["lines"]):
+            self._words(surf, l, (r.centerx, r.y + 88 + 34 * i), 22, COL_CREAM, maxw=780, center=True)
+        for i, (words, act) in enumerate(a["buttons"]):
+            self._btn(surf, pygame.Rect(r.x + 28 + i * 264, r.bottom - 86, 252, 56), words, "answer", act, on=i == 0, size=21)
+
+    def _draw_inspector(self, surf: pygame.Surface) -> None:
+        insp = pygame.Rect(1366, 118, 500, 892)
+        draw_panel(surf, insp, fill_rgba=(22, 20, 18, 240), border_col=(118, 104, 84), border_w=2, radius=16)
+        deck = self.deck(self.selected_deck_key)
+        facs = (deck.get("factions") or [deck["faction"]])[:2]
+        x, w = insp.x + 28, insp.w - 56
+        for i, f in enumerate(facs):
+            pygame.draw.rect(surf, self._faction_colour(f), (x + i * (w // len(facs)), insp.y + 26, w // len(facs), 6), border_radius=3)
+        self._words(surf, self.label(self.selected_deck_key), (x, insp.y + 40), 32, COL_CREAM, bold=True, maxw=w)
+        self._words(surf, " and ".join("%s (%s)" % (self.factions[f].get("resource", ""), self.factions[f].get("basic_name", "")) for f in facs if f in self.factions), (x, insp.y + 86), 20, COL_GOLD, maxw=w)
+        blurb = " ".join(PLAYS_BLURB.get(f, "") for f in facs) if len(facs) == 1 else ""
+        y = insp.y + 118
+        for line in wrap_lines(blurb, self.fonts.get(19), w, max_lines=2):
+            self._words(surf, line, (x, y), 19, COL_CREAM)
+            y += 25
+        y = insp.y + 176
+        vc = deck.get("vault_chosen") or []
+        px = x
+        for words in ("%d main" % len(deck.get("main", [])), "%d Citadel" % len(deck.get("citadel", {})), "%d Stockpile, 3 rolled" % len(vc)):
+            f = self.fonts.get(17, bold=True)
+            pr = pygame.Rect(px, y, f.size(words)[0] + 22, 32)
+            pygame.draw.rect(surf, COL_PARCHMENT, pr, border_radius=8)
+            self._words(surf, words, (pr.x + 11, pr.y + 5), 17, COL_SOOT, bold=True)
+            px += pr.w + 10
+        y += 46
+        self._words(surf, "The Citadel", (x, y), 22, COL_CREAM, bold=True)
+        y += 32
+        cit = dict(deck.get("citadel", {}), gate=deck.get("gate"), well=deck.get("well"))
+        for label, slot in (("Chief", "chief"), ("Lieutenant", "lieutenant"), ("Warden", "warden"), ("Icon", "icon"), ("Relics", "relic1"), ("", "relic2"), ("Kit", "kit"), ("Rig", "rig"),
+                            ("Banners", "banner1"), ("", "banner2"), ("Gate", "gate"), ("Well", "well")):
+            c = self.cards.get(cit.get(slot))
+            self._words(surf, label, (x, y), 17, COL_GOLD, bold=True)
+            self._words(surf, c["name"] if c else "None", (x + 122, y), 17, COL_CREAM, maxw=w - 122)
+            y += 25
+        y += 12
+        self._words(surf, "What its cards cost", (x, y), 20, COL_CREAM, bold=True)
+        y += 32
+        curve = self._deck_curve(self.selected_deck_key)
+        chart = 92
+        for i, n in enumerate(curve):
+            bx, bh = x + 6 + i * 62, int(n / max(1, max(curve)) * (chart - 24))
+            pygame.draw.rect(surf, COL_DARK_TRACK, (bx, y, 46, chart), border_radius=5)
+            if bh:
+                pygame.draw.rect(surf, COL_GOLD, (bx, y + chart - bh, 46, bh), border_radius=5)
+            self._words(surf, n, (bx + 23, max(y + 1, y + chart - bh - 21)), 16, COL_CREAM, bold=True, center=True)
+            self._words(surf, "6+" if i == 6 else i, (bx + 23, y + chart + 3), 16, COL_CREAM, bold=True, center=True)
+        play_r = pygame.Rect(x, insp.bottom - 134, w, 62)
+        draw_gold_button(surf, play_r, "Play this deck", "", self.fonts, hovered=play_r.collidepoint(self._hover_pos), radius=12, title_size=26)
+        self._hitboxes.append((play_r, "play", None))
+        third = (w - 20) // 3
+        rival = self.rival_key == self.selected_deck_key
+        for i, (words, kind, payload) in enumerate((("Its cards", "browse_faction", facs[0]), ("Your rival" if rival else "As my rival", "set_rival", None if rival else self.selected_deck_key), ("Change it", "builder", self.selected_deck_key))):
+            self._btn(surf, pygame.Rect(x + i * (third + 10), insp.bottom - 60, third, 44), words, kind, payload, on=rival and kind == "set_rival", size=18)
+
+    def _chalk(self, surf: pygame.Surface, n: int, x: int, y: int) -> None:
+        """n as chalk marks, five to a bundle; from sixteen on, a number."""
+        if n > 15:
+            self._words(surf, n, (x, y), 28, COL_CREAM, bold=True)
+            return
+        for i in range(n):
+            q, j = divmod(i, 5)
+            a = x + q * 42
+            s, e = ((a - 4, y + 32), (a + 32, y + 7)) if j == 4 else ((a + j * 8 + (i * 7 + q) % 3 - 1, y + 3 + i * 5 % 4), (a + j * 8, y + 36 - i * 3 % 4))
+            pygame.draw.line(surf, COL_CREAM, s, e, 3)
 
 
 # ---------------------------------------------------------------------------
@@ -1385,6 +1424,8 @@ def render_shots(out_dir: str) -> List[str]:
         ("home", "home"),
         ("decks", "decks"),
         ("cards", "cards"),
+        ("story", "story"),
+        ("wall", "wall"),
     ]
     for tab_id, slug in views:
         screen.set_tab(tab_id)
