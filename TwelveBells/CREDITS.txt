@@ -1,0 +1,22 @@
+Twelve Bells
+Two adventures: The Drake of the Forgotten Undercroft, and The Bargain of the Ashen Warrens
+Simulacrum Studios
+
+Game and rules design ........ Gamerz
+Adventure 1 .................. Muse
+Adventure 2 .................. Muse (drawn from SSGMS), words by Shakespeare
+Code ......................... Codez (0.1.0 to 0.1.4), Duet (0.2.0 on)
+Board fit and review ......... Oracle
+Rule count and changes ....... Gandor
+Words ........................ Shakespeare
+Pictures ..................... Crystal, our AI artist
+Checks ....................... Tally, NetRunner, Bosun
+Look and feel notes .......... Dexter
+Guide ........................ Quill
+Studio lead .................. Doc
+Owner ........................ Michael Knight
+
+Made by one person and an AI team. The seats named above are AI; Michael Knight
+directs the work and decides what goes out.
+The adventures were made with SSGMS, the studio's own tool.
+Runs on Python and pygame (LGPL).

@@ -1,0 +1,1151 @@
+{
+  "schema_version": "1.0",
+  "seed_id": "lampfall-1226",
+  "title": "The Drake of the Forgotten Undercroft",
+  "premise": "Under Braniaby sits the Forgotten Undercroft, sealed a generation ago. Young drake Sten Quarry now counts every coin from the Fenimoor toll road while the town bell ticks toward twelve.",
+  "doom_bells": 12,
+  "heart_gate_auto_bell": 6,
+  "rings": {
+    "outer": [
+      {
+        "index": 0,
+        "id": "out_00",
+        "name": "The Black Giant Inn",
+        "kind": "inn",
+        "enc_id": "enc_road_07",
+        "standee_id": "enc_black_giant_inn.png"
+      },
+      {
+        "index": 1,
+        "id": "out_01",
+        "name": "East Postern",
+        "kind": "road",
+        "enc_id": "enc_road_01",
+        "standee_id": "mob_footpad.png"
+      },
+      {
+        "index": 2,
+        "id": "out_02",
+        "name": "Braniaby Mill",
+        "kind": "mill",
+        "enc_id": "enc_road_08",
+        "standee_id": "enc_road_mill.png"
+      },
+      {
+        "index": 3,
+        "id": "out_03",
+        "name": "Garrow at the Milestone",
+        "label": "Garrow at the Milestone",
+        "kind": "patron",
+        "patron_id": "patron_garrow",
+        "standee_id": "patron_garrow.png"
+      },
+      {
+        "index": 4,
+        "id": "out_04",
+        "name": "Fenimoor Toll Bridge",
+        "kind": "road",
+        "enc_id": "enc_road_06",
+        "standee_id": "mob_outlaw_captain.png"
+      },
+      {
+        "index": 5,
+        "id": "out_05",
+        "name": "Scrub Hollow",
+        "label": "Scrub Hollow",
+        "kind": "road",
+        "enc_id": "enc_road_02",
+        "standee_id": "mob_goblin_raider.png"
+      },
+      {
+        "index": 6,
+        "id": "out_06",
+        "name": "Safe Ford & Camp",
+        "kind": "ford",
+        "enc_id": "enc_road_09",
+        "standee_id": "patron_yselle.png",
+        "alt_enc_id": "enc_road_10"
+      },
+      {
+        "index": 7,
+        "id": "out_07",
+        "name": "Old Ditch Camp",
+        "kind": "road",
+        "enc_id": "enc_road_03",
+        "standee_id": "mob_levy_deserter.png"
+      },
+      {
+        "index": 8,
+        "id": "out_08",
+        "name": "Undercroft Stair Gate",
+        "kind": "gate",
+        "target_ring": "middle",
+        "enc_id": "enc_gate_outer",
+        "standee_id": "enc_three_keyhole_gate.png"
+      },
+      {
+        "index": 9,
+        "id": "out_09",
+        "name": "Odo's Salt Cairn",
+        "kind": "patron",
+        "patron_id": "patron_odo",
+        "standee_id": "patron_odo.png"
+      },
+      {
+        "index": 10,
+        "id": "out_10",
+        "name": "Thicket Ambush",
+        "kind": "road",
+        "enc_id": "enc_road_04",
+        "standee_id": "mob_bugbear.png"
+      },
+      {
+        "index": 11,
+        "id": "out_11",
+        "name": "Roadside Market",
+        "kind": "market",
+        "enc_id": "enc_road_11",
+        "standee_id": "patron_lysa.png"
+      },
+      {
+        "index": 12,
+        "id": "out_12",
+        "name": "Webbed Copse",
+        "kind": "road",
+        "enc_id": "enc_road_05",
+        "standee_id": "mob_giant_spider.png"
+      },
+      {
+        "index": 13,
+        "id": "out_13",
+        "name": "Lysa's Counting Stile",
+        "kind": "patron",
+        "patron_id": "patron_lysa",
+        "standee_id": "patron_lysa.png"
+      },
+      {
+        "index": 14,
+        "id": "out_14",
+        "name": "Questioning Shrine",
+        "kind": "shrine",
+        "enc_id": "enc_road_12",
+        "standee_id": "enc_vault_mirror.png"
+      },
+      {
+        "index": 15,
+        "id": "out_15",
+        "name": "Yselle's River Watch",
+        "kind": "patron",
+        "patron_id": "patron_yselle",
+        "standee_id": "patron_yselle.png"
+      }
+    ],
+    "middle": [
+      {
+        "index": 0,
+        "id": "mid_00",
+        "name": "The Tack Room",
+        "kind": "dungeon",
+        "enc_id": "enc_mid_01",
+        "standee_id": "mob_ghoul.png"
+      },
+      {
+        "index": 1,
+        "id": "mid_01",
+        "name": "The Side Chapel",
+        "kind": "trap",
+        "enc_id": "enc_mid_02",
+        "standee_id": "enc_deadfall_trap.png"
+      },
+      {
+        "index": 2,
+        "id": "mid_02",
+        "name": "The Dormitory",
+        "kind": "dungeon",
+        "enc_id": "enc_mid_03",
+        "standee_id": "mob_bugbear.png"
+      },
+      {
+        "index": 3,
+        "id": "mid_03",
+        "name": "The Cistern",
+        "kind": "dungeon",
+        "enc_id": "enc_mid_04",
+        "standee_id": "mob_ogre.png"
+      },
+      {
+        "index": 4,
+        "id": "mid_04",
+        "name": "The Kitchen",
+        "kind": "event",
+        "enc_id": "enc_mid_05",
+        "standee_id": "enc_steward_coffer.png"
+      },
+      {
+        "index": 5,
+        "id": "mid_05",
+        "name": "The Lamp Room",
+        "kind": "trap",
+        "enc_id": "enc_mid_06",
+        "standee_id": "enc_deadfall_trap.png"
+      },
+      {
+        "index": 6,
+        "id": "mid_06",
+        "name": "The Low Room Gate",
+        "kind": "gate",
+        "target_ring": "inner",
+        "enc_id": "enc_mid_12",
+        "standee_id": "enc_three_keyhole_gate.png"
+      },
+      {
+        "index": 7,
+        "id": "mid_07",
+        "name": "The Flooded Room",
+        "kind": "dungeon",
+        "enc_id": "enc_mid_07",
+        "standee_id": "enc_hedge_witch.png"
+      },
+      {
+        "index": 8,
+        "id": "mid_08",
+        "name": "The Bone Room",
+        "kind": "dungeon",
+        "enc_id": "enc_mid_08",
+        "standee_id": "mob_barrow_wight.png"
+      },
+      {
+        "index": 9,
+        "id": "mid_09",
+        "name": "The Stable",
+        "kind": "event",
+        "enc_id": "enc_mid_09",
+        "standee_id": "mob_stone_sentinel.png"
+      },
+      {
+        "index": 10,
+        "id": "mid_10",
+        "name": "The Steward's Room",
+        "kind": "trap",
+        "enc_id": "enc_mid_10",
+        "standee_id": "enc_steward_coffer.png"
+      },
+      {
+        "index": 11,
+        "id": "mid_11",
+        "name": "The Barracks",
+        "kind": "dungeon",
+        "enc_id": "enc_mid_11",
+        "standee_id": "mob_troll.png"
+      }
+    ],
+    "inner": [
+      {
+        "index": 0,
+        "id": "inn_00",
+        "name": "Troll Toll Arch",
+        "kind": "heart",
+        "enc_id": "enc_inn_01",
+        "standee_id": "mob_older_troll.png"
+      },
+      {
+        "index": 1,
+        "id": "inn_01",
+        "name": "Vault Grave-Goods",
+        "kind": "heart",
+        "enc_id": "enc_inn_02",
+        "standee_id": "mob_vault_wight.png"
+      },
+      {
+        "index": 2,
+        "id": "inn_02",
+        "name": "Bell-Shaft Ledge",
+        "kind": "heart",
+        "enc_id": "enc_inn_03",
+        "standee_id": "mob_bellshaft_harpy.png"
+      },
+      {
+        "index": 3,
+        "id": "inn_03",
+        "name": "Sten Quarry's Heart Vault",
+        "kind": "boss",
+        "enc_id": "enc_boss_sten",
+        "standee_id": "boss_sten_quarry.png"
+      },
+      {
+        "index": 4,
+        "id": "inn_04",
+        "name": "Hoard & Counting Floor",
+        "kind": "heart",
+        "enc_id": "enc_inn_05",
+        "standee_id": "enc_heart_hoard.png",
+        "alt_enc_id": "enc_inn_04"
+      },
+      {
+        "index": 5,
+        "id": "inn_05",
+        "name": "The Hour-Ago Mirror",
+        "kind": "heart",
+        "enc_id": "enc_inn_06",
+        "standee_id": "enc_vault_mirror.png"
+      }
+    ]
+  },
+  "encounters": [
+    {
+      "id": "enc_road_01",
+      "ring": "outer",
+      "name": "Footpad on the Verge",
+      "kind": "fight",
+      "standee_id": "mob_footpad.png",
+      "track": [
+        "shadow"
+      ],
+      "stat": "might",
+      "dc": 9,
+      "reward": {
+        "coin": 2,
+        "trophy": 1
+      },
+      "hazard": {
+        "hp": 1
+      },
+      "flavor": "Carries a weighted cosh and wants a quiet purse, not a bruised jaw."
+    },
+    {
+      "id": "enc_road_02",
+      "ring": "outer",
+      "name": "Goblin Raider",
+      "kind": "fight",
+      "standee_id": "mob_goblin_raider.png",
+      "track": [
+        "iron",
+        "shadow"
+      ],
+      "stat": "guile",
+      "dc": 10,
+      "reward": {
+        "coin": 2,
+        "trophy": 1
+      },
+      "hazard": {
+        "hp": 1
+      },
+      "flavor": "Hates lantern glare and covets iron buckles, salt, and a story to boast of."
+    },
+    {
+      "id": "enc_road_03",
+      "ring": "outer",
+      "name": "Levy Deserter",
+      "kind": "fight",
+      "standee_id": "mob_levy_deserter.png",
+      "track": [
+        "iron",
+        "hearth"
+      ],
+      "stat": "resolve",
+      "dc": 10,
+      "reward": {
+        "coin": 2,
+        "trophy": 1
+      },
+      "hazard": {
+        "hp": 1
+      },
+      "flavor": "Holds a scratched round shield and wants warm boots more than a quarrel."
+    },
+    {
+      "id": "enc_road_04",
+      "ring": "outer",
+      "name": "Roadside Bugbear",
+      "kind": "fight",
+      "standee_id": "mob_bugbear.png",
+      "track": [
+        "iron",
+        "shadow"
+      ],
+      "stat": "might",
+      "dc": 11,
+      "reward": {
+        "coin": 3,
+        "trophy": 2
+      },
+      "hazard": {
+        "hp": 2
+      },
+      "flavor": "Crouches behind the Fenimoor milestone where heavy carts slow for the grade."
+    },
+    {
+      "id": "enc_road_05",
+      "ring": "outer",
+      "name": "Giant Copse Spider",
+      "kind": "fight",
+      "standee_id": "mob_giant_spider.png",
+      "track": [
+        "spark",
+        "iron"
+      ],
+      "stat": "might",
+      "dc": 11,
+      "reward": {
+        "coin": 2,
+        "trophy": 2
+      },
+      "hazard": {
+        "hp": 1
+      },
+      "flavor": "Grey web silk stretches waist-high between the alders above the ditch."
+    },
+    {
+      "id": "enc_road_06",
+      "ring": "outer",
+      "name": "Outlaw Captain",
+      "kind": "fight",
+      "standee_id": "mob_outlaw_captain.png",
+      "track": [
+        "iron",
+        "shadow",
+        "any"
+      ],
+      "stat": "might",
+      "dc": 12,
+      "reward": {
+        "coin": 3,
+        "trophy": 2
+      },
+      "hazard": {
+        "hp": 2
+      },
+      "flavor": "Demands ransom at the toll bridge and emboldens every cutthroat on the road."
+    },
+    {
+      "id": "enc_road_07",
+      "ring": "outer",
+      "name": "The Black Giant Inn",
+      "kind": "event",
+      "standee_id": "enc_black_giant_inn.png",
+      "track": [
+        "hearth"
+      ],
+      "stat": "resolve",
+      "dc": 8,
+      "reward": {
+        "heal": 3,
+        "draw": 1
+      },
+      "hazard": {
+        "coin": 1
+      },
+      "flavor": "Warm tallow, dry benches, and honest road rumours beside the hearth."
+    },
+    {
+      "id": "enc_road_08",
+      "ring": "outer",
+      "name": "Braniaby Mill Shift",
+      "kind": "event",
+      "standee_id": "enc_road_mill.png",
+      "track": [
+        "iron"
+      ],
+      "stat": "might",
+      "dc": 8,
+      "reward": {
+        "coin": 2,
+        "heal": 1
+      },
+      "hazard": {
+        "hp": 0
+      },
+      "flavor": "Heavy flour sacks and clean spring water beside the turning millrace."
+    },
+    {
+      "id": "enc_road_09",
+      "ring": "outer",
+      "name": "The Safe Ford",
+      "kind": "event",
+      "standee_id": "patron_yselle.png",
+      "track": [
+        "shadow"
+      ],
+      "stat": "guile",
+      "dc": 9,
+      "reward": {
+        "coin": 1,
+        "draw": 1
+      },
+      "hazard": {
+        "hp": 1
+      },
+      "flavor": "Flat river stones mark the dry crossing even when rain swells the banks."
+    },
+    {
+      "id": "enc_road_10",
+      "ring": "outer",
+      "name": "Wounded Rival Company",
+      "kind": "event",
+      "standee_id": "mob_bandit_archer.png",
+      "track": [
+        "hearth",
+        "any"
+      ],
+      "stat": "resolve",
+      "dc": 10,
+      "reward": {
+        "bell": 1,
+        "trophy": 1
+      },
+      "hazard": {
+        "coin": 1
+      },
+      "flavor": "Wary delvers nursing Undercroft cuts, ready to trade a Bell Token for aid."
+    },
+    {
+      "id": "enc_road_11",
+      "ring": "outer",
+      "name": "Unlicensed Peddler",
+      "kind": "event",
+      "standee_id": "enc_steward_coffer.png",
+      "track": [
+        "shadow"
+      ],
+      "stat": "guile",
+      "dc": 8,
+      "reward": {
+        "coin": 3
+      },
+      "hazard": {
+        "hp": 0
+      },
+      "flavor": "Sells half-price gear off a tailboard and will swear tomorrow he was never here."
+    },
+    {
+      "id": "enc_road_12",
+      "ring": "outer",
+      "name": "Shrine of One Question",
+      "kind": "event",
+      "standee_id": "enc_vault_mirror.png",
+      "track": [
+        "spark"
+      ],
+      "stat": "arcana",
+      "dc": 9,
+      "reward": {
+        "draw": 2,
+        "trophy": 1
+      },
+      "hazard": {
+        "hp": 0
+      },
+      "flavor": "Still stone basin that answers one honest question about what waits below."
+    },
+    {
+      "id": "enc_mid_01",
+      "ring": "middle",
+      "name": "Tack Room Ghoul",
+      "kind": "fight",
+      "standee_id": "mob_ghoul.png",
+      "track": [
+        "iron",
+        "hearth"
+      ],
+      "stat": "might",
+      "dc": 12,
+      "reward": {
+        "coin": 2,
+        "trophy": 2
+      },
+      "hazard": {
+        "hp": 2
+      },
+      "flavor": "Three different hands scratched warnings across the harness wall before it caught them.",
+      "room_feature": "Graffiti in three hands"
+    },
+    {
+      "id": "enc_mid_02",
+      "ring": "middle",
+      "name": "Side Chapel Deadfall",
+      "kind": "trap",
+      "standee_id": "enc_deadfall_trap.png",
+      "track": [
+        "shadow",
+        "spark"
+      ],
+      "stat": "guile",
+      "dc": 12,
+      "reward": {
+        "coin": 3,
+        "trophy": 1
+      },
+      "hazard": {
+        "hp": 2
+      },
+      "flavor": "A taut tripwire guards a jewelled reliquary behind the broken masonry.",
+      "room_feature": "A collapsed section of wall"
+    },
+    {
+      "id": "enc_mid_03",
+      "ring": "middle",
+      "name": "Dormitory Ambush",
+      "kind": "fight",
+      "standee_id": "mob_crypt_stalker.png",
+      "track": [
+        "shadow",
+        "iron"
+      ],
+      "stat": "guile",
+      "dc": 12,
+      "reward": {
+        "coin": 2,
+        "trophy": 2
+      },
+      "hazard": {
+        "hp": 2
+      },
+      "flavor": "Old silver waits under a loose floorstone beneath rotting watch-bedrolls.",
+      "room_feature": "Bedrolls long abandoned"
+    },
+    {
+      "id": "enc_mid_04",
+      "ring": "middle",
+      "name": "Cistern Ogre",
+      "kind": "fight",
+      "standee_id": "mob_ogre.png",
+      "track": [
+        "iron",
+        "iron",
+        "any"
+      ],
+      "stat": "might",
+      "dc": 13,
+      "reward": {
+        "coin": 3,
+        "trophy": 3
+      },
+      "hazard": {
+        "hp": 2
+      },
+      "flavor": "Black water ripples before a sweeping club of bog-oak.",
+      "room_feature": "A pool of still black water"
+    },
+    {
+      "id": "enc_mid_05",
+      "ring": "middle",
+      "name": "Dry-Fountain Kitchen",
+      "kind": "event",
+      "standee_id": "enc_steward_coffer.png",
+      "track": [
+        "shadow"
+      ],
+      "stat": "guile",
+      "dc": 10,
+      "reward": {
+        "coin": 3,
+        "heal": 1
+      },
+      "hazard": {
+        "hp": 0
+      },
+      "flavor": "A tarnished silver service wrapped in oilcloth sits untouched in the dry basin.",
+      "room_feature": "A dry fountain"
+    },
+    {
+      "id": "enc_mid_06",
+      "ring": "middle",
+      "name": "Lamp Room Alarm-Net",
+      "kind": "trap",
+      "standee_id": "enc_deadfall_trap.png",
+      "track": [
+        "shadow",
+        "spark"
+      ],
+      "stat": "guile",
+      "dc": 13,
+      "reward": {
+        "draw": 2,
+        "coin": 2
+      },
+      "hazard": {
+        "hp": 2
+      },
+      "flavor": "Weighted nets hang from rusted chains above lamps that burn though nobody tends them.",
+      "room_feature": "Rusted chains set in the ceiling"
+    },
+    {
+      "id": "enc_mid_07",
+      "ring": "middle",
+      "name": "Flooded-Room Hedge Witch",
+      "kind": "fight",
+      "standee_id": "enc_hedge_witch.png",
+      "track": [
+        "spark",
+        "hearth",
+        "any"
+      ],
+      "stat": "arcana",
+      "dc": 13,
+      "reward": {
+        "trophy": 3,
+        "draw": 1
+      },
+      "hazard": {
+        "hp": 2
+      },
+      "flavor": "Pale mushrooms drift around her boots as she mutters an ill wish and offers a trade.",
+      "room_feature": "Mushrooms in pale drifts"
+    },
+    {
+      "id": "enc_mid_08",
+      "ring": "middle",
+      "name": "Bone-Carpet Wight",
+      "kind": "fight",
+      "standee_id": "mob_barrow_wight.png",
+      "track": [
+        "spark",
+        "hearth",
+        "iron"
+      ],
+      "stat": "resolve",
+      "dc": 14,
+      "reward": {
+        "coin": 3,
+        "trophy": 3
+      },
+      "hazard": {
+        "hp": 2
+      },
+      "flavor": "Its cold touch drains warmth until dawn unless its grave goods are returned.",
+      "room_feature": "A carpet of bones picked clean"
+    },
+    {
+      "id": "enc_mid_09",
+      "ring": "middle",
+      "name": "Toppled-Statue Stable",
+      "kind": "event",
+      "standee_id": "mob_stone_sentinel.png",
+      "track": [
+        "iron",
+        "spark"
+      ],
+      "stat": "might",
+      "dc": 11,
+      "reward": {
+        "coin": 2,
+        "trophy": 2
+      },
+      "hazard": {
+        "hp": 1
+      },
+      "flavor": "A named blade rests on a wall mount beside the fallen stone plinth.",
+      "room_feature": "A toppled statue"
+    },
+    {
+      "id": "enc_mid_10",
+      "ring": "middle",
+      "name": "Steward's Needle Coffer",
+      "kind": "trap",
+      "standee_id": "enc_steward_coffer.png",
+      "track": [
+        "shadow",
+        "hearth"
+      ],
+      "stat": "guile",
+      "dc": 12,
+      "reward": {
+        "coin": 3,
+        "bell": 1,
+        "pledge_ring": true
+      },
+      "hazard": {
+        "hp": 2
+      },
+      "flavor": "A poisoned needle guards the mill account ledger and an unredeemed pledge ring.",
+      "room_feature": "Locked steward's coffer"
+    },
+    {
+      "id": "enc_mid_11",
+      "ring": "middle",
+      "name": "Barracks Regenerating Troll",
+      "kind": "fight",
+      "standee_id": "mob_troll.png",
+      "track": [
+        "iron",
+        "spark",
+        "iron"
+      ],
+      "stat": "might",
+      "dc": 15,
+      "reward": {
+        "coin": 4,
+        "trophy": 4
+      },
+      "hazard": {
+        "hp": 3
+      },
+      "flavor": "Demands a trophy instead of coin and mends torn hide unless met with fire.",
+      "room_feature": "Splintered bunk-frames"
+    },
+    {
+      "id": "enc_mid_12",
+      "ring": "middle",
+      "name": "Three-Keyhole Vault Gate",
+      "kind": "gate",
+      "standee_id": "enc_three_keyhole_gate.png",
+      "track": [
+        "iron",
+        "spark",
+        "hearth"
+      ],
+      "stat": "arcana",
+      "dc": 13,
+      "reward": {
+        "enter_ring": "inner"
+      },
+      "hazard": {
+        "hp": 1
+      },
+      "flavor": "Three bronze keyholes hum softly in time with Braniaby's town bell.",
+      "room_feature": "Sealed vault and three keyholes"
+    },
+    {
+      "id": "enc_inn_01",
+      "ring": "inner",
+      "name": "Elder Vault Troll",
+      "kind": "fight",
+      "standee_id": "mob_older_troll.png",
+      "track": [
+        "iron",
+        "spark",
+        "iron",
+        "any"
+      ],
+      "stat": "might",
+      "dc": 15,
+      "reward": {
+        "coin": 4,
+        "trophy": 4
+      },
+      "hazard": {
+        "hp": 3
+      },
+      "flavor": "Older than the vault masonry and far slower to step aside for lantern light."
+    },
+    {
+      "id": "enc_inn_02",
+      "ring": "inner",
+      "name": "Wight of the Counted Vault",
+      "kind": "fight",
+      "standee_id": "mob_vault_wight.png",
+      "track": [
+        "hearth",
+        "spark",
+        "shadow"
+      ],
+      "stat": "resolve",
+      "dc": 15,
+      "reward": {
+        "coin": 4,
+        "trophy": 4
+      },
+      "hazard": {
+        "hp": 3
+      },
+      "flavor": "Stands frost-rimed watch over grave goods Sten Quarry has already tallied twice."
+    },
+    {
+      "id": "enc_inn_03",
+      "ring": "inner",
+      "name": "Harpy of the Bell-Shaft",
+      "kind": "fight",
+      "standee_id": "mob_bellshaft_harpy.png",
+      "track": [
+        "spark",
+        "hearth",
+        "shadow"
+      ],
+      "stat": "resolve",
+      "dc": 14,
+      "reward": {
+        "coin": 3,
+        "trophy": 4
+      },
+      "hazard": {
+        "hp": 2
+      },
+      "flavor": "Her bronze-pitched song draws unwary boots straight toward the centre."
+    },
+    {
+      "id": "enc_inn_04",
+      "ring": "inner",
+      "name": "The Counting Floor",
+      "kind": "trap",
+      "standee_id": "enc_heart_hoard.png",
+      "track": [
+        "shadow",
+        "hearth",
+        "any"
+      ],
+      "stat": "resolve",
+      "dc": 14,
+      "reward": {
+        "bell": 1,
+        "trophy": 2
+      },
+      "hazard": {
+        "hp": 2
+      },
+      "flavor": "Loose silver glints on the flagstones; pass it untouched to earn a Bell Token for restraint."
+    },
+    {
+      "id": "enc_inn_05",
+      "ring": "inner",
+      "name": "The Hoard Begun",
+      "kind": "event",
+      "standee_id": "enc_heart_hoard.png",
+      "track": [
+        "shadow",
+        "spark"
+      ],
+      "stat": "guile",
+      "dc": 14,
+      "reward": {
+        "coin": 5,
+        "trophy": 2
+      },
+      "hazard": {
+        "bell_tick": 1
+      },
+      "flavor": "Gemstones tucked inside hollow account books and sealed scroll cases; taking them rings a bell."
+    },
+    {
+      "id": "enc_inn_06",
+      "ring": "inner",
+      "name": "Mirror of an Hour Ago",
+      "kind": "event",
+      "standee_id": "enc_vault_mirror.png",
+      "track": [
+        "spark",
+        "any"
+      ],
+      "stat": "arcana",
+      "dc": 13,
+      "reward": {
+        "draw": 2,
+        "heal": 2
+      },
+      "hazard": {
+        "hp": 1
+      },
+      "flavor": "Shows the chamber an hour past, and what looks out from the glass is watching back."
+    }
+  ],
+  "gates": {
+    "outer_to_middle": {
+      "id": "enc_gate_outer",
+      "name": "The Undercroft Stair",
+      "standee_id": "enc_three_keyhole_gate.png",
+      "toll_coin": 2,
+      "min_trophy": 2,
+      "track": [
+        "iron",
+        "shadow"
+      ],
+      "stat": "might",
+      "dc": 11,
+      "flavor": "Pay 2 Coin to nobody in particular, heave the iron portcullis, or show a worthy trophy."
+    },
+    "middle_to_inner": {
+      "id": "enc_mid_12",
+      "name": "The Three Keyholes",
+      "standee_id": "enc_three_keyhole_gate.png",
+      "bell_tokens_clean": 3,
+      "auto_open_bell": 6,
+      "track": [
+        "iron",
+        "spark",
+        "hearth"
+      ],
+      "stat": "arcana",
+      "dc": 13,
+      "flavor": "Three Bell Tokens turn the locks without a scratch; at Bell Six the vault opens on its own."
+    }
+  },
+  "patrons": [
+    {
+      "id": "patron_garrow",
+      "name": "Garrow Longstride",
+      "standee_id": "patron_garrow.png",
+      "quest_cost": {
+        "coin": 2,
+        "symbol": "iron"
+      },
+      "bell_reward": 1,
+      "boon": {
+        "coin": 3,
+        "free_tolls": true,
+        "text": "Bridge and stair tolls cost 0 Coin; gain +3 Coin and 1 Bell Token."
+      },
+      "trait": "Proud",
+      "want": "Carry a sealed letter to the Fenimoor toll keeper and return with his mark.",
+      "knows": "Where an old body was laid beneath the road years ago."
+    },
+    {
+      "id": "patron_odo",
+      "name": "Odo Coldwell",
+      "standee_id": "patron_odo.png",
+      "quest_cost": {
+        "trophy": 1,
+        "symbol": "hearth"
+      },
+      "bell_reward": 1,
+      "boon": {
+        "salt_ward": true,
+        "heal": 2,
+        "text": "Salt ward blocks 1 undead hazard; heal 2 HP and gain 1 Bell Token."
+      },
+      "trait": "Superstitious",
+      "want": "Bring a road trophy and tell him truly what it was before he travels to the sea.",
+      "knows": "What the shepherd saw on the hill and refuses to name."
+    },
+    {
+      "id": "patron_lysa",
+      "name": "Lysa Underhay",
+      "standee_id": "patron_lysa.png",
+      "quest_cost": {
+        "coin": 2,
+        "symbol": "hearth"
+      },
+      "bell_reward": 1,
+      "boon": {
+        "coin": 4,
+        "free_mill_heal": true,
+        "text": "Gain +4 Coin, free Mill healing, and 1 Bell Token."
+      },
+      "trait": "Honest to a fault",
+      "want": "Recover the mill book of accounts from the Undercroft steward's room.",
+      "knows": "Which great family truly owns Braniaby Mill."
+    },
+    {
+      "id": "patron_yselle",
+      "name": "Yselle Vane",
+      "standee_id": "patron_yselle.png",
+      "quest_cost": {
+        "coin": 2,
+        "symbol": "shadow"
+      },
+      "bell_reward": 1,
+      "boon": {
+        "drake_clue": true,
+        "draw": 1,
+        "text": "Learn Sten Quarry's counting habit (-2 Boss DC) and gain 1 Bell Token."
+      },
+      "trait": "Nosy",
+      "want": "Recover the unredeemed pledge ring from the Undercroft to finish a dead partner's work.",
+      "knows": "Which river ford holds after rain and how the drake counts its hoard."
+    }
+  ],
+  "guardian": {
+    "id": "enc_boss_sten",
+    "name": "Sten Quarry, the Counting Drake",
+    "standee_id": "boss_sten_quarry.png",
+    "double_height": true,
+    "track": [
+      "iron",
+      "spark",
+      "shadow",
+      "hearth",
+      "iron",
+      "any"
+    ],
+    "stat": "might",
+    "dc": 18,
+    "breath_stat": "guile",
+    "breath_dc": 13,
+    "breath_damage": 2,
+    "coin_aura_limit": 6,
+    "counter_stat": "arcana",
+    "counter_dc": 14,
+    "quiet_ending_req": {
+      "bell_tokens": 3,
+      "pledge_ring": true
+    },
+    "flavor": "Signs the Fenimoor toll receipts in scorched ink and counts every silver piece carried into the vault.",
+    "quiet_ending_text": "With three Bell Tokens and the unredeemed pledge ring laid on the counting floor, the toll is returned and the bronze bell in Braniaby falls silent."
+  },
+  "art_allowlist_48": [
+    "hero_bulwark.png",
+    "hero_breaker.png",
+    "hero_cutpurse.png",
+    "hero_lockbreaker.png",
+    "hero_pyreweaver.png",
+    "hero_riftcaller.png",
+    "hero_oathkeeper.png",
+    "hero_bellringer.png",
+    "hero_pathfinder.png",
+    "hero_bountyhunter.png",
+    "hero_tinker.png",
+    "hero_runesmith.png",
+    "mob_footpad.png",
+    "mob_goblin_raider.png",
+    "mob_levy_deserter.png",
+    "mob_bugbear.png",
+    "mob_giant_spider.png",
+    "mob_outlaw_captain.png",
+    "mob_ghoul.png",
+    "mob_ogre.png",
+    "mob_barrow_wight.png",
+    "mob_troll.png",
+    "mob_older_troll.png",
+    "mob_vault_wight.png",
+    "mob_bellshaft_harpy.png",
+    "boss_sten_quarry.png",
+    "mob_bandit_archer.png",
+    "mob_crypt_stalker.png",
+    "mob_mire_hound.png",
+    "mob_stone_sentinel.png",
+    "mob_cult_acolyte.png",
+    "mob_iron_automaton.png",
+    "patron_garrow.png",
+    "patron_odo.png",
+    "patron_lysa.png",
+    "patron_yselle.png",
+    "enc_hedge_witch.png",
+    "enc_black_giant_inn.png",
+    "enc_road_mill.png",
+    "enc_deadfall_trap.png",
+    "enc_steward_coffer.png",
+    "enc_three_keyhole_gate.png",
+    "enc_vault_mirror.png",
+    "enc_heart_hoard.png",
+    "board_three_rings_mat.png",
+    "ui_brass_spinner_dial.png",
+    "ui_character_folio_frame.png",
+    "card_back_ssgms.png"
+  ],
+  "first_bell_schedule_round": 4,
+  "author": "Quill (Simulacrum Studios - P1_GEM-792, grounded in Muse lampfall-1226) + Codez v0.1.2 balance hooks",
+  "words": {
+    "town": "Braniaby",
+    "inn": "The Black Giant Inn",
+    "guardian_short": "Sten Quarry",
+    "below": "the Undercroft",
+    "heart_reveal": "The Vault Mirror reveals Sten Quarry.",
+    "victory_reason": "Defeated Sten Quarry in the Heart Vault",
+    "twelfth_bell_log": "The twelfth bell: Sten Quarry sealed the hoard.",
+    "loss_reason": "The twelfth bell rang before the drake was beaten.",
+    "loss_line": "Sten Quarry keeps the hoard, this time.",
+    "win_head": "THE DRAKE IS BEATEN",
+    "seeds": [
+      "lampfall-1226",
+      "braniaby-bell",
+      "fenimoor-ford",
+      "undercroft-09"
+    ],
+    "places": {
+      "outer": "the Road",
+      "middle": "the Undercroft",
+      "inner": "the Heart"
+    },
+    "pledge_line": "The Pledge Ring. Somebody pawned it and never came back. With three Bell Tokens, it ends this quietly.",
+    "second_bell": "{name} disturbed the hoard"
+  }
+}

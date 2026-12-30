@@ -1,0 +1,1053 @@
+{
+  "schema_version": "1.0",
+  "author": "Quill (Simulacrum Studios - P1_GEM-792)",
+  "stats": [
+    "might",
+    "guile",
+    "arcana",
+    "resolve"
+  ],
+  "symbol_to_stat": {
+    "iron": "might",
+    "shadow": "guile",
+    "spark": "arcana",
+    "hearth": "resolve"
+  },
+  "lineages": [
+    {
+      "id": "stoneborn",
+      "name": "Stoneborn",
+      "max_hp": 10,
+      "hand_size": 5,
+      "start_coin": 3,
+      "mods": {
+        "might": 2,
+        "guile": 0,
+        "arcana": 0,
+        "resolve": 1
+      },
+      "trait_name": "Quarry-Risen",
+      "trait_text": "Reduce trap wound damage by 1 (minimum 0) once per round.",
+      "flavor": "Broad-shouldered folk from the slate ridges who test every floorstone before trusting it."
+    },
+    {
+      "id": "wayfarer_kin",
+      "name": "Wayfarer",
+      "max_hp": 8,
+      "hand_size": 5,
+      "start_coin": 4,
+      "mods": {
+        "might": 1,
+        "guile": 2,
+        "arcana": 0,
+        "resolve": 0
+      },
+      "trait_name": "Long-Road Stride",
+      "trait_text": "Gain +1 on d20 checks on the Road and ignore rain ford penalties.",
+      "flavor": "Raised between milestone and market cart, with weatherproof boots and an eye for shortcuts."
+    },
+    {
+      "id": "mire_kin",
+      "name": "Mire-Kin",
+      "max_hp": 9,
+      "hand_size": 5,
+      "start_coin": 3,
+      "mods": {
+        "might": 0,
+        "guile": 1,
+        "arcana": 1,
+        "resolve": 1
+      },
+      "trait_name": "Fen-Sight",
+      "trait_text": "Draw 1 bonus card the first time you enter the Undercroft.",
+      "flavor": "Fenimoor reed-walkers who read black water and damp stairways as easily as dry road."
+    },
+    {
+      "id": "ash_touched",
+      "name": "Ash-Touched",
+      "max_hp": 8,
+      "hand_size": 5,
+      "start_coin": 3,
+      "mods": {
+        "might": 0,
+        "guile": 1,
+        "arcana": 2,
+        "resolve": 0
+      },
+      "trait_name": "Cinder Pulse",
+      "trait_text": "Carry natural fire against mending foes such as trolls.",
+      "flavor": "Warm-knuckled kiln and hearth kin whose fingertips leave faint soot on cold iron."
+    },
+    {
+      "id": "high_mark",
+      "name": "High-Mark",
+      "max_hp": 9,
+      "hand_size": 5,
+      "start_coin": 4,
+      "mods": {
+        "might": 1,
+        "guile": 0,
+        "arcana": 0,
+        "resolve": 2
+      },
+      "trait_name": "Charter Seal",
+      "trait_text": "Start with +1 reputation with Patrons; first bridge toll is free.",
+      "flavor": "Old-charter townfolk who still carry wax stamps and remember who signed the toll deeds."
+    },
+    {
+      "id": "hollow_born",
+      "name": "Hollow-Born",
+      "max_hp": 8,
+      "hand_size": 5,
+      "start_coin": 2,
+      "mods": {
+        "might": 0,
+        "guile": 1,
+        "arcana": 1,
+        "resolve": 1
+      },
+      "trait_name": "Vault-Whisper",
+      "trait_text": "Wights test at -1 DC against you.",
+      "flavor": "Quiet crypt-ward descendants who hear the bronze bell ticking even through two feet of stone."
+    }
+  ],
+  "starting_gear": [
+    {
+      "id": "gear_storm_lantern",
+      "name": "Storm Lantern",
+      "symbol": "spark",
+      "stat_bonus": {
+        "arcana": 1
+      },
+      "tags": [
+        "fire",
+        "light"
+      ],
+      "text": "Counts as fire and light; +1 Arcana on d20 checks.",
+      "flavor": "Brass-caged oil flame that holds steady in rain and cistern drafts."
+    },
+    {
+      "id": "gear_iron_buckler",
+      "name": "Iron Buckler",
+      "symbol": "iron",
+      "stat_bonus": {
+        "might": 1
+      },
+      "tags": [
+        "shield"
+      ],
+      "text": "+1 Might on d20 checks; block 1 combat wound once per adventure.",
+      "flavor": "Dented levy-issue steel with the old regiment mark scraped clean."
+    },
+    {
+      "id": "gear_lockpick_roll",
+      "name": "Brass Lockpick Roll",
+      "symbol": "shadow",
+      "stat_bonus": {
+        "guile": 1
+      },
+      "tags": [
+        "tools"
+      ],
+      "text": "+1 Guile on d20 checks; +2 against locked coffers and needle traps.",
+      "flavor": "Seven oiled picks stitched into a strip of waxed harness leather."
+    },
+    {
+      "id": "gear_bell_salt_pouch",
+      "name": "Salt & Bell Pouch",
+      "symbol": "hearth",
+      "stat_bonus": {
+        "resolve": 1
+      },
+      "tags": [
+        "salt"
+      ],
+      "text": "+1 Resolve on d20 checks; stops one ghoul claw hazard automatically.",
+      "flavor": "Coarse quarry salt mixed with filings from an old chapel bell."
+    },
+    {
+      "id": "gear_wayfarer_cloak",
+      "name": "Fenimoor Cloak",
+      "symbol": "shadow",
+      "stat_bonus": {
+        "guile": 1
+      },
+      "tags": [
+        "travel"
+      ],
+      "text": "+1 Guile on d20 checks; +1 movement choice range on the Road.",
+      "flavor": "Heavy oiled wool that sheds sleet and blends into roadside ditch-grass."
+    },
+    {
+      "id": "gear_ledger_charm",
+      "name": "Toll-Keeper Signet",
+      "symbol": "hearth",
+      "stat_bonus": {
+        "resolve": 1
+      },
+      "tags": [
+        "charter"
+      ],
+      "text": "+1 Resolve on d20 checks; start with +2 Coin.",
+      "flavor": "Worn bronze stamp that still earns a second look at every gatehouse."
+    }
+  ],
+  "classes": [
+    {
+      "id": "vanguard",
+      "name": "Vanguard",
+      "focus": [
+        "iron"
+      ],
+      "base_mods": {
+        "might": 2,
+        "guile": 0,
+        "arcana": 0,
+        "resolve": 1
+      },
+      "subclasses": [
+        {
+          "id": "bulwark",
+          "name": "Bulwark",
+          "standee_id": "hero_bulwark.png",
+          "bonus": "+2 Max HP; may absorb 1 wound for any ally in the same place.",
+          "disadvantage": "-1 movement step on the Road and in the Undercroft (min 1).",
+          "hp_delta": 2,
+          "coin_delta": 0,
+          "hand_delta": 0,
+          "flavor": "Stands in the doorway so the rest of the company can breathe."
+        },
+        {
+          "id": "breaker",
+          "name": "Breaker",
+          "standee_id": "hero_breaker.png",
+          "bonus": "+1 bonus [Iron] on the first card played against a Monster each turn.",
+          "disadvantage": "Starts with -1 Coin; cannot buy [Hearth] cards from Market.",
+          "hp_delta": 0,
+          "coin_delta": -1,
+          "hand_delta": 0,
+          "flavor": "Treats barred gates and bone shields as the same kind of problem."
+        }
+      ],
+      "starter_deck": [
+        {
+          "id": "vg_01",
+          "name": "Shield Bash",
+          "symbols": [
+            "iron"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Iron symbol.",
+          "flavor": "Rim first, heel planted, no step backward."
+        },
+        {
+          "id": "vg_02",
+          "name": "Heavy Cleave",
+          "symbols": [
+            "iron"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Iron symbol.",
+          "flavor": "An honest swing that settles toll-road arguments fast."
+        },
+        {
+          "id": "vg_03",
+          "name": "Iron Stance",
+          "symbols": [
+            "iron"
+          ],
+          "assist": true,
+          "boost": 3,
+          "text": "Clear 1 Iron symbol or assist an ally here.",
+          "flavor": "Lock boots beside a comrade and hold the stone."
+        },
+        {
+          "id": "vg_04",
+          "name": "Shoulder Check",
+          "symbols": [
+            "spark"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Spark symbol.",
+          "flavor": "Clears space in a narrow stair before steel is even drawn."
+        },
+        {
+          "id": "vg_05",
+          "name": "Grit Through",
+          "symbols": [
+            "hearth"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Hearth symbol.",
+          "flavor": "Take the bruise, keep your footing, and wait for your opening."
+        },
+        {
+          "id": "vg_06",
+          "name": "Watchful Step",
+          "symbols": [
+            "shadow"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Shadow symbol.",
+          "flavor": "Check the hinges and ceiling chains before crossing the sill."
+        },
+        {
+          "id": "vg_07",
+          "name": "Vanguard Rally",
+          "symbols": [
+            "iron",
+            "hearth"
+          ],
+          "assist": true,
+          "boost": 3,
+          "text": "Clear 1 Iron or Hearth symbol.",
+          "flavor": "A steady voice turns a rout back into a line."
+        },
+        {
+          "id": "vg_08",
+          "name": "Measured Strike",
+          "symbols": [
+            "any"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 symbol of any kind.",
+          "flavor": "Patient iron finds the seam every time."
+        }
+      ]
+    },
+    {
+      "id": "delver",
+      "name": "Delver",
+      "focus": [
+        "shadow"
+      ],
+      "base_mods": {
+        "might": 0,
+        "guile": 2,
+        "arcana": 1,
+        "resolve": 0
+      },
+      "subclasses": [
+        {
+          "id": "cutpurse",
+          "name": "Cutpurse",
+          "standee_id": "hero_cutpurse.png",
+          "bonus": "Gain +1 Coin whenever you clear a [Shadow] icon or defeat a Road foe.",
+          "disadvantage": "-1 Max HP; triggers Coin-counting hazards 1 Coin earlier.",
+          "hp_delta": -1,
+          "coin_delta": 0,
+          "hand_delta": 0,
+          "flavor": "Always leaves a scuffle two silver pieces richer than she entered it."
+        },
+        {
+          "id": "lockbreaker",
+          "name": "Lockbreaker",
+          "standee_id": "hero_lockbreaker.png",
+          "bonus": "Automatically bypass 1 Trap or Gate icon once in each place.",
+          "disadvantage": "Cannot play Assist cards for allies in another place.",
+          "hp_delta": 0,
+          "coin_delta": 0,
+          "hand_delta": 0,
+          "flavor": "Listens to tumblers with one ear pressed flat against the oak."
+        }
+      ],
+      "starter_deck": [
+        {
+          "id": "dv_01",
+          "name": "Quick Blade",
+          "symbols": [
+            "shadow"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Shadow symbol.",
+          "flavor": "In and out before the lantern swings round."
+        },
+        {
+          "id": "dv_02",
+          "name": "Alley Feint",
+          "symbols": [
+            "shadow"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Shadow symbol.",
+          "flavor": "Sell the left step, take the right pocket."
+        },
+        {
+          "id": "dv_03",
+          "name": "Wire Probe",
+          "symbols": [
+            "shadow"
+          ],
+          "assist": true,
+          "boost": 3,
+          "text": "Clear 1 Shadow symbol or assist an ally here.",
+          "flavor": "Finds a poisoned needle before a thumb does."
+        },
+        {
+          "id": "dv_04",
+          "name": "Silent Slip",
+          "symbols": [
+            "hearth"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Hearth symbol.",
+          "flavor": "Soft soles on wet flagstones leave no tally behind."
+        },
+        {
+          "id": "dv_05",
+          "name": "Low Blow",
+          "symbols": [
+            "iron"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Iron symbol.",
+          "flavor": "Nothing chivalrous about a knee to a bugbear's shin."
+        },
+        {
+          "id": "dv_06",
+          "name": "Flash Powder",
+          "symbols": [
+            "spark"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Spark symbol.",
+          "flavor": "One pinch of saltpeter buys three paces of head start."
+        },
+        {
+          "id": "dv_07",
+          "name": "Cunning Opening",
+          "symbols": [
+            "shadow",
+            "iron"
+          ],
+          "assist": true,
+          "boost": 3,
+          "text": "Clear 1 Shadow or Iron symbol.",
+          "flavor": "Point out the loose buckle and let a friend finish it."
+        },
+        {
+          "id": "dv_08",
+          "name": "Lucky Coin",
+          "symbols": [
+            "any"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 symbol of any kind.",
+          "flavor": "Spun once across the knuckles for good measure."
+        }
+      ]
+    },
+    {
+      "id": "channeler",
+      "name": "Channeler",
+      "focus": [
+        "spark"
+      ],
+      "base_mods": {
+        "might": 0,
+        "guile": 0,
+        "arcana": 2,
+        "resolve": 1
+      },
+      "subclasses": [
+        {
+          "id": "pyre_weaver",
+          "name": "Pyre-Weaver",
+          "standee_id": "hero_pyreweaver.png",
+          "bonus": "Convert any [Spark] card into 2 icons against a single Monster.",
+          "disadvantage": "Each conversion forces you to discard 1 card at end of turn.",
+          "hp_delta": 0,
+          "coin_delta": 0,
+          "hand_delta": 0,
+          "flavor": "Burns bright enough to dry an Undercroft corridor in a single breath."
+        },
+        {
+          "id": "rift_caller",
+          "name": "Rift-Caller",
+          "standee_id": "hero_riftcaller.png",
+          "bonus": "May play Assist cards anywhere on the board.",
+          "disadvantage": "Starting hand size is -1.",
+          "hp_delta": 0,
+          "coin_delta": 0,
+          "hand_delta": -1,
+          "flavor": "Reaches through cracked vault air to lend a hand from the Road to the Heart."
+        }
+      ],
+      "starter_deck": [
+        {
+          "id": "ch_01",
+          "name": "Arc Bolt",
+          "symbols": [
+            "spark"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Spark symbol.",
+          "flavor": "Sharp blue snap that smells of rain on copper."
+        },
+        {
+          "id": "ch_02",
+          "name": "Ember Lance",
+          "symbols": [
+            "spark"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Spark symbol.",
+          "flavor": "Drawn straight from a lantern wick into a spear of heat."
+        },
+        {
+          "id": "ch_03",
+          "name": "Far Tether",
+          "symbols": [
+            "spark"
+          ],
+          "assist": true,
+          "boost": 3,
+          "text": "Clear 1 Spark symbol or assist an ally.",
+          "flavor": "A thread of amber light pulled taut across the chamber."
+        },
+        {
+          "id": "ch_04",
+          "name": "Glyph Ward",
+          "symbols": [
+            "iron"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Iron symbol.",
+          "flavor": "Three chalk strokes that turn back cold claws."
+        },
+        {
+          "id": "ch_05",
+          "name": "Steady Breath",
+          "symbols": [
+            "hearth"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Hearth symbol.",
+          "flavor": "Hold the cadence before the charge slips your fingers."
+        },
+        {
+          "id": "ch_06",
+          "name": "Veil Step",
+          "symbols": [
+            "shadow"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Shadow symbol.",
+          "flavor": "Stand where the torchlight bends thin."
+        },
+        {
+          "id": "ch_07",
+          "name": "Aether Surge",
+          "symbols": [
+            "spark",
+            "hearth"
+          ],
+          "assist": true,
+          "boost": 3,
+          "text": "Clear 1 Spark or Hearth symbol.",
+          "flavor": "Warms chilled fingers and lights the dark ahead."
+        },
+        {
+          "id": "ch_08",
+          "name": "Focused Will",
+          "symbols": [
+            "any"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 symbol of any kind.",
+          "flavor": "One clear thought cuts cleaner than a broadsword."
+        }
+      ]
+    },
+    {
+      "id": "warden",
+      "name": "Warden",
+      "focus": [
+        "hearth"
+      ],
+      "base_mods": {
+        "might": 1,
+        "guile": 0,
+        "arcana": 0,
+        "resolve": 2
+      },
+      "subclasses": [
+        {
+          "id": "oathkeeper",
+          "name": "Oathkeeper",
+          "standee_id": "hero_oathkeeper.png",
+          "bonus": "Once per round, heal 1 wound on an ally here or block 1 hazard.",
+          "disadvantage": "-1 [Iron] when fighting alone without an ally assist.",
+          "hp_delta": 0,
+          "coin_delta": 0,
+          "hand_delta": 0,
+          "flavor": "Swore an oath at the Black Giant hearth and intends to bring everyone back to it."
+        },
+        {
+          "id": "bell_ringer",
+          "name": "Bell-Ringer",
+          "standee_id": "hero_bellringer.png",
+          "bonus": "Patron quests cost 1 fewer icon or Coin to complete.",
+          "disadvantage": "Starts with 0 Coin; takes +1 wound from Undercroft traps.",
+          "hp_delta": 0,
+          "coin_delta": -99,
+          "hand_delta": 0,
+          "flavor": "Knows every foundry mark cast into Braniaby's ticking bronze."
+        }
+      ],
+      "starter_deck": [
+        {
+          "id": "wd_01",
+          "name": "Hearth Benediction",
+          "symbols": [
+            "hearth"
+          ],
+          "assist": true,
+          "boost": 3,
+          "text": "Clear 1 Hearth symbol or assist an ally.",
+          "flavor": "A quiet word that steadies shaking hands."
+        },
+        {
+          "id": "wd_02",
+          "name": "Bell-Watch Vow",
+          "symbols": [
+            "hearth"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Hearth symbol.",
+          "flavor": "Count the chimes, never the odds."
+        },
+        {
+          "id": "wd_03",
+          "name": "Sanctuary Hymn",
+          "symbols": [
+            "hearth"
+          ],
+          "assist": true,
+          "boost": 3,
+          "text": "Clear 1 Hearth symbol or assist an ally.",
+          "flavor": "Low bronze cadence that pushes back barrow chill."
+        },
+        {
+          "id": "wd_04",
+          "name": "Resolute Stand",
+          "symbols": [
+            "shadow"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Shadow symbol.",
+          "flavor": "Set your boots on the threshold and refuse to yield it."
+        },
+        {
+          "id": "wd_05",
+          "name": "Oaken Staff",
+          "symbols": [
+            "iron"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Iron symbol.",
+          "flavor": "Shod in brass at both ends and scarred by ten winters."
+        },
+        {
+          "id": "wd_06",
+          "name": "Lantern Vigil",
+          "symbols": [
+            "spark"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Spark symbol.",
+          "flavor": "Keep the glass clean and the wick trimmed short."
+        },
+        {
+          "id": "wd_07",
+          "name": "Shared Courage",
+          "symbols": [
+            "hearth",
+            "iron"
+          ],
+          "assist": true,
+          "boost": 3,
+          "text": "Clear 1 Hearth or Iron symbol.",
+          "flavor": "Two lamps carried together throw half the shadows."
+        },
+        {
+          "id": "wd_08",
+          "name": "Quiet Mercy",
+          "symbols": [
+            "any"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 symbol of any kind.",
+          "flavor": "Not every road foe needs to bleed to step aside."
+        }
+      ]
+    },
+    {
+      "id": "wayfarer",
+      "name": "Wayfarer",
+      "focus": [
+        "iron",
+        "shadow"
+      ],
+      "base_mods": {
+        "might": 1,
+        "guile": 2,
+        "arcana": 0,
+        "resolve": 0
+      },
+      "subclasses": [
+        {
+          "id": "pathfinder",
+          "name": "Pathfinder",
+          "standee_id": "hero_pathfinder.png",
+          "bonus": "Choose clockwise or counter-clockwise movement after seeing the spinner.",
+          "disadvantage": "Market Row cards cost +1 Coin for you.",
+          "hp_delta": 0,
+          "coin_delta": 0,
+          "hand_delta": 0,
+          "flavor": "Knows every dry ford and ditch path between Braniaby and Fenimoor."
+        },
+        {
+          "id": "bounty_hunter",
+          "name": "Bounty-Hunter",
+          "standee_id": "hero_bountyhunter.png",
+          "bonus": "Gain +1 bonus Trophy/XP when clearing a Monster's final track icon.",
+          "disadvantage": "Cannot be healed by allies during combat.",
+          "hp_delta": 0,
+          "coin_delta": 0,
+          "hand_delta": 0,
+          "flavor": "Keeps a notched tally stick at the belt and collects every mark owed."
+        }
+      ],
+      "starter_deck": [
+        {
+          "id": "wf_01",
+          "name": "Ranger Shot",
+          "symbols": [
+            "iron"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Iron symbol.",
+          "flavor": "Broadhead loosed cleanly between roadside alders."
+        },
+        {
+          "id": "wf_02",
+          "name": "Brush Ambush",
+          "symbols": [
+            "shadow"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Shadow symbol.",
+          "flavor": "Wait for the cart wheel to creak, then step out."
+        },
+        {
+          "id": "wf_03",
+          "name": "Flanking Call",
+          "symbols": [
+            "iron",
+            "shadow"
+          ],
+          "assist": true,
+          "boost": 3,
+          "text": "Clear 1 Iron or Shadow symbol.",
+          "flavor": "A low whistle from the ditch turns the whole fight."
+        },
+        {
+          "id": "wf_04",
+          "name": "Ford Recon",
+          "symbols": [
+            "shadow"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Shadow symbol.",
+          "flavor": "Test the stepping stones with a staff before committing."
+        },
+        {
+          "id": "wf_05",
+          "name": "Hatchet Swing",
+          "symbols": [
+            "iron"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Iron symbol.",
+          "flavor": "Good for firewood, spider silk, and bandit shields alike."
+        },
+        {
+          "id": "wf_06",
+          "name": "Campfire Ration",
+          "symbols": [
+            "hearth"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Hearth symbol.",
+          "flavor": "Hard cheese, dried apple, and five minutes out of the wind."
+        },
+        {
+          "id": "wf_07",
+          "name": "Trail Marker",
+          "symbols": [
+            "shadow"
+          ],
+          "assist": true,
+          "boost": 3,
+          "text": "Clear 1 Shadow symbol or assist an ally.",
+          "flavor": "Three stacked stones tell the next traveler where to step."
+        },
+        {
+          "id": "wf_08",
+          "name": "True Bearing",
+          "symbols": [
+            "any"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 symbol of any kind.",
+          "flavor": "Read the moss, read the wind, never lose the stair."
+        }
+      ]
+    },
+    {
+      "id": "artificer",
+      "name": "Artificer",
+      "focus": [
+        "spark",
+        "hearth"
+      ],
+      "base_mods": {
+        "might": 0,
+        "guile": 1,
+        "arcana": 2,
+        "resolve": 1
+      },
+      "subclasses": [
+        {
+          "id": "tinker",
+          "name": "Tinker",
+          "standee_id": "hero_tinker.png",
+          "bonus": "Market Row cards cost -1 Coin (min 1) and buy straight to top of deck free.",
+          "disadvantage": "-1 Max HP; starting deck has 1 fewer combat card.",
+          "hp_delta": -1,
+          "coin_delta": 0,
+          "hand_delta": 0,
+          "flavor": "Can haggle a merchant down a silver piece and mend a hinge before the change settles."
+        },
+        {
+          "id": "runesmith",
+          "name": "Runesmith",
+          "standee_id": "hero_runesmith.png",
+          "bonus": "Once per turn, lend 1 Gear or Symbol card from hand to an ally here.",
+          "disadvantage": "Max hand size is -1 while holding 2+ Gear cards.",
+          "hp_delta": 0,
+          "coin_delta": 0,
+          "hand_delta": 0,
+          "flavor": "Stamps tempered brass charms that hold their charge in someone else's fist."
+        }
+      ],
+      "starter_deck": [
+        {
+          "id": "ar_01",
+          "name": "Clockwork Charge",
+          "symbols": [
+            "spark"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Spark symbol.",
+          "flavor": "Wound tight until the brass pawl clicks twice."
+        },
+        {
+          "id": "ar_02",
+          "name": "Copper Ward",
+          "symbols": [
+            "hearth"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Hearth symbol.",
+          "flavor": "Thin beaten foil that drinks the sting out of a curse."
+        },
+        {
+          "id": "ar_03",
+          "name": "Tempered Etching",
+          "symbols": [
+            "spark",
+            "hearth"
+          ],
+          "assist": true,
+          "boost": 3,
+          "text": "Clear 1 Spark or Hearth symbol.",
+          "flavor": "Clean chisel marks along a blade edge or buckle."
+        },
+        {
+          "id": "ar_04",
+          "name": "Gear-Spring",
+          "symbols": [
+            "shadow"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Shadow symbol.",
+          "flavor": "Pops a jammed latch with one crisp flick."
+        },
+        {
+          "id": "ar_05",
+          "name": "Rivet Hammer",
+          "symbols": [
+            "iron"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Iron symbol.",
+          "flavor": "Heavy enough to seat a bolt or crack a bone."
+        },
+        {
+          "id": "ar_06",
+          "name": "Arc Capacitor",
+          "symbols": [
+            "spark"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 Spark symbol.",
+          "flavor": "Amber glass jar humming faintly inside the satchel."
+        },
+        {
+          "id": "ar_07",
+          "name": "Field Mending",
+          "symbols": [
+            "hearth"
+          ],
+          "assist": true,
+          "boost": 3,
+          "text": "Clear 1 Hearth symbol or assist an ally.",
+          "flavor": "A spare strap and a dab of pitch keep a shield in the fight."
+        },
+        {
+          "id": "ar_08",
+          "name": "Master Calibration",
+          "symbols": [
+            "any"
+          ],
+          "assist": false,
+          "boost": 3,
+          "text": "Clear 1 symbol of any kind.",
+          "flavor": "Every weight true, every dial zeroed."
+        }
+      ]
+    }
+  ],
+  "chronicle_traits": [
+    {
+      "id": "ct_01",
+      "name": "Undercroft Veteran",
+      "xp_cost": 3,
+      "text": "+1 Max HP in every later adventure.",
+      "flavor": "You know how damp stone smells before the ceiling gives."
+    },
+    {
+      "id": "ct_02",
+      "name": "Bell-Counter",
+      "xp_cost": 3,
+      "text": "Start future adventures with +1 Coin.",
+      "flavor": "Always keep a spare silver stitched into the cuff."
+    },
+    {
+      "id": "ct_03",
+      "name": "Toll-Breaker",
+      "xp_cost": 4,
+      "text": "+1 Might on Gate checks.",
+      "flavor": "No portcullis stays dropped forever against a patient lever."
+    },
+    {
+      "id": "ct_04",
+      "name": "Ford-Reader",
+      "xp_cost": 4,
+      "text": "+1 Guile on Trap saves.",
+      "flavor": "Loose flagstones and taut wire give themselves away."
+    },
+    {
+      "id": "ct_05",
+      "name": "Lamp-Keeper",
+      "xp_cost": 4,
+      "text": "+1 Arcana against Vault foes.",
+      "flavor": "An oil flame carried steady outlasts old shadows."
+    },
+    {
+      "id": "ct_06",
+      "name": "Oath-Sworn",
+      "xp_cost": 4,
+      "text": "+1 Resolve on Patron checks.",
+      "flavor": "People in Braniaby remember who brought their letters home."
+    },
+    {
+      "id": "ct_07",
+      "name": "Quick Satchel",
+      "xp_cost": 5,
+      "text": "Draw +1 card on Round 1.",
+      "flavor": "Packed the night before with the best tools on top."
+    },
+    {
+      "id": "ct_08",
+      "name": "Bargain Eye",
+      "xp_cost": 5,
+      "text": "First Market Row purchase costs -1 Coin (min 1).",
+      "flavor": "Spot a stamped blade beneath a pile of scrap tin."
+    },
+    {
+      "id": "ct_09",
+      "name": "Steady Needle",
+      "xp_cost": 5,
+      "text": "Once per adventure, nudge spinner by +1 step.",
+      "flavor": "A thumb on the brass rim when the road forks."
+    },
+    {
+      "id": "ct_10",
+      "name": "Salt-Lined Boots",
+      "xp_cost": 6,
+      "text": "Ignore the first stun hazard in each adventure.",
+      "flavor": "Hard soles keep you upright when the cosh swings wide."
+    },
+    {
+      "id": "ct_11",
+      "name": "Hoard-Wise",
+      "xp_cost": 6,
+      "text": "Raise coin-aura limits by +2 Coin.",
+      "flavor": "Wrap your silver in wool so nothing in the vault hears it clink."
+    },
+    {
+      "id": "ct_12",
+      "name": "Drake-Slayer",
+      "xp_cost": 8,
+      "text": "+1 on all d20 rolls in the Heart.",
+      "flavor": "Once you have stood on the counting floor, lesser perils shrink."
+    }
+  ]
+}

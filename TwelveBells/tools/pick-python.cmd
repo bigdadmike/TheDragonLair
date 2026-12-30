@@ -1,0 +1,22 @@
+@echo off
+rem pick-python.cmd: sets PY to a Python that can run this game. The other .cmd files call it; there is no need to run it by hand.
+rem The game draws its window with pygame, and pygame has no ready copy for the very newest Python. A plain "py -3" picks exactly that one.
+rem First choice: a Python that already has pygame. Second: any that will do, 3.13 first.
+rem This file is the same in every Simulacrum Studios game that uses pygame.
+set "PY="
+set "PYANY="
+for %%V in (3.13 3.12 3.11 3.10 3.14) do call :try "py -%%V"
+call :try "py -3"
+call :try "python"
+if not defined PY if defined PYANY set "PY=%PYANY%"
+goto :eof
+
+:try
+if defined PY goto :eof
+%~1 -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>nul
+if errorlevel 1 goto :eof
+if not defined PYANY set "PYANY=%~1"
+%~1 -c "import pygame" >nul 2>nul
+if errorlevel 1 goto :eof
+set "PY=%~1"
+goto :eof

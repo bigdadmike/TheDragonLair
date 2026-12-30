@@ -1,0 +1,1150 @@
+{
+  "art_allowlist_48": [
+    "hero_bulwark.png",
+    "hero_breaker.png",
+    "hero_cutpurse.png",
+    "hero_lockbreaker.png",
+    "hero_pyreweaver.png",
+    "hero_riftcaller.png",
+    "hero_oathkeeper.png",
+    "hero_bellringer.png",
+    "hero_pathfinder.png",
+    "hero_bountyhunter.png",
+    "hero_tinker.png",
+    "hero_runesmith.png",
+    "mob_footpad.png",
+    "mob_goblin_raider.png",
+    "mob_levy_deserter.png",
+    "mob_bugbear.png",
+    "mob_giant_spider.png",
+    "mob_outlaw_captain.png",
+    "mob_ghoul.png",
+    "mob_ogre.png",
+    "mob_barrow_wight.png",
+    "mob_troll.png",
+    "mob_older_troll.png",
+    "mob_vault_wight.png",
+    "mob_bellshaft_harpy.png",
+    "boss_sten_quarry.png",
+    "mob_bandit_archer.png",
+    "mob_crypt_stalker.png",
+    "mob_mire_hound.png",
+    "mob_stone_sentinel.png",
+    "mob_cult_acolyte.png",
+    "mob_iron_automaton.png",
+    "patron_garrow.png",
+    "patron_odo.png",
+    "patron_lysa.png",
+    "patron_yselle.png",
+    "enc_hedge_witch.png",
+    "enc_black_giant_inn.png",
+    "enc_road_mill.png",
+    "enc_deadfall_trap.png",
+    "enc_steward_coffer.png",
+    "enc_three_keyhole_gate.png",
+    "enc_vault_mirror.png",
+    "enc_heart_hoard.png",
+    "board_three_rings_mat.png",
+    "ui_brass_spinner_dial.png",
+    "ui_character_folio_frame.png",
+    "card_back_ssgms.png"
+  ],
+  "author": "SSGMS seed marshbell-1228, drawn by Muse; words by Shakespeare (Simulacrum Studios)",
+  "doom_bells": 12,
+  "encounters": [
+    {
+      "dc": 12,
+      "flavor": "He asks a ransom where the marsh road narrows. Everyone standing beside him hits the harder for it.",
+      "hazard": {
+        "hp": 2
+      },
+      "id": "enc_road_01",
+      "kind": "fight",
+      "name": "Outlaw Captain of the Selbarrow Road",
+      "reward": {
+        "coin": 3,
+        "trophy": 2
+      },
+      "ring": "outer",
+      "standee_id": "mob_outlaw_captain.png",
+      "stat": "might",
+      "track": [
+        "iron",
+        "shadow",
+        "any"
+      ]
+    },
+    {
+      "dc": 11,
+      "flavor": "Grey silk hangs waist-high between the reeds, waiting for the first of you to walk into it.",
+      "hazard": {
+        "hp": 1
+      },
+      "id": "enc_road_02",
+      "kind": "fight",
+      "name": "Giant Spider of the Reed Beds",
+      "reward": {
+        "coin": 2,
+        "trophy": 2
+      },
+      "ring": "outer",
+      "standee_id": "mob_giant_spider.png",
+      "stat": "might",
+      "track": [
+        "spark",
+        "iron"
+      ]
+    },
+    {
+      "dc": 10,
+      "flavor": "Knows every dry tussock in the marsh, and would sooner pay a witness than bury one.",
+      "hazard": {
+        "hp": 1
+      },
+      "id": "enc_road_03",
+      "kind": "fight",
+      "name": "Marsh Smuggler",
+      "reward": {
+        "coin": 2,
+        "trophy": 1
+      },
+      "ring": "outer",
+      "standee_id": "mob_bandit_archer.png",
+      "stat": "guile",
+      "track": [
+        "shadow"
+      ]
+    },
+    {
+      "dc": 11,
+      "flavor": "It lies still in the black ditch water until the cart wheels slow.",
+      "hazard": {
+        "hp": 2
+      },
+      "id": "enc_road_04",
+      "kind": "fight",
+      "name": "Bugbear in the Black Ditch",
+      "reward": {
+        "coin": 3,
+        "trophy": 2
+      },
+      "ring": "outer",
+      "standee_id": "mob_bugbear.png",
+      "stat": "might",
+      "track": [
+        "iron",
+        "shadow"
+      ]
+    },
+    {
+      "dc": 10,
+      "flavor": "It circles for the slowest walker, and it is patient about the mud.",
+      "hazard": {
+        "hp": 1
+      },
+      "id": "enc_road_05",
+      "kind": "fight",
+      "name": "Marsh Wolf",
+      "reward": {
+        "coin": 1,
+        "trophy": 1
+      },
+      "ring": "outer",
+      "standee_id": "mob_mire_hound.png",
+      "stat": "might",
+      "track": [
+        "iron"
+      ]
+    },
+    {
+      "dc": 10,
+      "flavor": "Two stay back on the causeway with their bows. The rest ask politely for coin.",
+      "hazard": {
+        "hp": 1
+      },
+      "id": "enc_road_06",
+      "kind": "fight",
+      "name": "Bandits of the Causeway",
+      "reward": {
+        "coin": 2,
+        "trophy": 1
+      },
+      "ring": "outer",
+      "standee_id": "mob_bandit_archer.png",
+      "stat": "guile",
+      "track": [
+        "iron",
+        "shadow"
+      ]
+    },
+    {
+      "dc": 8,
+      "flavor": "Lamplight, dry benches and the talk of the road. Nobody in here will say her name.",
+      "hazard": {
+        "coin": 1
+      },
+      "id": "enc_road_07",
+      "kind": "event",
+      "name": "The Golden Lantern Inn",
+      "reward": {
+        "draw": 1,
+        "heal": 3
+      },
+      "ring": "outer",
+      "standee_id": "enc_black_giant_inn.png",
+      "stat": "resolve",
+      "track": [
+        "hearth"
+      ]
+    },
+    {
+      "dc": 8,
+      "flavor": "Heavy sacks, clean water off the millrace, and honest pay for a shift.",
+      "hazard": {
+        "hp": 0
+      },
+      "id": "enc_road_08",
+      "kind": "event",
+      "name": "Mardale Mill Shift",
+      "reward": {
+        "coin": 2,
+        "heal": 1
+      },
+      "ring": "outer",
+      "standee_id": "enc_road_mill.png",
+      "stat": "might",
+      "track": [
+        "iron"
+      ]
+    },
+    {
+      "dc": 9,
+      "flavor": "A hooded reed-cutter knows which flat stones of the old road still make a dry crossing when the new road is under water.",
+      "hazard": {
+        "hp": 1
+      },
+      "id": "enc_road_09",
+      "kind": "event",
+      "name": "The Old Road Causeway",
+      "reward": {
+        "coin": 1,
+        "draw": 1
+      },
+      "ring": "outer",
+      "standee_id": "patron_yselle.png",
+      "stat": "guile",
+      "track": [
+        "shadow"
+      ]
+    },
+    {
+      "dc": 10,
+      "flavor": "Wary delvers nursing cuts from the Warrens. They will trade a Bell Token for help and a true warning.",
+      "hazard": {
+        "coin": 1
+      },
+      "id": "enc_road_10",
+      "kind": "event",
+      "name": "Wounded Rival Company",
+      "reward": {
+        "bell": 1,
+        "trophy": 1
+      },
+      "ring": "outer",
+      "standee_id": "mob_bandit_archer.png",
+      "stat": "resolve",
+      "track": [
+        "hearth",
+        "any"
+      ]
+    },
+    {
+      "dc": 8,
+      "flavor": "Sells good gear at half price off a tailboard, and will swear tomorrow he was never here.",
+      "hazard": {
+        "hp": 0
+      },
+      "id": "enc_road_11",
+      "kind": "event",
+      "name": "A Merchant Who Was Never Here",
+      "reward": {
+        "coin": 3
+      },
+      "ring": "outer",
+      "standee_id": "enc_steward_coffer.png",
+      "stat": "guile",
+      "track": [
+        "shadow"
+      ]
+    },
+    {
+      "dc": 9,
+      "flavor": "A still stone basin by the Selbarrow road. It answers one honest question about what waits below.",
+      "hazard": {
+        "hp": 0
+      },
+      "id": "enc_road_12",
+      "kind": "event",
+      "name": "Shrine of One Question",
+      "reward": {
+        "draw": 2,
+        "trophy": 1
+      },
+      "ring": "outer",
+      "standee_id": "enc_vault_mirror.png",
+      "stat": "arcana",
+      "track": [
+        "spark"
+      ]
+    },
+    {
+      "dc": 13,
+      "flavor": "Her song drifts between the old sleeping cells and draws unwary boots after it.",
+      "hazard": {
+        "hp": 2
+      },
+      "id": "enc_mid_01",
+      "kind": "fight",
+      "name": "Sleeping-Cells Harpy",
+      "reward": {
+        "coin": 2,
+        "trophy": 2
+      },
+      "ring": "middle",
+      "room_feature": "A broken cart",
+      "standee_id": "mob_bellshaft_harpy.png",
+      "stat": "resolve",
+      "track": [
+        "spark",
+        "hearth"
+      ]
+    },
+    {
+      "dc": 12,
+      "flavor": "It has claimed the mess benches, and it strikes first, from behind the candle stubs.",
+      "hazard": {
+        "hp": 2
+      },
+      "id": "enc_mid_02",
+      "kind": "fight",
+      "name": "Mess-Hall Bugbear",
+      "reward": {
+        "coin": 2,
+        "trophy": 2
+      },
+      "ring": "middle",
+      "room_feature": "A circle of old candle stubs",
+      "standee_id": "mob_bugbear.png",
+      "stat": "might",
+      "track": [
+        "iron",
+        "shadow"
+      ]
+    },
+    {
+      "dc": 12,
+      "flavor": "Silk seals the arch of the under-hall, and the brazier that might have burned it clear is cold.",
+      "hazard": {
+        "hp": 2
+      },
+      "id": "enc_mid_03",
+      "kind": "fight",
+      "name": "Under-Hall Spider",
+      "reward": {
+        "coin": 2,
+        "trophy": 2
+      },
+      "ring": "middle",
+      "room_feature": "An iron brazier, cold",
+      "standee_id": "mob_giant_spider.png",
+      "stat": "guile",
+      "track": [
+        "shadow",
+        "iron"
+      ]
+    },
+    {
+      "dc": 13,
+      "flavor": "The black water in the shrine pool ripples. Then a club of bog-oak comes round.",
+      "hazard": {
+        "hp": 2
+      },
+      "id": "enc_mid_04",
+      "kind": "fight",
+      "name": "Shrine Ogre",
+      "reward": {
+        "coin": 3,
+        "trophy": 3
+      },
+      "ring": "middle",
+      "room_feature": "A pool of still black water",
+      "standee_id": "mob_ogre.png",
+      "stat": "might",
+      "track": [
+        "iron",
+        "iron",
+        "any"
+      ]
+    },
+    {
+      "dc": 12,
+      "flavor": "A sweet smell rises between the kitchen flags. The careless lie down beside the hearth and sleep.",
+      "hazard": {
+        "hp": 2
+      },
+      "id": "enc_mid_05",
+      "kind": "trap",
+      "name": "Kitchen Gas Vent",
+      "reward": {
+        "coin": 3,
+        "trophy": 1
+      },
+      "ring": "middle",
+      "room_feature": "A cold draught from a crack",
+      "standee_id": "enc_deadfall_trap.png",
+      "stat": "guile",
+      "track": [
+        "shadow",
+        "spark"
+      ]
+    },
+    {
+      "dc": 12,
+      "flavor": "It nests among the harness straps. It will not cross a line of salt.",
+      "hazard": {
+        "hp": 2
+      },
+      "id": "enc_mid_06",
+      "kind": "fight",
+      "name": "Tack-Room Ghoul",
+      "reward": {
+        "coin": 2,
+        "trophy": 2
+      },
+      "ring": "middle",
+      "room_feature": "A stone table",
+      "standee_id": "mob_ghoul.png",
+      "stat": "might",
+      "track": [
+        "iron",
+        "hearth"
+      ]
+    },
+    {
+      "dc": 13,
+      "flavor": "A plate in the floor guards the dry fountain, and the blade under it has kept its edge in the damp.",
+      "hazard": {
+        "hp": 2
+      },
+      "id": "enc_mid_07",
+      "kind": "trap",
+      "name": "Side-Chapel Scything Plate",
+      "reward": {
+        "coin": 2,
+        "draw": 2
+      },
+      "ring": "middle",
+      "room_feature": "A dry fountain",
+      "standee_id": "enc_deadfall_trap.png",
+      "stat": "guile",
+      "track": [
+        "shadow",
+        "spark"
+      ]
+    },
+    {
+      "dc": 13,
+      "flavor": "A blade swings across the lamp-room door. The empty niches watch it in a row.",
+      "hazard": {
+        "hp": 2
+      },
+      "id": "enc_mid_08",
+      "kind": "trap",
+      "name": "Lamp-Room Swinging Blade",
+      "reward": {
+        "coin": 2,
+        "trophy": 2
+      },
+      "ring": "middle",
+      "room_feature": "A row of empty niches",
+      "standee_id": "enc_deadfall_trap.png",
+      "stat": "guile",
+      "track": [
+        "shadow",
+        "iron"
+      ]
+    },
+    {
+      "dc": 13,
+      "flavor": "It pulls at ankles by the flooded shelves, and it will not come past the tide line of the room.",
+      "hazard": {
+        "hp": 2
+      },
+      "id": "enc_mid_09",
+      "kind": "fight",
+      "name": "Trophy-Room Drowned One",
+      "reward": {
+        "coin": 3,
+        "trophy": 3
+      },
+      "ring": "middle",
+      "room_feature": "A pool of still black water",
+      "standee_id": "mob_crypt_stalker.png",
+      "stat": "resolve",
+      "track": [
+        "spark",
+        "hearth",
+        "any"
+      ]
+    },
+    {
+      "dc": 12,
+      "flavor": "A poisoned needle guards the coffer where she keeps the mill's accounts and the ring the town pledged.",
+      "hazard": {
+        "hp": 2
+      },
+      "id": "enc_mid_10",
+      "kind": "trap",
+      "name": "The Pantry Coffer",
+      "reward": {
+        "bell": 1,
+        "coin": 3,
+        "pledge_ring": true
+      },
+      "ring": "middle",
+      "room_feature": "Locked coffer of coins",
+      "standee_id": "enc_steward_coffer.png",
+      "stat": "guile",
+      "track": [
+        "shadow",
+        "hearth"
+      ]
+    },
+    {
+      "dc": 11,
+      "flavor": "Somebody who knows the way through the Warrens, and will trade it for a cut rope and a kind word.",
+      "hazard": {
+        "hp": 1
+      },
+      "id": "enc_mid_11",
+      "kind": "event",
+      "name": "The Prisoner at the Watch Post",
+      "reward": {
+        "draw": 2,
+        "trophy": 2
+      },
+      "ring": "middle",
+      "room_feature": "A row of empty niches",
+      "standee_id": "mob_cult_acolyte.png",
+      "stat": "resolve",
+      "track": [
+        "hearth",
+        "any"
+      ]
+    },
+    {
+      "dc": 13,
+      "flavor": "Three bronze keyholes hum in the scriptorium wall, in time with the Mardale bell.",
+      "hazard": {
+        "hp": 1
+      },
+      "id": "enc_mid_12",
+      "kind": "gate",
+      "name": "The Three Keyholes",
+      "reward": {
+        "enter_ring": "inner"
+      },
+      "ring": "middle",
+      "room_feature": "Sealed vault and three keyholes",
+      "standee_id": "enc_three_keyhole_gate.png",
+      "stat": "arcana",
+      "track": [
+        "iron",
+        "spark",
+        "hearth"
+      ]
+    },
+    {
+      "dc": 15,
+      "flavor": "It mends its torn hide unless it is met with fire. The toll it wants is not coin.",
+      "hazard": {
+        "hp": 3
+      },
+      "id": "enc_inn_01",
+      "kind": "fight",
+      "name": "Troll of the Ashen Arch",
+      "reward": {
+        "coin": 4,
+        "trophy": 4
+      },
+      "ring": "inner",
+      "standee_id": "mob_older_troll.png",
+      "stat": "might",
+      "track": [
+        "iron",
+        "spark",
+        "iron",
+        "any"
+      ]
+    },
+    {
+      "dc": 15,
+      "flavor": "No weapon harms the rider unless it has drawn blood before. It asks for one of you by name.",
+      "hazard": {
+        "hp": 3
+      },
+      "id": "enc_inn_02",
+      "kind": "fight",
+      "name": "Grey Rider at the Heart Door",
+      "reward": {
+        "coin": 4,
+        "trophy": 4
+      },
+      "ring": "inner",
+      "standee_id": "mob_cult_acolyte.png",
+      "stat": "resolve",
+      "track": [
+        "hearth",
+        "spark",
+        "shadow"
+      ]
+    },
+    {
+      "dc": 15,
+      "flavor": "It counts her bargain coin, and it remembers every face that comes this far.",
+      "hazard": {
+        "hp": 3
+      },
+      "id": "enc_inn_03",
+      "kind": "fight",
+      "name": "Young Drake of the Bargain Hoard",
+      "reward": {
+        "coin": 4,
+        "trophy": 4
+      },
+      "ring": "inner",
+      "standee_id": "boss_sten_quarry.png",
+      "stat": "might",
+      "track": [
+        "iron",
+        "spark",
+        "shadow"
+      ]
+    },
+    {
+      "dc": 14,
+      "flavor": "Loose silver on the flagstones. Pass it untouched and take no bargain, and a Bell Token is yours.",
+      "hazard": {
+        "hp": 2
+      },
+      "id": "enc_inn_04",
+      "kind": "trap",
+      "name": "The Bargain Floor",
+      "reward": {
+        "bell": 1,
+        "trophy": 2
+      },
+      "ring": "inner",
+      "standee_id": "enc_heart_hoard.png",
+      "stat": "resolve",
+      "track": [
+        "shadow",
+        "hearth",
+        "any"
+      ]
+    },
+    {
+      "dc": 14,
+      "flavor": "The cup the temple has been praying to have back, among the trade bars. Taking it rings a bell.",
+      "hazard": {
+        "bell_tick": 1
+      },
+      "id": "enc_inn_05",
+      "kind": "event",
+      "name": "The Temple Cup",
+      "reward": {
+        "coin": 5,
+        "trophy": 2
+      },
+      "ring": "inner",
+      "standee_id": "enc_heart_hoard.png",
+      "stat": "guile",
+      "track": [
+        "shadow",
+        "spark"
+      ]
+    },
+    {
+      "dc": 13,
+      "flavor": "It shows the room as it was an hour ago. The face in the glass is one you know well.",
+      "hazard": {
+        "hp": 1
+      },
+      "id": "enc_inn_06",
+      "kind": "event",
+      "name": "Mirror of an Hour Ago",
+      "reward": {
+        "draw": 2,
+        "heal": 2
+      },
+      "ring": "inner",
+      "standee_id": "enc_vault_mirror.png",
+      "stat": "arcana",
+      "track": [
+        "spark",
+        "any"
+      ]
+    }
+  ],
+  "first_bell_schedule_round": 4,
+  "gates": {
+    "middle_to_inner": {
+      "auto_open_bell": 6,
+      "bell_tokens_clean": 3,
+      "dc": 13,
+      "flavor": "Three Bell Tokens turn the locks without a scratch. At the sixth bell the door opens by itself.",
+      "id": "enc_mid_12",
+      "name": "The Three Keyholes",
+      "standee_id": "enc_three_keyhole_gate.png",
+      "stat": "arcana",
+      "track": [
+        "iron",
+        "spark",
+        "hearth"
+      ]
+    },
+    "outer_to_middle": {
+      "dc": 11,
+      "flavor": "Pay 2 Coin to nobody in particular, heave up the iron gate, or show a trophy worth the name.",
+      "id": "enc_gate_outer",
+      "min_trophy": 2,
+      "name": "The Ashen Warrens Stair",
+      "standee_id": "enc_three_keyhole_gate.png",
+      "stat": "might",
+      "toll_coin": 2,
+      "track": [
+        "iron",
+        "shadow"
+      ]
+    }
+  },
+  "guardian": {
+    "breath_damage": 2,
+    "breath_dc": 13,
+    "breath_stat": "guile",
+    "coin_aura_limit": 6,
+    "counter_dc": 13,
+    "counter_stat": "arcana",
+    "dc": 17,
+    "double_height": true,
+    "flavor": "She wears a face you know, and no lie gets past her. Meet her eye first. She keeps every bargain to the letter.",
+    "id": "enc_boss_maud",
+    "name": "Maud Whitlow, the Marsh Hag",
+    "quiet_ending_req": {
+      "bell_tokens": 3,
+      "pledge_ring": true
+    },
+    "quiet_ending_text": "Three Bell Tokens and the pledged ring, laid on the bargain floor. She counts them twice, nods, and the bargain is paid in full. The Mardale bell does not ring again.",
+    "standee_id": "enc_hedge_witch.png",
+    "stat": "resolve",
+    "track": [
+      "spark",
+      "hearth",
+      "shadow",
+      "iron",
+      "spark",
+      "any"
+    ]
+  },
+  "heart_gate_auto_bell": 6,
+  "patrons": [
+    {
+      "bell_reward": 1,
+      "boon": {
+        "coin": 3,
+        "free_tolls": true,
+        "text": "Bridge and stair tolls cost 0 Coin; gain +3 Coin and 1 Bell Token."
+      },
+      "id": "patron_bera",
+      "knows": "That the bridge toll goes into the wrong purse, and whose purse it is.",
+      "name": "Bera Coldwell",
+      "quest_cost": {
+        "coin": 2,
+        "symbol": "iron"
+      },
+      "standee_id": "patron_garrow.png",
+      "trait": "Patient",
+      "want": "The name of whoever informed on her brother, and the bridge toll put right."
+    },
+    {
+      "bell_reward": 1,
+      "boon": {
+        "heal": 2,
+        "salt_ward": true,
+        "text": "Salt ward blocks 1 undead hazard; heal 2 HP and gain 1 Bell Token."
+      },
+      "id": "patron_wat",
+      "knows": "Which well went bad, and when, and what was drawn from it that week.",
+      "name": "Wat Dunmore",
+      "quest_cost": {
+        "symbol": "hearth",
+        "trophy": 1
+      },
+      "standee_id": "patron_odo.png",
+      "trait": "Honest to a fault",
+      "want": "Coin enough to buy back the family field before the fair."
+    },
+    {
+      "bell_reward": 1,
+      "boon": {
+        "coin": 4,
+        "free_mill_heal": true,
+        "text": "Gain +4 Coin, free Mill healing, and 1 Bell Token."
+      },
+      "id": "patron_hesta",
+      "knows": "Where the old road ran before the new one, and which of its stones still hold.",
+      "name": "Hesta Ashdown",
+      "quest_cost": {
+        "coin": 2,
+        "symbol": "hearth"
+      },
+      "standee_id": "patron_lysa.png",
+      "trait": "Sharp-tongued",
+      "want": "A letter carried down the old road, to somebody who will not want it."
+    },
+    {
+      "bell_reward": 1,
+      "boon": {
+        "drake_clue": true,
+        "draw": 1,
+        "text": "Learn that she keeps every bargain to the letter: -2 Boss DC, and gain 1 Bell Token."
+      },
+      "id": "patron_quin",
+      "knows": "That she sees through any lie told to her face. He found out the hard way.",
+      "name": "Quin Vane",
+      "quest_cost": {
+        "coin": 2,
+        "symbol": "shadow"
+      },
+      "standee_id": "patron_yselle.png",
+      "trait": "Nosy",
+      "want": "To see the sea once, and to hear a true tale of the Warrens first."
+    }
+  ],
+  "premise": "Under Mardale lie the Ashen Warrens, and in them Maud Whitlow, the marsh hag, who wears a face you know and keeps every bargain to the letter. The town struck one with her that nobody will say aloud, and at the twelfth bell it can no longer be undone.",
+  "rings": {
+    "inner": [
+      {
+        "enc_id": "enc_inn_01",
+        "id": "inn_00",
+        "index": 0,
+        "kind": "heart",
+        "name": "Ashen Arch",
+        "standee_id": "mob_older_troll.png"
+      },
+      {
+        "enc_id": "enc_inn_02",
+        "id": "inn_01",
+        "index": 1,
+        "kind": "heart",
+        "name": "Heart Door",
+        "standee_id": "mob_cult_acolyte.png"
+      },
+      {
+        "enc_id": "enc_inn_03",
+        "id": "inn_02",
+        "index": 2,
+        "kind": "heart",
+        "name": "Bargain Hoard",
+        "standee_id": "boss_sten_quarry.png"
+      },
+      {
+        "enc_id": "enc_boss_maud",
+        "id": "inn_03",
+        "index": 3,
+        "kind": "boss",
+        "name": "The Hag's Parlour",
+        "standee_id": "enc_hedge_witch.png"
+      },
+      {
+        "alt_enc_id": "enc_inn_04",
+        "enc_id": "enc_inn_05",
+        "id": "inn_04",
+        "index": 4,
+        "kind": "heart",
+        "name": "The Bargain Floor",
+        "standee_id": "enc_heart_hoard.png"
+      },
+      {
+        "enc_id": "enc_inn_06",
+        "id": "inn_05",
+        "index": 5,
+        "kind": "heart",
+        "name": "Mirror of an Hour Ago",
+        "standee_id": "enc_vault_mirror.png"
+      }
+    ],
+    "middle": [
+      {
+        "enc_id": "enc_mid_01",
+        "id": "mid_00",
+        "index": 0,
+        "kind": "dungeon",
+        "name": "The Sleeping Cells",
+        "standee_id": "mob_bellshaft_harpy.png"
+      },
+      {
+        "enc_id": "enc_mid_02",
+        "id": "mid_01",
+        "index": 1,
+        "kind": "dungeon",
+        "name": "The Mess",
+        "standee_id": "mob_bugbear.png"
+      },
+      {
+        "enc_id": "enc_mid_03",
+        "id": "mid_02",
+        "index": 2,
+        "kind": "dungeon",
+        "name": "The Under-Hall",
+        "standee_id": "mob_giant_spider.png"
+      },
+      {
+        "enc_id": "enc_mid_04",
+        "id": "mid_03",
+        "index": 3,
+        "kind": "dungeon",
+        "name": "The Shrine",
+        "standee_id": "mob_ogre.png"
+      },
+      {
+        "enc_id": "enc_mid_05",
+        "id": "mid_04",
+        "index": 4,
+        "kind": "trap",
+        "name": "The Kitchen",
+        "standee_id": "enc_deadfall_trap.png"
+      },
+      {
+        "enc_id": "enc_mid_06",
+        "id": "mid_05",
+        "index": 5,
+        "kind": "dungeon",
+        "name": "The Tack Room",
+        "standee_id": "mob_ghoul.png"
+      },
+      {
+        "enc_id": "enc_mid_12",
+        "id": "mid_06",
+        "index": 6,
+        "kind": "gate",
+        "name": "The Scriptorium",
+        "standee_id": "enc_three_keyhole_gate.png",
+        "target_ring": "inner"
+      },
+      {
+        "enc_id": "enc_mid_07",
+        "id": "mid_07",
+        "index": 7,
+        "kind": "trap",
+        "name": "The Side Chapel",
+        "standee_id": "enc_deadfall_trap.png"
+      },
+      {
+        "enc_id": "enc_mid_08",
+        "id": "mid_08",
+        "index": 8,
+        "kind": "trap",
+        "name": "The Lamp Room",
+        "standee_id": "enc_deadfall_trap.png"
+      },
+      {
+        "enc_id": "enc_mid_09",
+        "id": "mid_09",
+        "index": 9,
+        "kind": "dungeon",
+        "name": "The Trophy Room",
+        "standee_id": "mob_crypt_stalker.png"
+      },
+      {
+        "enc_id": "enc_mid_10",
+        "id": "mid_10",
+        "index": 10,
+        "kind": "trap",
+        "name": "The Pantry",
+        "standee_id": "enc_steward_coffer.png"
+      },
+      {
+        "enc_id": "enc_mid_11",
+        "id": "mid_11",
+        "index": 11,
+        "kind": "event",
+        "name": "The Watch Post",
+        "standee_id": "mob_cult_acolyte.png"
+      }
+    ],
+    "outer": [
+      {
+        "enc_id": "enc_road_07",
+        "id": "out_00",
+        "index": 0,
+        "kind": "inn",
+        "name": "The Golden Lantern Inn",
+        "standee_id": "enc_black_giant_inn.png"
+      },
+      {
+        "enc_id": "enc_road_01",
+        "id": "out_01",
+        "index": 1,
+        "kind": "road",
+        "name": "Selbarrow Toll Road",
+        "standee_id": "mob_outlaw_captain.png"
+      },
+      {
+        "enc_id": "enc_road_08",
+        "id": "out_02",
+        "index": 2,
+        "kind": "mill",
+        "name": "Mardale Mill",
+        "standee_id": "enc_road_mill.png"
+      },
+      {
+        "id": "out_03",
+        "index": 3,
+        "kind": "patron",
+        "label": "Bera at the Bridge Toll",
+        "name": "Bera at the Bridge Toll",
+        "patron_id": "patron_bera",
+        "standee_id": "patron_garrow.png"
+      },
+      {
+        "enc_id": "enc_road_02",
+        "id": "out_04",
+        "index": 4,
+        "kind": "road",
+        "name": "Reed Beds",
+        "standee_id": "mob_giant_spider.png"
+      },
+      {
+        "enc_id": "enc_road_03",
+        "id": "out_05",
+        "index": 5,
+        "kind": "road",
+        "label": "Smugglers' Tussocks",
+        "name": "Smugglers' Tussocks",
+        "standee_id": "mob_bandit_archer.png"
+      },
+      {
+        "alt_enc_id": "enc_road_10",
+        "enc_id": "enc_road_09",
+        "id": "out_06",
+        "index": 6,
+        "kind": "ford",
+        "name": "The Old Road Causeway",
+        "standee_id": "patron_yselle.png"
+      },
+      {
+        "enc_id": "enc_road_04",
+        "id": "out_07",
+        "index": 7,
+        "kind": "road",
+        "name": "Black Ditch",
+        "standee_id": "mob_bugbear.png"
+      },
+      {
+        "enc_id": "enc_gate_outer",
+        "id": "out_08",
+        "index": 8,
+        "kind": "gate",
+        "name": "The Ashen Warrens Stair",
+        "standee_id": "enc_three_keyhole_gate.png",
+        "target_ring": "middle"
+      },
+      {
+        "id": "out_09",
+        "index": 9,
+        "kind": "patron",
+        "name": "Wat at the Bad Well",
+        "patron_id": "patron_wat",
+        "standee_id": "patron_odo.png"
+      },
+      {
+        "enc_id": "enc_road_05",
+        "id": "out_10",
+        "index": 10,
+        "kind": "road",
+        "name": "Wolf Marsh",
+        "standee_id": "mob_mire_hound.png"
+      },
+      {
+        "enc_id": "enc_road_11",
+        "id": "out_11",
+        "index": 11,
+        "kind": "market",
+        "name": "Marsh-Edge Market",
+        "standee_id": "patron_lysa.png"
+      },
+      {
+        "enc_id": "enc_road_06",
+        "id": "out_12",
+        "index": 12,
+        "kind": "road",
+        "name": "Causeway Bend",
+        "standee_id": "mob_bandit_archer.png"
+      },
+      {
+        "id": "out_13",
+        "index": 13,
+        "kind": "patron",
+        "name": "Hesta at the Old Road Stone",
+        "patron_id": "patron_hesta",
+        "standee_id": "patron_lysa.png"
+      },
+      {
+        "enc_id": "enc_road_12",
+        "id": "out_14",
+        "index": 14,
+        "kind": "shrine",
+        "name": "Shrine of One Question",
+        "standee_id": "enc_vault_mirror.png"
+      },
+      {
+        "id": "out_15",
+        "index": 15,
+        "kind": "patron",
+        "name": "Quin on the Sea Road",
+        "patron_id": "patron_quin",
+        "standee_id": "patron_yselle.png"
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "seed_id": "marshbell-1228",
+  "title": "The Bargain of the Ashen Warrens",
+  "words": {
+    "town": "Mardale",
+    "inn": "The Golden Lantern Inn",
+    "guardian_short": "Maud Whitlow",
+    "below": "the Warrens",
+    "heart_reveal": "The Mirror of an Hour Ago shows Maud Whitlow, wearing a face you know.",
+    "victory_reason": "Settled the bargain with Maud Whitlow in the Hag's Parlour",
+    "twelfth_bell_log": "The twelfth bell: the bargain can no longer be undone.",
+    "loss_reason": "The twelfth bell rang before the bargain was settled.",
+    "loss_line": "Maud Whitlow keeps the bargain, to the letter.",
+    "win_head": "THE BARGAIN IS SETTLED",
+    "seeds": [
+      "marshbell-1228",
+      "mardale-bell",
+      "selbarrow-road",
+      "warrens-09"
+    ],
+    "words_by": "Six lines by Duet, passed by Shakespeare 19:27 Dec 28; place names and two lines by Shakespeare.",
+    "places": {
+      "outer": "the Road",
+      "middle": "the Warrens",
+      "inner": "the Heart"
+    },
+    "pledge_line": "The pledged ring. Mardale gave it for the bargain. With three Bell Tokens, it ends this quietly.",
+    "second_bell": "{name} took the temple's cup"
+  }
+}

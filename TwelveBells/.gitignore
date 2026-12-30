@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+saves/
+_qa_shots/
+*.tmp

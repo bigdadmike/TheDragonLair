@@ -1,0 +1,476 @@
+{
+  "schema_version": "1.0",
+  "author": "Quill (Simulacrum Studios - P1_GEM-792)",
+  "cards": [
+    {
+      "id": "mk_iron_01",
+      "name": "Tempered Halberd",
+      "archetype": "iron",
+      "symbols": [
+        "iron",
+        "iron"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 4,
+      "boost": 3,
+      "text": "Clear up to 2 consecutive Iron symbols.",
+      "flavor": "Forged for the Fenimoor levy and balanced for tight corridors."
+    },
+    {
+      "id": "mk_iron_02",
+      "name": "Breaching Ram-Pick",
+      "archetype": "iron",
+      "symbols": [
+        "iron",
+        "any"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 4,
+      "boost": 3,
+      "text": "Clear 1 Iron symbol, or 2 on a Gate.",
+      "flavor": "Old masonry yields quickly to patient iron leverage."
+    },
+    {
+      "id": "mk_iron_03",
+      "name": "Fenimoor Pike",
+      "archetype": "iron",
+      "symbols": [
+        "iron"
+      ],
+      "assist": true,
+      "any_ring": false,
+      "cost": 2,
+      "boost": 3,
+      "text": "Clear 1 Iron symbol or assist here.",
+      "flavor": "Long enough to keep a tack-room ghoul at arm's length."
+    },
+    {
+      "id": "mk_iron_04",
+      "name": "Quarry Maul",
+      "archetype": "iron",
+      "symbols": [
+        "iron",
+        "iron"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 5,
+      "boost": 3,
+      "text": "Clear 2 Iron symbols; +1 on Might gambits.",
+      "flavor": "Stamped with an older guild mark than Braniaby's charter."
+    },
+    {
+      "id": "mk_iron_05",
+      "name": "Shield-Wall Formation",
+      "archetype": "iron",
+      "symbols": [
+        "iron",
+        "hearth"
+      ],
+      "assist": true,
+      "any_ring": false,
+      "cost": 3,
+      "boost": 3,
+      "text": "Clear 1 Iron or Hearth symbol; may assist.",
+      "flavor": "Two rims locked together hold what one shield drops."
+    },
+    {
+      "id": "mk_iron_06",
+      "name": "Iron Caltrops",
+      "archetype": "iron",
+      "symbols": [
+        "iron",
+        "shadow"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 3,
+      "boost": 3,
+      "text": "Clear 1 Iron or Shadow symbol.",
+      "flavor": "Sold by the canvas sack near the Fenimoor toll bridge."
+    },
+    {
+      "id": "mk_iron_07",
+      "name": "Vanguard Greaves",
+      "archetype": "iron",
+      "symbols": [
+        "iron"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 2,
+      "boost": 3,
+      "text": "Clear 1 Iron symbol and heal 1 HP.",
+      "flavor": "Dented at the knee, sound at every leather buckle."
+    },
+    {
+      "id": "mk_shadow_01",
+      "name": "Velvet Blackjack",
+      "archetype": "shadow",
+      "symbols": [
+        "shadow",
+        "shadow"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 4,
+      "boost": 3,
+      "text": "Clear up to 2 consecutive Shadow symbols.",
+      "flavor": "Quiet work along the verge leaves the town bell still."
+    },
+    {
+      "id": "mk_shadow_02",
+      "name": "Skeleton Key-Ring",
+      "archetype": "shadow",
+      "symbols": [
+        "shadow",
+        "any"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 4,
+      "boost": 3,
+      "text": "Clear 1 Shadow or Any symbol; +2 vs traps.",
+      "flavor": "Three iron wards filed flat by a long-gone steward."
+    },
+    {
+      "id": "mk_shadow_03",
+      "name": "Roof-Runner Hook",
+      "archetype": "shadow",
+      "symbols": [
+        "shadow"
+      ],
+      "assist": true,
+      "any_ring": false,
+      "cost": 2,
+      "boost": 3,
+      "text": "Clear 1 Shadow symbol or assist here.",
+      "flavor": "Tarred hemp braided tight with dark horsehair."
+    },
+    {
+      "id": "mk_shadow_04",
+      "name": "Night-Ford Cloak",
+      "archetype": "shadow",
+      "symbols": [
+        "shadow",
+        "spark"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 3,
+      "boost": 3,
+      "text": "Clear 1 Shadow or Spark symbol.",
+      "flavor": "Dries clean even after wading black cistern water."
+    },
+    {
+      "id": "mk_shadow_05",
+      "name": "Cutthroat Riposte",
+      "archetype": "shadow",
+      "symbols": [
+        "shadow",
+        "iron"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 3,
+      "boost": 3,
+      "text": "Clear 1 Shadow or Iron symbol.",
+      "flavor": "Let the ogre overreach, then step inside the club."
+    },
+    {
+      "id": "mk_shadow_06",
+      "name": "Smuggler Ledger",
+      "archetype": "shadow",
+      "symbols": [
+        "shadow"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 2,
+      "boost": 3,
+      "text": "Clear 1 Shadow symbol and gain 1 Coin.",
+      "flavor": "Half the respectable names in Braniaby sit in the margin."
+    },
+    {
+      "id": "mk_shadow_07",
+      "name": "Phantom Step",
+      "archetype": "shadow",
+      "symbols": [
+        "shadow",
+        "shadow"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 5,
+      "boost": 3,
+      "text": "Clear 2 Shadow symbols.",
+      "flavor": "Even the hour-ago mirror missed where you crossed."
+    },
+    {
+      "id": "mk_spark_01",
+      "name": "Alchemical Fire-Pot",
+      "archetype": "spark",
+      "symbols": [
+        "spark",
+        "spark"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 4,
+      "boost": 3,
+      "text": "Clear 2 Spark symbols; counts as fire vs trolls.",
+      "flavor": "Carry upright, pull the wax plug, and step back fast."
+    },
+    {
+      "id": "mk_spark_02",
+      "name": "Bell-Shaft Resonance",
+      "archetype": "spark",
+      "symbols": [
+        "spark",
+        "any"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 4,
+      "boost": 3,
+      "text": "Clear 1 Spark or Any symbol.",
+      "flavor": "A bronze tuning fork pitched to Braniaby's ticking bell."
+    },
+    {
+      "id": "mk_spark_03",
+      "name": "Lamplighter Lens",
+      "archetype": "spark",
+      "symbols": [
+        "spark"
+      ],
+      "assist": true,
+      "any_ring": false,
+      "cost": 2,
+      "boost": 3,
+      "text": "Clear 1 Spark symbol or assist an ally.",
+      "flavor": "Ground glass salvaged from the untended Lamp Room."
+    },
+    {
+      "id": "mk_spark_04",
+      "name": "Voltaic Chain",
+      "archetype": "spark",
+      "symbols": [
+        "spark",
+        "iron"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 3,
+      "boost": 3,
+      "text": "Clear 1 Spark or Iron symbol.",
+      "flavor": "Spits clean blue arcs across wet Undercroft flagstones."
+    },
+    {
+      "id": "mk_spark_05",
+      "name": "Mirror Ward",
+      "archetype": "spark",
+      "symbols": [
+        "spark",
+        "hearth"
+      ],
+      "assist": true,
+      "any_ring": false,
+      "cost": 3,
+      "boost": 3,
+      "text": "Clear 1 Spark or Hearth symbol; may assist.",
+      "flavor": "Shows the chamber one breath before the blow lands."
+    },
+    {
+      "id": "mk_spark_06",
+      "name": "Aether Flare",
+      "archetype": "spark",
+      "symbols": [
+        "spark"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 2,
+      "boost": 3,
+      "text": "Clear 1 Spark symbol and draw 1 card.",
+      "flavor": "Bright enough to drive a copse spider back up the trunk."
+    },
+    {
+      "id": "mk_spark_07",
+      "name": "Sun-Glass Prism",
+      "archetype": "spark",
+      "symbols": [
+        "spark",
+        "spark"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 5,
+      "boost": 3,
+      "text": "Clear 2 Spark symbols.",
+      "flavor": "Holds noon light three stories below the town square."
+    },
+    {
+      "id": "mk_hearth_01",
+      "name": "Black Giant Stew",
+      "archetype": "hearth",
+      "symbols": [
+        "hearth"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 2,
+      "boost": 3,
+      "text": "Clear 1 Hearth symbol and heal 2 HP.",
+      "flavor": "Hot mutton, barley, and a dry bench by the inn chimney."
+    },
+    {
+      "id": "mk_hearth_02",
+      "name": "Coldwell Salt-Line",
+      "archetype": "hearth",
+      "symbols": [
+        "hearth",
+        "hearth"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 4,
+      "boost": 3,
+      "text": "Clear 2 Hearth symbols; blocks undead chill.",
+      "flavor": "Odo measures every pinch twice and never spills a grain."
+    },
+    {
+      "id": "mk_hearth_03",
+      "name": "Shrine Reliquary",
+      "archetype": "hearth",
+      "symbols": [
+        "hearth",
+        "any"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 4,
+      "boost": 3,
+      "text": "Clear 1 Hearth or Any symbol.",
+      "flavor": "Tarnished silver filigree rescued from the side chapel."
+    },
+    {
+      "id": "mk_hearth_04",
+      "name": "Mill-Wheel Poultice",
+      "archetype": "hearth",
+      "symbols": [
+        "hearth"
+      ],
+      "assist": true,
+      "any_ring": false,
+      "cost": 2,
+      "boost": 3,
+      "text": "Clear 1 Hearth symbol or heal an ally 1 HP.",
+      "flavor": "Clean linen smelling faintly of milled wheat and thyme."
+    },
+    {
+      "id": "mk_hearth_05",
+      "name": "Charter Writ",
+      "archetype": "hearth",
+      "symbols": [
+        "hearth",
+        "shadow"
+      ],
+      "assist": false,
+      "any_ring": false,
+      "cost": 3,
+      "boost": 3,
+      "text": "Clear 1 Hearth or Shadow symbol.",
+      "flavor": "Signed and ribboned before the Undercroft was sealed."
+    },
+    {
+      "id": "mk_hearth_06",
+      "name": "Steadfast Banner",
+      "archetype": "hearth",
+      "symbols": [
+        "hearth",
+        "iron"
+      ],
+      "assist": true,
+      "any_ring": false,
+      "cost": 3,
+      "boost": 3,
+      "text": "Clear 1 Hearth or Iron symbol; may assist.",
+      "flavor": "Rallies bruised hands when the ninth bell tolls."
+    },
+    {
+      "id": "mk_assist_01",
+      "name": "Signal Horn",
+      "archetype": "assist",
+      "symbols": [
+        "any"
+      ],
+      "assist": true,
+      "any_ring": true,
+      "cost": 3,
+      "boost": 3,
+      "text": "Clear 1 symbol anywhere on the board as an Assist.",
+      "flavor": "One short brass blast carries straight down the Undercroft stair."
+    },
+    {
+      "id": "mk_assist_02",
+      "name": "Shared Ward-Stone",
+      "archetype": "assist",
+      "symbols": [
+        "any"
+      ],
+      "assist": true,
+      "any_ring": true,
+      "cost": 4,
+      "boost": 3,
+      "text": "Clear 1 symbol of any kind or grant Advantage.",
+      "flavor": "Warm river slate passed palm to palm across the table."
+    },
+    {
+      "id": "mk_assist_03",
+      "name": "Caravan Escort",
+      "archetype": "assist",
+      "symbols": [
+        "iron",
+        "hearth"
+      ],
+      "assist": true,
+      "any_ring": true,
+      "cost": 3,
+      "boost": 3,
+      "text": "Assist any ally with Iron or Hearth.",
+      "flavor": "No sensible traveler walks the Fenimoor road alone."
+    },
+    {
+      "id": "mk_assist_04",
+      "name": "Spotter Whisper",
+      "archetype": "assist",
+      "symbols": [
+        "shadow",
+        "spark"
+      ],
+      "assist": true,
+      "any_ring": true,
+      "cost": 3,
+      "boost": 3,
+      "text": "Assist any ally with Shadow or Spark.",
+      "flavor": "Two taps on a lantern cage mean watch the floor wire."
+    },
+    {
+      "id": "mk_assist_05",
+      "name": "Masterwork Gambeson",
+      "archetype": "assist",
+      "symbols": [
+        "any",
+        "any"
+      ],
+      "assist": true,
+      "any_ring": true,
+      "cost": 6,
+      "boost": 3,
+      "text": "Clear 2 symbols of any kind.",
+      "flavor": "Quilted wool and bronze studs stitched for the counting floor."
+    }
+  ]
+}
