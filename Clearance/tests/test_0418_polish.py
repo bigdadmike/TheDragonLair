@@ -21,7 +21,7 @@ class Test0418Polish(unittest.TestCase):
         self.s = pygame.display.set_mode((play.W, play.H))
 
     def test_version_is_0418(self):
-        self.assertEqual(VERSION, '0.4.18')
+        self.assertGreaterEqual(tuple(int(x) for x in VERSION.split('.')), (0, 4, 18))
 
     def test_debrief_start_words_match_level_38(self):
         w_new = World(1)
@@ -41,16 +41,17 @@ class Test0418Polish(unittest.TestCase):
         cards = w.card_options()
         self.assertEqual([(c['label'], c['cmd']) for c in cards if c['playable']], opts)
         dk = next(c for c in cards if c['cmd'] == 'cards')
-        self.assertEqual(dk['title'], 'Unlocked Pool (6/10)')
+        self.assertEqual(dk['title'], 'Your Card Folder (6/10)')
         self.assertIn('6/10 class cards unlocked, 0 Commendations', dk['label'])
 
         w.act('commend')
         w.act('commend pick clr_com_04')
+        w.act(w.options()[0][1])
         opts2 = w.options()
         cards2 = w.card_options()
         self.assertEqual([(c['label'], c['cmd']) for c in cards2 if c['playable']], opts2)
         dk2 = next(c for c in cards2 if c['cmd'] == 'cards')
-        self.assertEqual(dk2['title'], 'Unlocked Pool (6/10)')
+        self.assertEqual(dk2['title'], 'Your Card Folder (6/10)')
         self.assertIn('6/10 class cards unlocked, 1 Commendation', dk2['label'])
         self.assertIn('6 unlocked, 1 swapped out for 1 Commendation', dk2['detail'])
         self.assertEqual(len(w.unlocked_deck()), 6)
@@ -58,7 +59,7 @@ class Test0418Polish(unittest.TestCase):
         out = w.act('cards')
         self.assertIn('6/10 expansion class cards unlocked, 1 Commendation swapped in).', out[0])
 
-        # Verify card reader renders updated Unlocked Pool detail cleanly at all sizes
+        # Verify card reader renders updated Your Card Folder detail cleanly at all sizes
         w.act('cards close')
         v = play.View(self.s, w)
         for sz in (0, 1, 2):
@@ -89,6 +90,7 @@ class Test0418Polish(unittest.TestCase):
         # Render actual clr_com_12 dimmed and clr_com_04 owned cards cleanly
         w.act('commend')
         w.act('commend pick clr_com_04')
+        w.act(w.options()[0][1])
         w.team[0]['stars'] = 3
         w.act('commend')
         cards = w.card_options()

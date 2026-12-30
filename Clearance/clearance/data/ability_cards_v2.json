@@ -170,7 +170,7 @@
       "lost": false,
       "top_text": "Open, lock, or jam one door or hatch within 2 squares (no check needed).",
       "bottom_text": "Move 4.",
-      "sunny_note": "Every locked hatch in Gladhaven yields to a polite screwdriver and a sigh."
+      "sunny_note": "Every locked hatch in Cheerwell yields to a polite screwdriver and a sigh."
     },
     {
       "id": "clr_tec_13",
@@ -245,7 +245,7 @@
       "level": 3,
       "star": null,
       "init": 52,
-      "lost": false,
+      "lost": true,
       "top_text": "One ally within 3 recovers one discarded (non-LOST) card into hand.",
       "bottom_text": "Move 3.",
       "sunny_note": "Slightly warm to the touch, fully charged, and borrowed from a quiet corridor."
@@ -330,7 +330,7 @@
     },
     {
       "id": "clr_mor_15",
-      "name": "Smile Quota",
+      "name": "Post-Incident Pep",
       "class": "Morale Officer",
       "unlock": "Lv 2",
       "level": 2,
@@ -343,7 +343,7 @@
     },
     {
       "id": "clr_mor_16",
-      "name": "Rousing Chorus",
+      "name": "Morning Pep Talk",
       "class": "Morale Officer",
       "unlock": "Lv 2",
       "level": 2,
@@ -726,7 +726,7 @@
       "level": 2,
       "star": null,
       "init": 30,
-      "lost": false,
+      "lost": true,
       "top_text": "One ally within 4 regains 1d6 + Con HP (if at 0 HP, stands up at that HP).",
       "bottom_text": "Move 3.",
       "sunny_note": "Kept hot in a stout steel flask for exactly this sort of afternoon."
@@ -820,7 +820,7 @@
       "lost": false,
       "top_text": "One foe within 5 makes a Wis save or looks away (next attack against it has advantage).",
       "bottom_text": "Move 4.",
-      "sunny_note": "Nobody in Gladhaven can resist glancing up when a lift bell chimes."
+      "sunny_note": "Nobody in Cheerwell can resist glancing up when a lift bell chimes."
     },
     {
       "id": "clr_lft_13",
@@ -1238,7 +1238,7 @@
       "lost": true,
       "top_text": "Shut down any 1 trap, door, or Rank <= 6 machine immediately.",
       "bottom_text": "Move 5.",
-      "sunny_note": "Every hinge in Gladhaven recognises seven stars before the key even turns."
+      "sunny_note": "Every hinge in Cheerwell recognises seven stars before the key even turns."
     },
     {
       "id": "clr_com_15",

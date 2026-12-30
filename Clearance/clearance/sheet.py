@@ -61,11 +61,11 @@ def make(name, cls_name, scores=None, skills=None, level=1):
     }
 
 
-ALIAS = {'Systems': 'Arcana', 'Civics': 'Religion'}                # what Gladhaven calls them
+ALIAS = {'Systems': 'Arcana', 'Civics': 'Religion'}                # what Cheerwell calls them
 
 
 def shown(skill):
-    """A skill by the name Gladhaven has for it."""
+    """A skill by the name Cheerwell has for it."""
     return next((k for k, s in ALIAS.items() if s == skill), skill)
 
 

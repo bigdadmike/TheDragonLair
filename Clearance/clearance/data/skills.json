@@ -1,5 +1,5 @@
 {
- "_about": "0.4.7 (Duet, stand-in words for Shakespeare to read). One line on what each ability and skill is for in Gladhaven. Forms, Queueing and Etiquette are after Gandor's book.",
+ "_about": "0.4.7 (Duet, stand-in words for Shakespeare to read). One line on what each ability and skill is for in Cheerwell. Forms, Queueing and Etiquette are after Gandor's book.",
  "Abilities": {
   "Str": [
    "Strength",
@@ -30,7 +30,7 @@
   "Athletics": "Stairs, chutes, and leaving quickly.",
   "Acrobatics": "Staying upright where the floor has been cleaned.",
   "Sleight of Hand": "Moving a stamp, a page or a biscuit without a form.",
-  "Stealth": "Not being noticed, which in Gladhaven is a talent.",
+  "Stealth": "Not being noticed, which in Cheerwell is a talent.",
   "Arcana": "Machines: what they want, and where the switch is.",
   "History": "What happened before the city says that anything did.",
   "Investigation": "Drawers, dates, and small print.",

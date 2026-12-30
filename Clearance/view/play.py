@@ -264,7 +264,7 @@ class View(Front):
     @staticmethod
     def first_words():
         return [
-            'GLADHAVEN MUNICIPAL INTAKE — LEVEL 39 DESK',
+            'CHEERWELL MUNICIPAL INTAKE — LEVEL 39 DESK',
             'Click a miniature form card in the bottom tray to read its full text on the right, then press PLAY CARD [Enter].',
         ]
 
@@ -391,7 +391,7 @@ class View(Front):
         if not self.autosave():
             return                                                # it could not be kept, so nobody is sent home
         was, who, last = self.w, saves.who(self.w), self.w.mi + 1 >= len(self.w.missions)
-        self.first_screen('Gladhaven campaign complete' if last else 'Home for today',
+        self.first_screen('Cheerwell campaign complete' if last else 'Home for today',
                           ["%s's file is kept. Continue opens it at the same debrief." % who])
         if last and self.titled:
             self.open_end(was)
@@ -578,7 +578,7 @@ class View(Front):
         if self.w.screen == 'name':
             if self.typed.strip():
                 nm = self.typed.strip()
-                self.typed = ''
+                self.typed = self.note = ''                      # 0.4.21 (played): 'Type a Volunteer name first' stood over the next page
                 self.do('name ' + nm)
                 return True
             self.note = 'Type a Volunteer name first, then press Enter.'
@@ -596,8 +596,9 @@ class View(Front):
         self.w.asks_smiles = True                               # 0.4.8: you are here to be asked
         new = self.w.act_with(cmd, given) if given else self.w.act(cmd)
         self.said = (self.said + new)[-240:]
-        self.new_at = max(0, len(self.said) - len(new))
-        self.top = None
+        if new:                                                 # 0.4.19 (by hand): a card with no answer of its own (a score in its box) threw the story back to its first line
+            self.new_at = max(0, len(self.said) - len(new))
+            self.top = None
         self.home = ''
         if self.autosave() and self.shelf is not None and self.w.screen == 'debrief' and before != 'debrief':
             self.note = 'Autosaved.'
@@ -624,20 +625,20 @@ class View(Front):
             'envelope': 'A plain unmarked envelope',
             'orders': 'A folded secret order slip',
             'debrief': 'The debriefing room, level 38',
-            'over': 'Gladhaven campaign complete',
-        }.get(w.screen, 'Gladhaven')
+            'over': 'Cheerwell campaign complete',
+        }.get(w.screen, 'Cheerwell')
 
     def _zone_badge_text(self):
         w = self.w
         if w.screen == 'fight' and w.fight:
             return 'MISSION %d · ENCOUNTER ROUND %d' % (w.mi + 1, w.fight['round'])
         if w.aside():
-            return '%s · %s' % ('SIDE STORY' if w.aside()['Id'][0] == 'S' else 'ODD JOB', w.aside()['Title'].upper())
+            return '%s · %s' % ({'S': 'SIDE STORY', 'V': 'MISSION %d' % (w.mi + 1)}.get(w.aside()['Id'][0], 'ODD JOB'), w.aside()['Title'].upper())
         if w.screen == 'scene':
-            return 'MISSION %d · %s · DAY %d' % (w.mi + 1, w.mission.get('Title', 'GLADHAVEN').upper(), w.day)
+            return 'MISSION %d · %s · DAY %d' % (w.mi + 1, w.mission.get('Title', 'CHEERWELL').upper(), w.day)
         if w.screen == 'debrief':
             return 'MISSION %d DEBRIEF · LEVEL 38' % (w.mi + 1)
-        return 'GLADHAVEN VOLUNTEER INTAKE · LEVEL 39'
+        return 'CHEERWELL VOLUNTEER INTAKE · LEVEL 39'
 
     def _draw_header(self):
         s, w = self.s, self.w
@@ -657,7 +658,7 @@ class View(Front):
         elif self.head:
             s.blit(self.head, clip_r.topleft, pygame.Rect(0, 0, clip_r.w, clip_r.h))
         else:
-            # Procedural Gladhaven sunburst & municipal grid banner
+            # Procedural Cheerwell sunburst & municipal grid banner
             banner = pygame.Surface((clip_r.w, clip_r.h))
             banner.fill((25, 31, 43))
             for gx in range(0, clip_r.w, 48):
@@ -726,6 +727,7 @@ class View(Front):
             is_cmd = raw.startswith('> ')
             col = (
                 SUN if (raw.startswith(('SUNNY', '"')) or (raw.isupper() and len(raw) > 3))
+                else INK if raw.startswith('[ROLL]') and ' votes: d20 ' in raw                # 0.4.19 (by hand): a hand up against you was as green as a hit
                 else BAD_ROLL if raw.startswith('[ROLL]') and self._went_badly(raw)      # 0.4.8: a failure was as green as a success
                 else WELL if raw.startswith('[ROLL]')
                 else FROWN if ('frowns at' in raw or 'loses a star' in raw or 'out of the fight' in raw)
@@ -801,7 +803,7 @@ class View(Front):
             if n < first and self.w.screen == 'fight':
                 col = tuple((c + g) // 2 for c, g in zip(col, PANEL))              # said before this card: still there to read, and quieter
             if ln:
-                if ln.startswith('[ROLL]') or lines[n][1] in (WELL, BAD_ROLL):      # the second row of a long roll too
+                if lines[n][1] in (WELL, BAD_ROLL):      # the second row of a long roll too
                     bg_r = pygame.Rect(body_r.x, yy - 1, body_r.w, fh - 2)
                     pygame.draw.rect(s, (44, 32, 32) if lines[n][1] == BAD_ROLL else (24, 38, 34), bg_r, border_radius=4)
                 elif is_cmd:
@@ -845,7 +847,7 @@ class View(Front):
         pygame.draw.rect(s, CARD_SEL_BG if playable else CARD_DIM_BG, c_rect, border_radius=10)
         pygame.draw.rect(s, accent, c_rect, width=3 if playable else 2, border_radius=10)
 
-        # Top Gladhaven Form stamp band
+        # Top Cheerwell Form stamp band
         band_r = pygame.Rect(c_rect.x + 4, c_rect.y + 4, c_rect.w - 8, 48)
         band_bg = (
             min(255, accent[0] // 3 + 18),
@@ -937,18 +939,20 @@ class View(Front):
         if has_halves:
             avail_h = c_rect.bottom - 130 - body_y
             lbl_h = self.font_xs_b.get_height() + 2
-            top_h = max(72, int((avail_h - 2 * lbl_h - 14) * 0.65))
+            share = 0.52 if card.get('here') else 0.65
+            top_h = max(72, int((avail_h - 2 * lbl_h - 14) * share))
             bot_h = max(36, avail_h - 2 * lbl_h - 14 - top_h)
-            ft, r_top = self.best_fit(card['top_text'], self.xs, c_rect.w - 32, top_h, 4)
-            fb, r_bot = self.best_fit(card['bottom_text'], self.xs, c_rect.w - 32, bot_h, 3)
-            if noted and (len(r_top) < len(self.wrap(card['top_text'], ft, c_rect.w - 32)) or len(r_bot) < len(self.wrap(card['bottom_text'], fb, c_rect.w - 32))):
+            top_t, bot_t = (card['here'], 'Top: %s Bottom: %s' % (card['top_text'], card['bottom_text'])) if card.get('here') else (card['top_text'], card['bottom_text'])
+            ft, r_top = self.best_fit(top_t, self.xs, c_rect.w - 32, top_h, 4)
+            fb, r_bot = self.best_fit(bot_t, self.xs, c_rect.w - 32, bot_h, 3)
+            if noted and (len(r_top) < len(self.wrap(top_t, ft, c_rect.w - 32)) or len(r_bot) < len(self.wrap(bot_t, fb, c_rect.w - 32))):
                 avail_h = c_rect.bottom - 66 - body_y
-                top_h = max(84, int((avail_h - 2 * lbl_h - 14) * 0.65))
+                top_h = max(84, int((avail_h - 2 * lbl_h - 14) * share))
                 bot_h = max(44, avail_h - 2 * lbl_h - 14 - top_h)
-                ft, r_top = self.best_fit(card['top_text'], self.xs, c_rect.w - 32, top_h, 6)
-                fb, r_bot = self.best_fit(card['bottom_text'], self.xs, c_rect.w - 32, bot_h, 4)
+                ft, r_top = self.best_fit(top_t, self.xs, c_rect.w - 32, top_h, 6)
+                fb, r_bot = self.best_fit(bot_t, self.xs, c_rect.w - 32, bot_h, 4)
                 noted = False
-            s.blit(self.font_xs_b.render('TOP', True, SUN if playable else DIM), (c_rect.x + 16, body_y))
+            s.blit(self.font_xs_b.render('IN A FIGHT HERE' if card.get('here') else 'TOP', True, SUN if playable else DIM), (c_rect.x + 16, body_y))
             body_y += lbl_h
             for ln in r_top:
                 s.blit(ft.render(ln, True, INK if playable else DIM), (c_rect.x + 16, body_y))
@@ -956,7 +960,7 @@ class View(Front):
             body_y += 6
             pygame.draw.line(s, RULE, (c_rect.x + 16, body_y), (c_rect.right - 16, body_y), 1)
             body_y += 6
-            s.blit(self.font_xs_b.render('BOTTOM', True, WELL if playable else DIM), (c_rect.x + 16, body_y))
+            s.blit(self.font_xs_b.render('AT THE TABLE' if card.get('here') else 'BOTTOM', True, WELL if playable else DIM), (c_rect.x + 16, body_y))
             body_y += lbl_h
             for ln in r_bot:
                 s.blit(fb.render(ln, True, INK if playable else DIM), (c_rect.x + 16, body_y))
@@ -970,6 +974,11 @@ class View(Front):
             for ln in [] if self.pending or said_above else rows:
                 s.blit(f.render(ln, True, INK if playable else DIM), (c_rect.x + 16, body_y))
                 body_y += f.get_height() + 3
+            if said_above and playable and card.get('go') and not self.pending:       # 0.4.19 (by hand): "I'll go" sat where the note goes, and the card between them was empty
+                f, rows = self.best_fit(card['sunny_note'], self.xs_i, c_rect.w - 32, 80, 3)
+                for ln in rows:
+                    s.blit(f.render(ln, True, DIM), (c_rect.x + 16, body_y))
+                    body_y += f.get_height() + 2
 
         # Input box (Box 1 name or Own-Dice d20 prompt) OR Unplayable Reason Banner OR SUNNY Footer Note
         foot_y = c_rect.bottom - 122
@@ -1044,6 +1053,8 @@ class View(Front):
                 b_lbl = 'CLOSE FOLDER  [Enter]'
             elif cmd.startswith('commend pick '):
                 b_lbl = 'SWAP IN CARD  [Enter]'
+            elif cmd.startswith('commend give '):
+                b_lbl = 'GIVE THIS ONE  [Enter]'
             else:
                 b_lbl = 'PLAY CARD  [Enter]'
             bs = self.font_hdr.render(b_lbl, True, (16, 22, 20))
@@ -1060,11 +1071,13 @@ class View(Front):
         n_play = sum(1 for c in cards if c['playable'])
         n_dim = len(cards) - n_play
         total_pages = max(1, (len(cards) + TRAY_PAGE_SIZE - 1) // TRAY_PAGE_SIZE)
-        hdr_title = 'MINIATURE CARD TRAY  (%d Playable%s)' % (
-            n_play, (', %d Dimmed' % n_dim) if n_dim else '')
+        hand = [k for k, c in enumerate(cards) if c['playable'] and c['form_code'].startswith('CARD ')]      # 0.4.21 (Oracle): with three foes the second card of the hand was on page 2, and nothing said that there was one
+        on = sorted({k // TRAY_PAGE_SIZE + 1 for k in hand})
+        hdr_title = 'MINIATURE CARD TRAY  (%d Playable%s%s)' % (
+            n_play, (', %d Dimmed' % n_dim) if n_dim else '', (' · %d in Hand%s' % (len(hand), '' if on == [self.tray_page + 1] else ', Page ' + ' and '.join(map(str, on)))) if hand else '')
         if self.w.deck_view == 'cards':
             hint = 'Click/Arrows: Browse · Enter: Log / Close'
-        elif self.w.deck_view == 'commend':
+        elif (self.w.deck_view or '').startswith(('commend', 'give')):
             hint = 'Click/Arrows: Choose · Enter: Swap / Close'
         else:
             hint = 'Click/Arrows: Choose · Enter: Play' if total_pages > 1 else 'Click or Arrows: Choose  ·  Play Card [Enter]: Act'
@@ -1175,6 +1188,8 @@ class View(Front):
                         st_txt = 'Enter closes it'
                     elif cmd.startswith('commend pick '):
                         st_txt = 'Enter swaps it'
+                    elif cmd.startswith('commend give '):
+                        st_txt = 'Enter gives it'
                     else:
                         st_txt = 'SELECTED — Enter to Play'
                         if small_b.size(st_txt)[0] > foot_r.w - 8:
@@ -1321,13 +1336,13 @@ class View(Front):
                 cone = 20 if f.get('hazard') == f['foes'].index(foe) else 0       # 0.4.12: the Steward's yellow cone
                 if cone:
                     pygame.draw.polygon(s, SUN, [(fr.x + 10, fr.y + 23), (fr.x + 17, fr.y + 7), (fr.x + 24, fr.y + 23)])
-                fn = self.ellipsize(_cap_first(foe['name']), xs_b, fr.w - 130 - cone)
+                rk_s = xs.render('Rk %d · AC %d' % (foe['rank'], foe['ac'] - foe.get('easy', 0)), True, DIM)
+                fn = self.ellipsize(_cap_first(foe['name']), xs_b, fr.w - 30 - rk_s.get_width() - cone)      # 0.4.20 (by hand): "The second Wellness officerRk 2"
                 s.blit(xs_b.render(fn, True, INK if not foe['down'] else DIM_DARK), (fr.x + 10 + cone, fr.y + 5))
-                rk_s = xs.render('Rk %d · AC %d' % (foe['rank'], foe['ac']), True, DIM)
                 s.blit(rk_s, (fr.right - 10 - rk_s.get_width(), fr.y + 5))
 
                 m_rect = pygame.Rect(fr.x + 10, fr.bottom - 28, fr.w - 20, 22)
-                lbl = 'DOWN (0/%d)' % foe['max'] if foe['down'] else 'HP %d/%d%s' % (foe['hp'], foe['max'], ' · loses a turn' if foe.get('skip') else '')
+                lbl = 'DOWN (0/%d)' % foe['max'] if foe['down'] else 'HP %d/%d%s' % (foe['hp'], foe['max'], ' · loses a turn' if foe.get('skip') else ' · off balance' if foe.get('worse') or foe.get('off') or foe.get('clip') else '')
                 draw_meter(s, m_rect, foe['hp'], foe['max'], FOE_BAR, lbl, xs_b)
                 fy += row_h
         else:
@@ -1337,7 +1352,7 @@ class View(Front):
             dy = sub_r.y + 52
             me = w.team[0]
             self.side_rects.append((sub_r, 'dossier'))
-            m_title = 'Mission %d: %s' % (w.mi + 1, w.mission.get('Title', 'Gladhaven'))
+            m_title = 'Mission %d: %s' % (w.mi + 1, w.mission.get('Title', 'Cheerwell'))
             s.blit(self.font_sm_b.render(self.ellipsize(m_title, self.font_sm_b, sub_r.w - 28), True, SUN),
                    (sub_r.x + 14, dy))
             dy += 30
@@ -1398,6 +1413,11 @@ class View(Front):
             o.append(('%s %+d%s. %s' % (sheet.shown(sk), sheet.skill_bonus(v, sk), ' (trained)' if sk in v['skills'] else '', S['Skills'].get(sk, '')), 'plain'))
         o.append(('What the class can do', 'head'))
         o += [(does(v['class'], lv), 'plain') for lv in range(1, v['level'] + 1) if does(v['class'], lv)]
+        if w.fight and w.fight.get('hands'):                    # 0.4.20
+            H = [w._name_of(c) for c in w.hand_of(v)]
+            o += [('Cards in hand', 'head'), (' and '.join(H) + '. One of them in this fight.' if len(H) > 1 else H[0] + '.' if H else 'None that can still be played in this fight.', 'plain')]
+        if v.get('cards_down'):
+            o.append(('Shredded, until the tea break: %s.' % ', '.join(w._name_of(c) for c in v['cards_down']), 'dim'))
         if v.get('quirk'):
             o += [('Quirk: %s' % v['quirk'], 'head'), (_cap_first(quirk_rule(v['quirk'])), 'plain'),
                   (W['Always' if v['quirk'] in ALWAYS_ON else 'Free' if not v.get('quirk_uses') else 'UsedMate' if at else 'Used'], 'dim')]
@@ -1710,6 +1730,8 @@ def _cap_first(s):
 
 
 def main():
+    import window                               # view/window.py: opens to fit, keeps its shape, F11
+    zoom = window.sharp()                       # 0.4.19: before pygame, or Windows has made up its mind
     pygame.init()
     if '--shots' in sys.argv:
         screen = pygame.display.set_mode((W, H))
@@ -1719,10 +1741,9 @@ def main():
         pygame.quit()
         return
 
-    import window                               # view/window.py: opens to fit, keeps its shape, F11
     import winicon                              # view/winicon.py: our icon, not the snake
     winicon.put_on('clearance.ico')
-    win = window.Window((W, H))
+    win = window.Window((W, H), zoom=zoom)
     pygame.display.set_caption('CLEARANCE')
 
     v = View(win.canvas)
@@ -1762,7 +1783,7 @@ def read_size(win):
         with open(SIZE_FILE, encoding='utf-8') as f:
             return SIZES.index(f.read().strip())
     except (OSError, ValueError):
-        k = win.real.get_width() / float(W)
+        k = win.real.get_width() / float(W) / getattr(win, 'zoom', 1.0)      # as large as it looks: a sharp screen has more dots, not more room
         return 0 if k > .8 else 1 if k > .62 else 2
 
 

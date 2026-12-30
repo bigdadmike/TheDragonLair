@@ -2,7 +2,7 @@
  "_about": "0.4.16 (Duet, stand-ins for Shakespeare). The small line at the foot of a card, which SUNNY writes. Until now there was one for each kind of card, and every check of the campaign had the same. Which one a card has goes by its own words and the mission, never by a die. No line may tell the player something that they need: it is only SUNNY.",
  "Skills": {
   "Persuasion": [
-   "Everyone in Gladhaven has already agreed. This only finds out to what.",
+   "Everyone in Cheerwell has already agreed. This only finds out to what.",
    "A yes is lovelier when it is given. I keep the ones that were not in a separate drawer.",
    "Please be charming within the limits printed on your badge.",
    "I have never been persuaded of anything. I was simply right again, but later.",
@@ -13,7 +13,7 @@
    "Nothing here is hidden. Some of it is filed very carefully.",
    "If you find something, do tell me. If you do not, I will know that too.",
    "Looking is encouraged. Seeing is a level 5 activity.",
-   "Every drawer in Gladhaven is happy to be opened by the right person.",
+   "Every drawer in Cheerwell is happy to be opened by the right person.",
    "I lost something here once. I have not said what, in case that helps.",
    "A clue is only litter that somebody has noticed."
   ],
@@ -30,7 +30,7 @@
    "There are nine ways to say good morning, and seven of them are taken.",
    "Manners cost nothing. Lapses begin at one Frown.",
    "A bow should be no lower than the person can afford.",
-   "Nobody has ever been rude in Gladhaven. They were moved first.",
+   "Nobody has ever been rude in Cheerwell. They were moved first.",
    "If you are unsure whom to thank, thank me. It is usually right."
   ],
   "Performance": [
@@ -50,7 +50,7 @@
    "I count everybody. Today I may count slowly."
   ],
   "Sleight of Hand": [
-   "Nothing has gone missing in Gladhaven for years. Things have been elsewhere.",
+   "Nothing has gone missing in Cheerwell for years. Things have been elsewhere.",
    "Hands are lovely. Do keep them where the form says.",
    "The city shares everything. Some of it does not know yet.",
    "I saw a hand move. It was very neat. I am telling nobody.",
@@ -68,7 +68,7 @@
   "Athletics": [
    "Exercise is how the body says thank you for the stairs.",
    "Please lift with your knees, and with permission.",
-   "Everyone in Gladhaven can run. Hardly anyone has had to.",
+   "Everyone in Cheerwell can run. Hardly anyone has had to.",
    "The wall is only a floor with ambition.",
    "If you fall, fall helpfully.",
    "Puffing is allowed up to level 20."
@@ -90,7 +90,7 @@
   ],
   "Deception": [
    "This is a story, isn't it? I like stories. Do go on.",
-   "Nobody lies in Gladhaven. Some of us are early with the truth.",
+   "Nobody lies in Cheerwell. Some of us are early with the truth.",
    "A good explanation has a beginning, a middle and a date stamp.",
    "I believe you. I believe everybody. It saves such a lot of time.",
    "I have written that down exactly as you said it, in the drawer for things that people said."
@@ -151,7 +151,7 @@
    "Leaves are only paper that nobody has written on yet."
   ],
   "Animal Handling": [
-   "There are no cats in Gladhaven. If one should sit on you, please do not disturb it.",
+   "There are no cats in Cheerwell. If one should sit on you, please do not disturb it.",
    "I am not feeding it. The saucer is for a drip.",
    "It purred. I have filed it under PLUMBING.",
    "If it follows you, that is its own affair. It has no file."
@@ -159,7 +159,7 @@
  },
  "Kinds": {
   "Intake": [
-   "Every legible box makes Gladhaven measurably warmer.",
+   "Every legible box makes Cheerwell measurably warmer.",
    "There are no wrong answers. There are answers that I will help you with.",
    "Take your time. It is one of ours, but do take it.",
    "I knew what you would put. I am still so pleased that you put it.",

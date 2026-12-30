@@ -80,7 +80,38 @@
   "{who} says three kind things, and two of them are true.",
   "It ends with a slogan. It is a surprisingly good one."
  ],
+ "CardHit": [
+  "It lands where it was sent.",
+  "It does exactly what it says on the card.",
+  "{Foe} feels that, and writes nothing down.",
+  "It arrives, and is signed for.",
+  "That was the idea, and it works.",
+  "{Foe} had not planned for that.",
+  "It goes home, and {foe} goes back a step.",
+  "It counts. SUNNY says so."
+ ],
+ "CardMiss": [
+  "It goes past, and makes a small noise further on.",
+  "It would have been very good. {Foe} says so too.",
+  "{Foe} is not where the card said.",
+  "It lands on the floor between them, and they both look at it.",
+  "It is a fine idea, and it hits the wall.",
+  "{Foe} lets it go by, politely."
+ ],
+ "CardNothing": [
+  "Nothing comes of it, except a silence.",
+  "It was a good card. It will be again, next mission.",
+  "It is noted, and that is all it is.",
+  "Everybody looks at the card, and then at {who}.",
+  "It does not take. {who} straightens a cuff, and carries on."
+ ],
  "Lost": {
+  "card": [
+   "{Foe} is still dealing with that, and lets a turn go by.",
+   "{Foe} has not come back from it yet.",
+   "{Foe} stands there, and seems to be counting.",
+   "{Foe} would like a moment, and takes one."
+  ],
   "tried": [
    "{Foe} is still starting up. A small bar goes across it, and stops just before the end.",
    "{Foe} wants to know what language it should be in.",

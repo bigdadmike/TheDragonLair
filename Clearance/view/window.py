@@ -1,6 +1,8 @@
 """window.py: the game is drawn at its own size on a canvas, and this lays the canvas on a window of any size (GEM-562, from The Ninth Lamp's GEM-523).
 The window opens as large as the screen has room for, can be pulled to any size, and F11 makes it full. The shape is kept: what is left
 over is dark. The browser copy has no such window and draws straight on its page."""
+import os
+
 import pygame
 
 EDGE = (16, 88)                                                  # what the window's own frame and the task bar take from the screen
@@ -8,10 +10,33 @@ MOST = 2.0                                                       # no larger tha
 FEWEST = 0.35
 
 
-def opening(size, desktop):
-    """How large the window opens on this screen: all of it that fits, in the game's own shape."""
+def sharp():
+    """Tell Windows that the game draws for the screen's own pixels, before there is a window. Until this, a PC set to 125% or 150% was told
+    of a smaller screen, and Windows blew the small picture up again: every word was soft. Returns how much larger that PC shows
+    things (1.5 for 150%); 1.0 anywhere else, or when Windows says no."""
+    if os.name != 'nt':
+        return 1.0
+    try:
+        import ctypes
+        user = ctypes.windll.user32
+        try:
+            aware = bool(ctypes.windll.shcore.SetProcessDpiAwareness(1) == 0)          # 1: the main screen's own size (Windows 8.1 and later)
+        except (AttributeError, OSError):
+            aware = bool(user.SetProcessDPIAware())                                    # Vista to 8
+        if not aware and not user.IsProcessDPIAware():
+            return 1.0
+        dc = user.GetDC(0)
+        dots = ctypes.windll.gdi32.GetDeviceCaps(dc, 88)                               # 88: LOGPIXELSX, 96 at 100%
+        user.ReleaseDC(0, dc)
+        return min(4.0, max(1.0, dots / 96.0))
+    except Exception:                                                                  # it is only sharpness: the game opens as it did
+        return 1.0
+
+
+def opening(size, desktop, zoom=1.0):
+    """How large the window opens on this screen: all of it that fits, in the game's own shape. zoom: the frame and the task bar are larger too."""
     w, h = size
-    k = min((desktop[0] - EDGE[0]) / float(w), (desktop[1] - EDGE[1]) / float(h), MOST)
+    k = min((desktop[0] - EDGE[0] * zoom) / float(w), (desktop[1] - EDGE[1] * zoom) / float(h), MOST * zoom)
     k = max(FEWEST, k)
     return int(w * k), int(h * k)
 
@@ -23,10 +48,10 @@ def lay(size, real):
 
 
 class Window(object):
-    def __init__(self, size, desktop=None):
-        self.size, self.full = size, False
+    def __init__(self, size, desktop=None, zoom=1.0):
+        self.size, self.full, self.zoom = size, False, zoom
         self.desktop = tuple(desktop or self.screen_size())
-        self.small = opening(size, self.desktop)                 # the size to go back to from a full screen
+        self.small = opening(size, self.desktop, zoom)                 # the size to go back to from a full screen
         self.real = pygame.display.set_mode(self.small, pygame.RESIZABLE)
         self.canvas = pygame.Surface(size)
 

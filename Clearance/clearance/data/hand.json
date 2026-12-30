@@ -1,0 +1,930 @@
+{
+ "note": "0.4.20 (Gandor 12-28 14:13): what each deck card does in a fight of this game, which has no squares. The Do lines are Duet's stand-ins, for Shakespeare.",
+ "Cards": {
+  "clr_cou_11": {
+   "Do": "{who} hands {foe} a parcel, and a bill for the parcel, and then the satchel.",
+   "hit": {},
+   "on": [
+    "worse"
+   ]
+  },
+  "clr_cou_12": {
+   "Do": "{who} arrives from the wrong floor at exactly the right speed.",
+   "hit": {
+    "plus": 1
+   }
+  },
+  "clr_cou_13": {
+   "Do": "{who} puts a FRAGILE sticker on two of you, and it is respected.",
+   "guard": {
+    "n": 2,
+    "ac": 1
+   }
+  },
+  "clr_cou_14": {
+   "Do": "{who} swings, and then holds out the form: \"Sign here, and here, and initial there.\"",
+   "hit": {},
+   "on": [
+    {
+     "save": "Wis",
+     "fail": [
+      "worse"
+     ]
+    }
+   ]
+  },
+  "clr_cou_15": {
+   "Do": "{who} sends something small down the tube to a friend, and something smaller at {foe}.",
+   "hit": {
+    "die": [
+     1,
+     4
+    ],
+    "ab": "Dex"
+   },
+   "next": {
+    "adv": 1
+   }
+  },
+  "clr_cou_16": {
+   "Do": "{who} opens the pouch marked PRIORITY. It is soup. It is still hot.",
+   "ally": {
+    "heal": [
+     1,
+     8,
+     "Dex"
+    ],
+    "n": 1,
+    "up": 1
+   }
+  },
+  "clr_cou_17": {
+   "Do": "{who} stamps the manifest twice: once on the paper, once on {foe}.",
+   "hit": {},
+   "on": [
+    {
+     "guard": {
+      "n": 1,
+      "ac": 2
+     }
+    }
+   ]
+  },
+  "clr_cou_18": {
+   "Do": "{who} is there before the notice that says not to be.",
+   "hit": {
+    "adv": "first"
+   }
+  },
+  "clr_cou_19": {
+   "Do": "{who} throws the whole chain of custody, link by link.",
+   "hit": {
+    "more": [
+     2,
+     6
+    ]
+   },
+   "on": [
+    "worse"
+   ]
+  },
+  "clr_cou_20": {
+   "Do": "{who} takes the express tube, which goes through the middle of everything.",
+   "hit": {
+    "twice": 1
+   }
+  },
+  "clr_tec_11": {
+   "Do": "{who} finds the one fuse that everything else depends on, and flicks it at {foe}.",
+   "hit": {
+    "die": [
+     1,
+     4
+    ],
+    "ab": "Int"
+   },
+   "on": [
+    {
+     "machine": [
+      "worse"
+     ]
+    }
+   ]
+  },
+  "clr_tec_12": {
+   "Do": "{who} opens a panel, and a door closes, quite quickly, on {foe}.",
+   "foe": {
+    "save": "Dex",
+    "n": 1,
+    "fail": [
+     "worse"
+    ]
+   }
+  },
+  "clr_tec_13": {
+   "Do": "{who} tapes somebody up. It is not medicine. It holds.",
+   "ally": {
+    "temp": [
+     1,
+     4,
+     "Int"
+    ],
+    "n": 1
+   }
+  },
+  "clr_tec_14": {
+   "Do": "{who} puts the spanner where the diagram says never to put one.",
+   "hit": {},
+   "on": [
+    {
+     "machine": [
+      "spark"
+     ]
+    }
+   ]
+  },
+  "clr_tec_15": {
+   "Do": "{who} looks for the switch, and there is one. There is always one.",
+   "foe": {
+    "save": "Con",
+    "n": 1,
+    "only": "machine",
+    "fail": [
+     "skip"
+    ]
+   }
+  },
+  "clr_tec_16": {
+   "Do": "{who} wires two things together that have never met. The next blow has a hum in it.",
+   "next": {
+    "adv": 1
+   }
+  },
+  "clr_tec_17": {
+   "Do": "{who} taps {foe} twice, listens, and hits it where it rang.",
+   "hit": {
+    "mplus": 2
+   }
+  },
+  "clr_tec_18": {
+   "Do": "{who} hands over the spare battery. Somebody remembers what they had up their sleeve.",
+   "again": "ally"
+  },
+  "clr_tec_19": {
+   "Do": "{who} asks the coil for all of it. The corridor turns blue.",
+   "foe": {
+    "save": "Dex",
+    "n": "all",
+    "dmg": [
+     2,
+     6,
+     "Int"
+    ],
+    "half": 1
+   }
+  },
+  "clr_tec_20": {
+   "Do": "{who} holds the small button down with a pen, and counts to ten.",
+   "foe": {
+    "n": 1,
+    "only": "machine",
+    "rank": 5,
+    "fail": [
+     "off for good"
+    ]
+   }
+  },
+  "clr_mor_11": {
+   "Do": "{who} awards a gold star, on the spot, for what is about to be done.",
+   "next": {
+    "plus": 2
+   }
+  },
+  "clr_mor_12": {
+   "Do": "\"Sorry,\" says {who} to {foe}, \"could I stop you there?\"",
+   "foe": {
+    "save": "Wis",
+    "n": 1,
+    "fail": [
+     "mine"
+    ]
+   }
+  },
+  "clr_mor_13": {
+   "Do": "{who} offers {foe} the suggestion box, at some speed.",
+   "hit": {
+    "ab": "Cha"
+   },
+   "on": [
+    "off"
+   ]
+  },
+  "clr_mor_14": {
+   "Do": "\"And reach,\" says {who}. All of you do, and something goes over your heads.",
+   "guard": {
+    "n": "all",
+    "ac": 1
+   }
+  },
+  "clr_mor_15": {
+   "Do": "{who} nods, encouragingly, and swings the certificate.",
+   "hit": {
+    "ab": "Cha"
+   },
+   "drop": {
+    "temp": [
+     1,
+     6,
+     0
+    ],
+    "n": 1
+   }
+  },
+  "clr_mor_16": {
+   "Do": "{who} gives the morning talk. It is short, and most of it is true.",
+   "ally": {
+    "temp": [
+     1,
+     8,
+     "Cha"
+    ],
+    "n": "all"
+   }
+  },
+  "clr_mor_17": {
+   "Do": "\"If I may,\" says {who}, and shows the others where {foe} drops the left shoulder.",
+   "hit": {},
+   "on": [
+    "open"
+   ]
+  },
+  "clr_mor_18": {
+   "Do": "{who} takes {foe} aside for a quiet word. It is about tone.",
+   "foe": {
+    "save": "Wis",
+    "n": 1,
+    "fail": [
+     "skip"
+    ]
+   }
+  },
+  "clr_mor_19": {
+   "Do": "{who} announces the Employee of the Hour, who has the hour, and uses it.",
+   "free": {
+    "n": 1,
+    "adv": 1,
+    "more": [
+     1,
+     6
+    ]
+   }
+  },
+  "clr_mor_20": {
+   "Do": "{who} starts to clap. In a while there is nobody left sitting down.",
+   "every": 2,
+   "again": "all"
+  },
+  "clr_hyg_11": {
+   "Do": "{who} draws the squeegee along the floor, and {foe} goes with it.",
+   "hit": {},
+   "on": [
+    "off"
+   ]
+  },
+  "clr_hyg_12": {
+   "Do": "{who} waxes the floor. It smells of lemons, and of consequences.",
+   "foe": {
+    "save": "Dex",
+    "n": 2,
+    "fail": [
+     "worse"
+    ]
+   }
+  },
+  "clr_hyg_13": {
+   "Do": "{who} keeps the mop between them, as the manual shows.",
+   "hit": {},
+   "guard": {
+    "n": "self",
+    "ac": 1
+   }
+  },
+  "clr_hyg_14": {
+   "Do": "{who} ties a clean apron on somebody. Nobody likes to be the first to mark it.",
+   "guard": {
+    "n": 1,
+    "ac": 2
+   }
+  },
+  "clr_hyg_15": {
+   "Do": "{who} starts at one end, and does not mean to stop.",
+   "hit": {
+    "again": 1
+   }
+  },
+  "clr_hyg_16": {
+   "Do": "{who} lets the foam out. There is more of it than the tin suggested.",
+   "foe": {
+    "save": "Dex",
+    "n": "all",
+    "dmg": [
+     1,
+     8,
+     "Str"
+    ],
+    "fail": [
+     "worse"
+    ]
+   }
+  },
+  "clr_hyg_17": {
+   "Do": "{who} finds a smear on {foe}, and cannot leave it alone.",
+   "hit": {
+    "mplus": 2,
+    "mdmg": 2
+   }
+  },
+  "clr_hyg_18": {
+   "Do": "{who} waits until {foe} is off balance, and wrings.",
+   "hit": {
+    "adv": "off"
+   },
+   "on": [
+    "worse"
+   ]
+  },
+  "clr_hyg_19": {
+   "Do": "{who} opens the valve that has a seal on it.",
+   "foe": {
+    "save": "Str",
+    "n": "all",
+    "dmg": [
+     2,
+     6,
+     "Str"
+    ],
+    "fail": [
+     "off"
+    ]
+   }
+  },
+  "clr_hyg_20": {
+   "Do": "{who} does the whole room, corners and all, and everybody in it feels better.",
+   "hit": {
+    "mmore": [
+     2,
+     6
+    ]
+   },
+   "ally": {
+    "heal": [
+     1,
+     6,
+     0
+    ],
+    "n": "all"
+   }
+  },
+  "clr_arc_11": {
+   "Do": "{who} stamps {foe}: PENDING. It takes the heart out of a person.",
+   "foe": {
+    "n": 1,
+    "fail": [
+     "off"
+    ]
+   }
+  },
+  "clr_arc_12": {
+   "Do": "{who} keeps a carbon of how it was done last time, and passes it along.",
+   "next": {
+    "adv": 1
+   }
+  },
+  "clr_arc_13": {
+   "Do": "{who} brings the ledger down. All of the entries arrive at once.",
+   "hit": {
+    "die": [
+     1,
+     6
+    ],
+    "ab": "Int"
+   },
+   "on": [
+    "ac"
+   ]
+  },
+  "clr_arc_14": {
+   "Do": "{who} has been taking notes since the first round, and now reads one out.",
+   "hit": {
+    "adv": "later"
+   }
+  },
+  "clr_arc_15": {
+   "Do": "{who} reads {foe} sub-clause 4(b), which asks everybody to do it again, worse.",
+   "foe": {
+    "n": 1,
+    "fail": [
+     "worse"
+    ]
+   }
+  },
+  "clr_arc_16": {
+   "Do": "{who} files it in triplicate, so there are two left.",
+   "again": "self"
+  },
+  "clr_arc_17": {
+   "Do": "{who} writes a small, helpful thing in the margin of the next blow.",
+   "next": {
+    "die": 6
+   }
+  },
+  "clr_arc_18": {
+   "Do": "{who} tips the top shelf. It holds the years 1 to 40, bound.",
+   "hit": {
+    "die": [
+     1,
+     6
+    ],
+    "ab": "Int"
+   },
+   "on": [
+    "off"
+   ]
+  },
+  "clr_arc_19": {
+   "Do": "{who} cites Appendix B, which is real, and which nobody has ever had cited at them.",
+   "foe": {
+    "n": 1,
+    "fail": [
+     "skip"
+    ]
+   },
+   "next": {
+    "adv": 1
+   }
+  },
+  "clr_arc_20": {
+   "Do": "{who} shows {foe} the sealed page, just the once.",
+   "foe": {
+    "save": "Int",
+    "n": 1,
+    "dmg": [
+     2,
+     8,
+     "Int"
+    ],
+    "fail": [
+     "skip"
+    ]
+   }
+  },
+  "clr_cat_11": {
+   "Do": "{who} opens the biscuit tin. There are biscuits in it.",
+   "ally": {
+    "temp": [
+     1,
+     4,
+     "Con"
+    ],
+    "n": 1
+   }
+  },
+  "clr_cat_12": {
+   "Do": "{who} has just boiled the kettle, and says so afterwards.",
+   "hit": {
+    "die": [
+     1,
+     6
+    ],
+    "ab": "Con"
+   },
+   "on": [
+    "off"
+   ]
+  },
+  "clr_cat_13": {
+   "Do": "{who} hits {foe} with one spoon, and has another in the pot.",
+   "hit": {},
+   "on": [
+    {
+     "ally": {
+      "heal": [
+       0,
+       1,
+       2
+      ],
+      "n": 1
+     }
+    }
+   ]
+  },
+  "clr_cat_14": {
+   "Do": "{who} clears the table in one go, on to {foe}.",
+   "hit": {},
+   "on": [
+    "off"
+   ]
+  },
+  "clr_cat_15": {
+   "Do": "{who} kneels down with a cup. \"Small sips,\" says {who}.",
+   "ally": {
+    "heal": [
+     1,
+     6,
+     "Con"
+    ],
+    "n": 1,
+    "up": 1
+   }
+  },
+  "clr_cat_16": {
+   "Do": "{who} takes the brake off the trolley. It has been wanting this.",
+   "foe": {
+    "save": "Dex",
+    "n": "all",
+    "dmg": [
+     1,
+     8,
+     "Con"
+    ],
+    "fail": [
+     "worse"
+    ]
+   }
+  },
+  "clr_cat_17": {
+   "Do": "{who} throws the spice that is kept behind the other spices.",
+   "hit": {
+    "die": [
+     1,
+     6
+    ],
+    "ab": "Con"
+   },
+   "on": [
+    "worse"
+   ]
+  },
+  "clr_cat_18": {
+   "Do": "It is three o'clock somewhere, says {who}, and pours for everybody.",
+   "ally": {
+    "heal": [
+     1,
+     4,
+     0
+    ],
+    "n": "all"
+   }
+  },
+  "clr_cat_19": {
+   "Do": "{who} serves the first course, and the second is on its way, and nobody hits anybody with a mouth full.",
+   "foe": {
+    "save": "Wis",
+    "n": 2,
+    "fail": [
+     "skip"
+    ]
+   }
+  },
+  "clr_cat_20": {
+   "Do": "{who} unpacks the supper that was meant for the Sunroof. It is wasted on nobody.",
+   "ally": {
+    "heal": [
+     2,
+     6,
+     "Con"
+    ],
+    "n": "all"
+   }
+  },
+  "clr_lft_11": {
+   "Do": "{who} calls the floor before anybody gets there, and for once somebody is ready for it.",
+   "next": {
+    "plus": 2
+   }
+  },
+  "clr_lft_12": {
+   "Do": "{who} rings the brass bell. {Foe} looks round to see what has arrived.",
+   "foe": {
+    "save": "Wis",
+    "n": 1,
+    "fail": [
+     "open"
+    ]
+   }
+  },
+  "clr_lft_13": {
+   "Do": "{who} holds one end of the rope. {Foe} finds the other.",
+   "hit": {},
+   "on": [
+    "ac"
+   ]
+  },
+  "clr_lft_14": {
+   "Do": "{who} steps out of a shaft that is not on the plan, and back into it.",
+   "hit": {},
+   "guard": {
+    "n": "self",
+    "ac": 1
+   }
+  },
+  "clr_lft_15": {
+   "Do": "{who} changes places with a friend, between floors, and nobody can say who is where.",
+   "guard": {
+    "n": "both",
+    "ac": 1
+   }
+  },
+  "clr_lft_16": {
+   "Do": "{who} pulls the red handle. Everything stops but the people.",
+   "foe": {
+    "save": "Dex",
+    "n": "all",
+    "fail": [
+     "worse"
+    ]
+   }
+  },
+  "clr_lft_17": {
+   "Do": "\"This car is full,\" says {who}, and makes room.",
+   "hit": {
+    "crowd": [
+     1,
+     4
+    ]
+   },
+   "on": [
+    "off"
+   ]
+  },
+  "clr_lft_18": {
+   "Do": "{who} hums the third verse, the one with the wrong note in it, and does not stop.",
+   "foe": {
+    "save": "Wis",
+    "n": "all",
+    "fail": [
+     "off"
+    ]
+   }
+  },
+  "clr_lft_19": {
+   "Do": "{who} comes down the express shaft, crank first.",
+   "hit": {
+    "adv": 1,
+    "more": [
+     2,
+     6
+    ]
+   }
+  },
+  "clr_lft_20": {
+   "Do": "{who} clears all the floors at once. Doors open for you, and shut for them.",
+   "foe": {
+    "save": "Dex",
+    "n": 2,
+    "fail": [
+     "skip"
+    ]
+   },
+   "guard": {
+    "n": "all",
+    "ac": 2
+   }
+  },
+  "clr_saf_11": {
+   "Do": "{who} blows the whistle. {Foe} stops, as anybody would.",
+   "foe": {
+    "save": "Wis",
+    "n": 1,
+    "fail": [
+     "worse"
+    ]
+   }
+  },
+  "clr_saf_12": {
+   "Do": "{who} puts out the yellow cone. People do walk round it. They cannot help it.",
+   "guard": {
+    "n": "all",
+    "ac": 1
+   }
+  },
+  "clr_saf_13": {
+   "Do": "{who} points out the nearest exit to a friend, with one hand.",
+   "hit": {},
+   "guard": {
+    "n": 1,
+    "ac": 1
+   }
+  },
+  "clr_saf_14": {
+   "Do": "{who} plants both boots, which are the regulation ones.",
+   "hit": {},
+   "guard": {
+    "n": "self",
+    "ac": 1
+   }
+  },
+  "clr_saf_15": {
+   "Do": "\"Brace,\" says {who}, and does.",
+   "ally": {
+    "temp": [
+     1,
+     6,
+     "Con"
+    ],
+    "n": "self"
+   },
+   "guard": {
+    "n": "self",
+    "ac": 1
+   }
+  },
+  "clr_saf_16": {
+   "Do": "{who} calls the drill. All of you know where to stand, and it is not here.",
+   "guard": {
+    "n": "all",
+    "ac": 2
+   }
+  },
+  "clr_saf_17": {
+   "Do": "{who} clips {foe} to the belt. It is a short strap.",
+   "hit": {},
+   "on": [
+    "clip"
+   ]
+  },
+  "clr_saf_18": {
+   "Do": "{who} inspects {foe}, and finds the gap.",
+   "hit": {
+    "plus": 2
+   }
+  },
+  "clr_saf_19": {
+   "Do": "{who} locks {foe} out, and hangs the tag on it.",
+   "hit": {
+    "more": [
+     2,
+     6
+    ]
+   },
+   "on": [
+    "worse"
+   ]
+  },
+  "clr_saf_20": {
+   "Do": "{who} looks at the board that says how many days it has been, and decides that today will count.",
+   "shield": [
+    1,
+    8
+   ]
+  },
+  "clr_com_01": {
+   "Do": "{who} holds up Form 1-A, and is let through to the front, with a friend.",
+   "next": {
+    "adv": 1
+   }
+  },
+  "clr_com_02": {
+   "Do": "{who} swings from under the umbrella, which is complimentary.",
+   "hit": {},
+   "guard": {
+    "n": "self",
+    "ac": 2
+   }
+  },
+  "clr_com_03": {
+   "Do": "{who} turns the two-star key. A door shuts on {foe}, and somebody sees an opening.",
+   "foe": {
+    "save": "Dex",
+    "n": 1,
+    "fail": [
+     "worse"
+    ]
+   },
+   "next": {
+    "plus": 1
+   }
+  },
+  "clr_com_04": {
+   "Do": "{who} has the card punched. One more and there is a blanket. It stings less already.",
+   "ally": {
+    "heal": [
+     1,
+     6,
+     "level"
+    ],
+    "n": "self"
+   }
+  },
+  "clr_com_05": {
+   "Do": "{who} has two vouchers for the canteen, and gives them both away.",
+   "ally": {
+    "heal": [
+     1,
+     4,
+     2
+    ],
+    "n": 2
+   }
+  },
+  "clr_com_06": {
+   "Do": "{who} says \"After me\" to {foe}, so nicely that it nearly works by itself.",
+   "foe": {
+    "save": "Wis",
+    "n": 1,
+    "fail": [
+     "worse"
+    ]
+   }
+  },
+  "clr_com_07": {
+   "Do": "{who} nods at {foe}, from three stars up, and swings on the way down.",
+   "hit": {
+    "adv": "low"
+   }
+  },
+  "clr_com_08": {
+   "Do": "{who} stamps the next attempt APPROVED, before it is made.",
+   "stamp": "hits"
+  },
+  "clr_com_09": {
+   "Do": "{who} crosses the carpet without a sound, in the slippers.",
+   "hit": {},
+   "guard": {
+    "n": "self",
+    "ac": 1,
+    "all": 1
+   }
+  },
+  "clr_com_10": {
+   "Do": "{who} calls for a quorum. There has to be a discussion. It has to be minuted.",
+   "foe": {
+    "n": "all",
+    "fail": [
+     "skip"
+    ]
+   },
+   "again": "all"
+  },
+  "clr_com_11": {
+   "Do": "{who} shows the pass, and then the satisfaction of having one.",
+   "hit": {},
+   "guard": {
+    "n": "all",
+    "ac": 1
+   }
+  },
+  "clr_com_12": {
+   "Do": "SUNNY says something kind about {who}, by name, over every speaker in the Ring.",
+   "ally": {
+    "temp": [
+     1,
+     8,
+     0
+    ],
+    "n": "all"
+   },
+   "every": 2
+  },
+  "clr_com_13": {
+   "Do": "{who} hangs up the velvet rope. Nobody has ever stepped over a velvet rope.",
+   "foe": {
+    "save": "Wis",
+    "n": "all",
+    "fail": [
+     "worse"
+    ]
+   }
+  },
+  "clr_com_14": {
+   "Do": "{who} uses the key that fits everything, once.",
+   "foe": {
+    "n": 1,
+    "only": "machine",
+    "rank": 6,
+    "fail": [
+     "off for good"
+    ]
+   }
+  },
+  "clr_com_15": {
+   "Do": "{who} mentions, in passing, that there is fruit upstairs. Everybody stands a little straighter.",
+   "ally": {
+    "heal": [
+     2,
+     6,
+     0
+    ],
+    "n": "all"
+   },
+   "stamp": "again"
+  },
+  "clr_com_16": {
+   "Do": "{who} unrolls the draft of the tenth star. Nobody has signed it. All of you stand as if you had.",
+   "free": {
+    "n": "all",
+    "adv": 1
+   }
+  }
+ }
+}

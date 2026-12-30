@@ -44,6 +44,9 @@
     "There is a knock at the laundry door. It is a very polite knock. It waits, and knocks again, exactly as politely, and then the door opens anyway, and four people from Wellness come in, in soft grey uniforms, holding a file with your names on the front and the form's number on the back. \"We just want to make sure you're all right,\" says Sergeant Agnes Coyle. \"We'll keep making sure until you are.\"",
     "Sergeant Coyle asks, gently, if she might \"look after the form for a while\", and Trainee Wilf holds out an empty sleeve for it, apologising."
    ],
+   "TextIf": {
+    "V1": "The one at the back is Officer Pim. Officer Pim looks at the floor, and then, quickly, at your knees."
+   },
    "Choices": [
     {
      "Id": "no",
@@ -346,7 +349,7 @@
    "Zone": "Ring",
    "Title": "The File Room (the Ring, level 21)",
    "Text": [
-    "Wellness's file room is warm, quiet and very kind. Every cabinet has a cushion on top in case anyone needs a sit. Here, Wellness keeps a file on everyone in Gladhaven, and you have reached it before Wellness did, which nobody has ever done, because nobody has ever wanted to.",
+    "Wellness's file room is warm, quiet and very kind. Every cabinet has a cushion on top in case anyone needs a sit. Here, Wellness keeps a file on everyone in Cheerwell, and you have reached it before Wellness did, which nobody has ever done, because nobody has ever wanted to.",
     "The form's file is in a drawer of its own, marked FORM 1-A (CONCERNS)."
    ],
    "Choices": [
@@ -426,6 +429,9 @@
     "They do not burst in. Wellness never bursts in. They simply arrive, the four of them, in a half circle, and Sergeant Coyle holds out her hand for the form, palm up, the way you would for a child's scissors.",
     "The Damp has come up with them. It is in their soft shoes, and by now it is all over the floor."
    ],
+   "TextIf": {
+    "V1": "Officer Pim takes the place that is furthest from you, and puts a cushion down on the floor, where somebody might fall."
+   },
    "Fight": {
     "Foes": [
      {
@@ -456,7 +462,8 @@
     "Down": "{foe} makes a small note in the file, closes it, and lies down on top of it so no one can read it.",
     "Downs": [
      "{foe} says \"I'm fine, I'm fine\", and writes it down, lying down.",
-     "{foe} asks whether there is somewhere to sit. There is, and it is the floor."
+     "{foe} asks whether there is somewhere to sit. There is, and it is the floor.",
+     "{foe} lies down to see how it feels from there, and says that it feels very supportive."
     ],
     "WetFloor": {
      "save": "Dex",

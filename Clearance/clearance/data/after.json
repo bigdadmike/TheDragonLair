@@ -27,6 +27,11 @@
   {"Who": "The Committee for Committees", "Met": "m5:been-s2", "Lines": [
    {"If": ["m5:seconded"], "Text": "The tenth star is on the list for next Tuesday. It has been on the list for several Tuesdays. Somebody seconds it each time, a little sooner than the last, and the chairman has been given a plate of his own, so that he need not reach."},
    {"If": [], "Text": "The word is \"seconded\". Lady Pennywhistle says it to her mirror every morning before the lifts start, and is getting rather good. The motion falls again on Tuesday. She means to be early."}]},
+  {"Who": "Officer Pim, of Wellness", "Met": "V1", "Lines": [
+   {"If": ["V3:ask"], "Text": "The list at the very back of the file, where the names of the staff are, has a line filled in. Under CONCLUSION it says: BETTER, WITH TEA. Somebody has scheduled the next visit, in your handwriting."},
+   {"If": ["V2:ask"], "Text": "The plants in the file room were found to be a hazard and taken away. The next morning there was one on every cabinet, and one of them was real. Officer Pim waters them all, so as not to make a difference."},
+   {"If": ["V1:ask"], "Text": "Officer Pim has a new question on the list, at the top, before the knees. It says: HAS ANYBODY ASKED YOU? There is no box for the answer. Officer Pim leaves some room."},
+   {"If": [], "Text": "Officer Pim still has your cushion. It is kept on a shelf with your name under it, in case. It has never been given to anybody else, although twice it was very nearly needed."}]},
   {"Who": "Trainee Wilf and Sergeant Coyle", "Met": "m6:been-s2", "Lines": [
    {"If": ["m6:note"], "Text": "Each of you has a file note, and somebody from Wellness has to read it to you once a month. It is always Trainee Wilf. He reads it very fast, with his eyes shut, and then he asks how your knees are, and writes the answer down slowly."},
    {"If": ["m6:held"], "Text": "Sergeant Coyle had the form in her hands for one minute, and gave it back. When she meets one of you in a lift she asks after it, as one asks after somebody's mother. Trainee Wilf has passed his first day. He has been given a cushion."},

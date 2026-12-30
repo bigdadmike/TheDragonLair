@@ -39,7 +39,7 @@ def place(w):
     if w.screen == 'debrief':
         return 'Mission %d, the debrief' % (w.mi + 1)
     if w.aside():
-        return '%s, %s' % ('A side story' if w.aside()['Id'][0] == 'S' else 'An odd job', w.aside()['Title'])
+        return 'Mission %d, %s' % (w.mi + 1, w.aside()['Title']) if w.aside()['Id'][0] == 'V' else '%s, %s' % ('A side story' if w.aside()['Id'][0] == 'S' else 'An odd job', w.aside()['Title'])
     return 'Mission %d, %s%s' % (w.mi + 1, w.here()['Title'], ' (a fight)' if w.screen == 'fight' else '')
 
 

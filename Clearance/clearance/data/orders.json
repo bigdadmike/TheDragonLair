@@ -92,7 +92,7 @@
   "Let Wellness hold the form for one minute. Watch what they do with it.": {
    "Have": "held", "Scene": "s2", "Hint": "Sergeant Coyle has asked for it, very politely."},
   "Your Club needs to know what is in the file. One page will do.": {
-   "Have": "page", "Scene": "s3", "Hint": "The form's file has a drawer of its own."},
+   "Have": "page", "Scene": "s3", "Hint": "The form's file has a drawer of its own. Telling them what it says will not do: they want a page to hold."},
   "Get yourself a file note. A good one. SUNNY likes to know you are trying.": {
    "Scene": "s3", "Text": "Find the file with your own name on it, and write one good line in it.", "Skills": ["Forms", "Performance"], "DC": 13,
    "Pass": "Under CONCERNS you write: \"None. Waves at doors.\" In a hundred years it may be the only true thing in the building.",

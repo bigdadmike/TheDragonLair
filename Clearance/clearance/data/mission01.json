@@ -49,7 +49,7 @@
      "Do": {
       "flag": "asked-41"
      },
-     "Say": "SUNNY: \"Gladhaven has forty levels, helper. That is one of my favourite things about it.\""
+     "Say": "SUNNY: \"Cheerwell has forty levels, helper. That is one of my favourite things about it.\""
     },
     {
      "Id": "go",
@@ -84,7 +84,8 @@
       "flag_pass": "thrupp"
      },
      "Pass": "Ms Thrupp lets you come as \"her luggage\" if you carry it. The parcel ticks. It is a clock. Probably. You arrive on level 15 looking as if you belong there.",
-     "Fail": "Ms Thrupp looks at you, then at her parcel, and decides she can manage it herself. The doors close politely. She will be going up again in an hour; she always is."
+     "Fail": "Ms Thrupp looks at you, then at her parcel, and decides she can manage it herself. The doors close politely. She will be going up again in an hour; she always is.",
+     "Fails": ["Ms Thrupp remembers you. She has bought a trolley since. It does not talk, she says, and she means that kindly."]
     },
     {
      "Id": "stair",
@@ -169,7 +170,8 @@
       "flag_pass2": "honest"
      },
      "Pass": "The queue is full of people who have forgotten what they are queuing for. One of them sells you a place for a story.",
-     "Fail": "Everyone you ask is very sure what they are queuing for, and it is this."
+     "Fail": "Everyone you ask is very sure what they are queuing for, and it is this.",
+     "Fails": ["Word has gone up the queue ahead of you, and back down it. The place in front is not for sale, and the person in it now holds on to the rail."]
     },
     {
      "Id": "quirk",

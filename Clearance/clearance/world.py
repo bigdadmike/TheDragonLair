@@ -9,6 +9,7 @@ Fixes:
 """
 import copy, json, os, re, zlib
 from . import rules, sheet
+from .hand import Hand, says
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEAM = None
@@ -28,6 +29,9 @@ def mates(cls=None):
 
 
 ORDER = ('Str', 'Dex', 'Con', 'Int', 'Wis', 'Cha')
+# 0.4.20 (Gandor 12-28 14:13: 15 in 100 at most): with cards in hand mission 4 left you with a good deal more breath than before (counted), so its people stand a little longer.
+# Mission 6 too, but there even 5 in 100 cost whoever plays any card at once on Master more than Gandor's 2 fights in 100
+TOUGHER = {3: 1.1}
 LEVEL_AT = {3: 2, 5: 3}
 MISSIONS = ('mission01', 'mission02', 'mission03', 'mission04', 'mission05', 'mission06')
 
@@ -48,6 +52,7 @@ FOUND_BY = 5                      # 0.4.10, first setting: a Club's errand misse
 _ORDERS = {}
 _GIFTS = {}
 _ASKS = {}
+_VISITS = {}
 _SHORT = {}
 _AGAIN = {}
 _ABILITY_CARDS = {}
@@ -58,6 +63,10 @@ def ability_cards():
     if not _ABILITY_CARDS:
         _ABILITY_CARDS.update(data('ability_cards_v2'))
     return _ABILITY_CARDS
+
+
+# 0.4.20 (Gandor 12-28 14:13): a fight deals them now, two to a hand (hand.py)
+DEALT = '(In a fight each of you holds two of these, and may play one in place of a blow. The newest come first.)'
 
 
 def ability_card_by_id(cid):
@@ -126,6 +135,14 @@ def asides():
             got[a['Id']] = a
         ASIDE = got
     return ASIDE
+
+
+def visits():
+    """0.4.21: {'V1': ...}: the Wellness visits, built like a side story with one scene. Apart from asides(), because nobody can choose them from the door."""
+    if not _VISITS:
+        for a in data('visits')['Visits']:
+            _VISITS[a['Id']] = dict(a, Scenes={'%s.%s' % (a['Id'], s): sc for s, sc in a['Scenes'].items()})
+    return _VISITS
 
 
 _STILL_NO = ('The answer has not changed.', 'You are heard, and thanked, and not agreed with.', 'It is a good point. It is not the point.')    # Duet's stand-ins
@@ -273,7 +290,7 @@ def many(name, n):
     return '%s %ss%s%s' % ({2: 'two', 3: 'three', 4: 'four'}.get(n, n), head, of, tail)
 
 
-class World(object):
+class World(Hand):
     def __init__(self, seed=1):
         self.seed = seed
         self.dice = rules.Dice(seed)
@@ -330,10 +347,8 @@ class World(object):
                 cur.append(c['id'])
                 new_cards.append(c)
         v['unlocked_cards'] = cur
-        if out is not None and new_cards:
-            out.append('New %s cards unlocked: %s.' % (
-                v['class'],
-                ', '.join('%s (Init %02d%s)' % (c['name'], c['init'], ', LOST' if c['lost'] else '') for c in new_cards)))
+        if out is not None and new_cards and self._is_you(v):            # 0.4.19 (by hand): only your own have a folder to be read in; it was four lines of other people's cards on the way to a mission
+            out.append('New %s cards unlocked: %s. They are in your card folder, at the debrief.' % (v['class'], ', '.join(c['name'] for c in new_cards)))
         return new_cards
 
     def pending_commendation_stars(self, v=None):
@@ -351,6 +366,10 @@ class World(object):
             return []
         return [s for s in range(2, st + 1) if s not in used]
 
+    @staticmethod
+    def _card_of(cid):
+        return ability_card_by_id(cid)
+
     def _expansion_card_entry(self, c, cmd, playable=True, reason='', who_name='', kind=None):
         """Build a World.card_options() entry for a v0.4.17 expansion card (0 RNG)."""
         is_comm = c.get('class') == 'Shared Commendation'
@@ -362,7 +381,7 @@ class World(object):
             'LOST (single use)' if c.get('lost') else 'Repeatable')
         body = 'Top: %s Bottom: %s' % (c['top_text'], c['bottom_text'])
         note = 'SUNNY notes: ' + c['sunny_note']
-        return self._make_card(
+        card = self._make_card(
             cmd,
             '%s (Init %02d%s) - %s' % (c['name'], c['init'], ', LOST' if c.get('lost') else '', c['unlock']),
             code,
@@ -380,6 +399,9 @@ class World(object):
             top_text=c['top_text'],
             bottom_text=c['bottom_text'],
             card_id=c['id'])
+        if self.team:
+            card['here'] = says(c['id'], self.team[0])               # 0.4.20: what it does in a fight of this game, above what it does at the table
+        return card
 
     def deck_cards(self, who=None, include_locked=True):
         """Programmatic access to all expansion class & Shared Commendation cards for who (0 RNG)."""
@@ -394,11 +416,12 @@ class World(object):
         for c in A['class_cards']:
             if c['class'] != v['class']:
                 continue
-            ok = c['id'] in unlocked_cls
+            given = c['id'] in (v.get('swapped_cards') or [])
+            ok = c['id'] in unlocked_cls and not given
             if ok or include_locked:
                 out.append(self._expansion_card_entry(
                     c, 'cards show %s' % c['id'], playable=ok,
-                    reason='' if ok else _card_unlock_reason(c, lv, st), who_name=v['name'], kind='Deck'))
+                    reason='' if ok else 'Given for a Commendation' if given else _card_unlock_reason(c, lv, st), who_name=v['name'], kind='Deck'))
         for c in A['commendation_cards']:
             ok = c['id'] in owned_comm
             if ok or include_locked:
@@ -412,11 +435,20 @@ class World(object):
                     c, 'cards show %s' % c['id'], playable=ok, reason=rsn, who_name=v['name'], kind='Commendation'))
         return out
 
+    def _to_give(self, v):
+        """The class cards that could be given for a Commendation."""
+        return [x for x in v.get('unlocked_cards') or [] if x not in (v.get('swapped_cards') or [])]
+
     def _deck_cards_options(self):
         """Debrief sub-view cards when self.deck_view is 'cards' or 'commend'."""
         me = self.team[0]
         lv, st = me.get('level', 1), me.get('stars', 1)
         owned_comm = set(me.get('commendations') or [])
+        if self.deck_view.startswith('give:'):
+            want = ability_card_by_id(self.deck_view[5:])
+            return [self._expansion_card_entry(ability_card_by_id(x), 'commend give %s' % x, who_name=me['name'], kind='Deck') for x in self._to_give(me)] + [self._make_card(
+                'commend keep', 'Keep all of yours, and look again.', 'COMM-BACK', 'Commendation', 'Keep All of Yours', me['name'], 'Return',
+                '%s stays where it was. Nothing is spent.' % want['name'], 'Keep all of yours, and look at the Commendations again.')]
         if self.deck_view == 'commend':
             pending = self.pending_commendation_stars(me)
             skip_c = self._make_card(
@@ -534,13 +566,14 @@ class World(object):
     # ---- a side story or an odd job
     def aside(self):
         """The side story or odd job you are in, or None."""
-        return asides()[self.scene.split('.')[0]] if self.scene and '.' in self.scene else None
+        k = self.scene.split('.')[0] if self.scene and '.' in self.scene else None
+        return None if k is None else visits()[k] if k in visits() else asides()[k]
 
     def here(self, sid=None):
         """The scene, of the mission or of a side story; {} when there is none of that name."""
         sid = sid or self.scene or ''
         if '.' in sid:
-            s = asides().get(sid.split('.')[0], {'Scenes': {}})['Scenes'].get(sid, {})
+            s = (visits() if sid[:1] == 'V' else asides()).get(sid.split('.')[0], {'Scenes': {}})['Scenes'].get(sid, {})
             if s.get('Again') and 'again-' + sid.split('.')[0] in self.flags:        # 0.4.8: an odd job comes round once more, and has not forgotten you
                 s = dict(s, Choices=[dict(c, **c.get('Again', {})) for c in s['Choices']], **s['Again'])
             return s
@@ -793,6 +826,9 @@ class World(object):
             if self.mi + 1 < len(self.missions):
                 me['club_hush'] = self.mi + 1
                 out.append(A['Hush'])
+                if not me.get('wellness'):                           # 0.4.21, Gandor 12-28 15:46: under five Frowns too, and one visit a mission at most
+                    me['wellness'] = True
+                    out.append(data('visits')['Heard'].format(name=me['name']))
 
     def _open(self):
         """The scene's choices that can be played now."""
@@ -1134,20 +1170,27 @@ class World(object):
                 self.deck_view = 'commend'
                 pend = self.pending_commendation_stars(me)
                 out.append('SUNNY opens the Shared Commendation Deck folder (%d-Star swap ready).' % pend[0])
+                out.append(DEALT)
             elif rest == 'skip':
                 self.deck_view = None
                 out.append('You close the Commendation Deck folder for now.')
-            elif rest.startswith('pick '):
-                cid = rest[5:].strip()
+            elif rest == 'keep':
+                self.deck_view = 'commend'
+                out.append('You keep all of yours, for now.')
+            elif rest.startswith('pick ') and len(self._to_give(me)) > 1:      # 0.4.20 (by hand): it took the newest and best card out of my folder, and never asked
+                self.deck_view = 'give:' + rest[5:].strip()
+                out.append('%s goes into your folder. One of yours comes out of it. Which one?' % ability_card_by_id(rest[5:].strip())['name'])
+            elif rest.startswith(('pick ', 'give ')):
+                cid = self.deck_view[5:] if rest.startswith('give ') else rest[5:].strip()
                 card = ability_card_by_id(cid)
                 pend = self.pending_commendation_stars(me)
                 st_slot = pend[0]
                 self._sync_unlocked_cards(me)
                 me['comm_swapped_stars'].append(st_slot)
                 me['commendations'].append(cid)
-                avail_swap = [x for x in me['unlocked_cards'] if x not in me['swapped_cards']]
+                avail_swap = self._to_give(me)
                 if avail_swap:
-                    out_id = avail_swap[-1]
+                    out_id = rest[5:].strip() if rest.startswith('give ') else avail_swap[-1]
                     me['swapped_cards'].append(out_id)
                     out_card = ability_card_by_id(out_id)
                     replaced = out_card['name'] if out_card else out_id
@@ -1155,8 +1198,9 @@ class World(object):
                     replaced = 'a base deck slot'
                 self.deck_view = None
                 out += [
-                    '%s swaps %s for Commendation card %s (%d Stars, Init %02d%s).' % (
+                    '%s swaps the card %s for the Commendation card %s (%d Stars, Init %02d%s).' % (
                         me['name'], replaced, card['name'], card['star'], card['init'], ', LOST' if card['lost'] else ''),
+                    'In a fight here: %s' % says(cid, me),
                     'Top: %s' % card['top_text'],
                     'Bottom: %s' % card['bottom_text'],
                     'SUNNY notes: %s' % card['sunny_note'],
@@ -1168,6 +1212,7 @@ class World(object):
                 com_u = len(me.get('commendations') or [])
                 out.append('You open your %s card folder (%d/10 expansion class cards unlocked, %d %s swapped in).' % (
                     me['class'], len(self.unlocked_deck(me)), com_u, 'Commendation' if com_u == 1 else 'Commendations'))
+                out.append(DEALT)
             elif rest == 'close':
                 self.deck_view = None
                 out.append('You put the card folder back on the table.')
@@ -1179,6 +1224,7 @@ class World(object):
                     out += [
                         '%s (%s, Init %02d%s):' % (
                             card['name'], card['unlock'], card['init'], ', LOST' if card['lost'] else ''),
+                        'In a fight here: %s' % says(cid, me),
                         'Top: %s' % card['top_text'],
                         'Bottom: %s' % card['bottom_text'],
                         'SUNNY notes: %s' % card['sunny_note'],
@@ -1347,6 +1393,7 @@ class World(object):
         need = REPORT_ON - (REPORT_CAUSE if R['cause'] else 0)
         if A.get('Skills') and self._check(A['Skills'], rules.DC_BY_ZONE['Damp'], out, me)[0]:
             need += REPORT_ANSWER
+            out.append('It helps. A hand goes up on %d or more now, and not on %d.' % (need, need - REPORT_ANSWER))      # 0.4.21 (played): SUCCESS, and then two hands, and nothing said what the answer had been good for
         end = self._vote(by, me, need, out)
         out.append(D[{'sticks': 'Sticks', 'tie': 'Tie', 'not': 'Not'}[end]])
         if end == 'sticks':
@@ -1474,7 +1521,8 @@ class World(object):
         self._settle()
         self.done, self.flags, self.scene = set(), set(), None
         self.favour, self.opinion, self.mine, self.deck_view = None, False, False, None
-        ups = []
+        ups, shredded = [], 0
+        called = [v['name'] for v in self.team if v.get('wellness')]
         new_lv = LEVEL_AT.get(self.mi)
         for v in self.team:
             if new_lv and v['level'] < new_lv:
@@ -1488,12 +1536,42 @@ class World(object):
             v['hp'], v['down'], v['quirk_uses'], v['spares_used'] = v['max_hp'], False, 0, 0
             v['temp_hp'] = 0
             v['feat_used'] = []
+            shredded += len(v.get('cards_down') or [])
+            v['cards_down'] = []
             v['wellness'] = False
             v['causes'] = []
         out = ['', 'MISSION %d: %s' % (self.mi + 1, self.mission['Title'].upper()),
-               'A night in the bunks. Everyone is mended, as far as mending goes.'] + ups
+               'A night in the bunks. Everyone is mended, as far as mending goes.' + (
+                   ' Then a tea break, and a new copy of %s.' % ('the card that was shredded' if shredded == 1 else 'every card that was shredded') if shredded else '')] + ups       # 0.4.21, in Shakespeare's words of 12-28
         out[2:3] = out[2:3] + self._echoes()
         out += self.deal_order()
+        return out + (self._visit(called) or self.goto('s1'))
+
+    # ---- 0.4.21: the Wellness visit that was scheduled (Gandor's core rules, 5: "brought into the next mission")
+    def _visit(self, called):
+        """called: whoever was told that a visit is scheduled. Yours is a page of its own; a teammate's is a line. [] when the mission just begins."""
+        X, me = data('visits'), self.team[0]
+        if me['name'] in called and not me.get('retired'):
+            nxt = next((k for k in visits() if k not in self.ever), None)
+            if nxt:
+                self.ever.add(nxt)
+                return ['', visits()[nxt]['Title'].upper()] + self.goto(nxt + '.s1')
+            return [X['LooksIn'][self.mi % len(X['LooksIn'])]] + self.goto('s1')
+        mates = [v['name'] for v in self.team[1:] if v['name'] in called and not v.get('retired')]
+        return [X['Mates'][self.mi % len(X['Mates'])].format(name=mates[0])] + self.goto('s1') if mates else []
+
+    def _visit_end(self, cid, ok, who, d):
+        """What a visit leaves behind, and then the mission."""
+        X, out = data('visits'), []
+        self.ever.add('%s:%s' % (self.aside()['Id'], cid if ok else 'missed'))
+        if ok and d.get('frown_less') and who['frowns']:
+            who['frowns'] -= 1
+            out.append(X['Less'].format(name=who['name'], n=who['frowns']))
+        if ok and d.get('smile_me'):
+            out += self._award_smile(who, d['smile_me'], X['Why'])
+        if not ok and d.get('book_again') and self.mi + 1 < len(self.missions):      # Gandor 12-28 15:46: whatever your Frowns are then
+            who['wellness'] = True
+            out.append(X['Again'])
         return out + self.goto('s1')
 
     def _echoes(self):
@@ -1534,7 +1612,7 @@ class World(object):
         sc = self.here(sid)
         self.scene, self.mine = sid, False
         self.flags.add('been-' + sid)
-        out = ['', sc['Title'].upper()] + sc['Text'] + [t for f, t in sc.get('TextIf', {}).items() if f in self.flags]      # TextIf: a line for whoever did a thing earlier this mission
+        out = ['', sc['Title'].upper()] + sc['Text'] + [t for f, t in sc.get('TextIf', {}).items() if f in self.flags or f in self.ever]      # TextIf: a line for whoever did a thing earlier this mission
         out += self._eyes(sid)
         # Caterer L1 Second Helpings / Tea Ring between scenes
         for cat in self.up():
@@ -1622,24 +1700,24 @@ class World(object):
     def up(self):
         return [v for v in self.team if not v['down'] and not v['retired']]
 
-    def _skill_adv(self, v, sk, in_round=False):
+    def _two_why(self, v, sk, in_round=False):
+        """What gives them two dice for this skill, here, or ''. 0.4.19 (by hand): the card said "the better of two dice" and never whose doing it was."""
         G = self._gift_on(v, sk, in_round)
-        adv = 1 if G and G['Kind'] == 'two' else 0
         sc_txt = (self.here().get('Title', '') + ' ' + ' '.join(self.here().get('Text', []))).lower()
         if v['class'] == 'Lift Attendant' and re.search(r'\b(lifts?|stair\w*|doors?)\b', sc_txt):
-            adv = 1
+            return 'a Lift Attendant, near a lift, a stair or a door'
         if v['class'] == 'Courier' and re.search(r'\bforms?\b', sc_txt) and sk in ('Etiquette', 'Athletics', 'Stealth'):
-            adv = 1
+            return 'a Courier, with a form about'
         if v['class'] == 'Morale Officer' and sk in ('Persuasion', 'Etiquette', 'Performance'):
-            adv = 1
+            return 'a Morale Officer'
         q = v.get('quirk')
-        if q == 'Lift Sense' and re.search(r'\b(lifts?|stair\w*|chutes?)\b', sc_txt):
-            adv = 1
-        elif q == 'Echo' and sk in ('Deception', 'Performance', 'Persuasion'):
-            adv = 1
-        elif q == 'Too Calm' and sk in ('Etiquette', 'Queueing', 'Stealth'):
-            adv = 1
-        return adv
+        if (q == 'Lift Sense' and re.search(r'\b(lifts?|stair\w*|chutes?)\b', sc_txt) or q == 'Echo' and sk in ('Deception', 'Performance', 'Persuasion')
+                or q == 'Too Calm' and sk in ('Etiquette', 'Queueing', 'Stealth')):
+            return q
+        return "your Club's gift" if G and G['Kind'] == 'two' else ''
+
+    def _skill_adv(self, v, sk, in_round=False):
+        return 1 if self._two_why(v, sk, in_round) else 0
 
     @staticmethod
     def _sure(v, sk):
@@ -1811,6 +1889,8 @@ class World(object):
                     self.flags.add(d[k])
             if d.get('smile_pass'):                             # 0.4.11: the right form settles an odd job too
                 out += self._smile_all(d['smile_pass'], self.aside()['Title'])
+            if d.get('end_visit'):
+                return out + self._visit_end(cid, True, self.team[0], d)
             if d.get('end_job'):
                 self.ever -= {x for x in self.ever if x.startswith(self.aside()['Id'] + ':')}
                 self.ever.add('%s:%s' % (self.aside()['Id'], cid))
@@ -1823,7 +1903,7 @@ class World(object):
 
         if d.get('check'):
             tries = self._tries(ch)
-            if not ch.get('Once') and tries + 1 != ch.get('Tries') and not any(d.get(k) for k in ('go', 'end_job', 'fail_frown', 'frown_fail')):
+            if not ch.get('Once') and tries + 1 != ch.get('Tries') and not any(d.get(k) for k in ('go', 'end_job', 'end_visit', 'fail_frown', 'frown_fail')):
                 self.smiles = None                              # this card may simply be tried again, so nobody sells you a second try for a Smile
             hand = self.mine and self._others(ch)
             brave = hand and self._brave(ch)
@@ -1869,6 +1949,8 @@ class World(object):
                 out += self._smile_all(d['smile_pass'], self.aside()['Title'])
             if not ok and d.get('frown_fail'):
                 out += rules.frown(who, d['frown_fail'], self.style, self.aside()['Title'])
+            if d.get('end_visit'):
+                return out + self._visit_end(cid, ok, who, d)
             if d.get('end_job'):
                 self.ever -= {x for x in self.ever if x.startswith(self.aside()['Id'] + ':')}      # an old job done again: the last time is the one that is told
                 self.ever.add('%s:%s' % (self.aside()['Id'], cid if ok else 'missed'))
@@ -1929,6 +2011,8 @@ class World(object):
         for f, line in (ch.get('SayIf') or {}).items():
             if f in self.flags:
                 out.append(line)
+        if d.get('end_visit'):
+            return out + self._visit_end(ch['Id'], True, me, d)
         if d.get('go'):
             out += self.goto(d['go'])
         return out
@@ -1950,6 +2034,8 @@ class World(object):
             'round': 1, 'turn': 0, 'F': F, 'acted': set(),
             'spares_before': sum(v.get('spares_used', 0) for v in self.team),
         }
+        for f in self.fight['foes']:                                 # 0.4.20
+            f['hp'] = f['max'] = int(round(f['max'] * TOUGHER.get(self.mi, 1)))
         said = []
         for x in F['Foes']:                                          # 0.4.15 (by hand): three stewards were three times the same nine words
             these = [f for f, y in zip(self.fight['foes'], F['Foes']) if y['name'] == x['name']]
@@ -1961,6 +2047,10 @@ class World(object):
         out = ['A FIGHT: %s. Each of you acts in turn; then they do.' % ', '.join(t for _, t in said)]
         for v in self.team:
             v['down'] = False
+        self._deal_hands()
+        if 'dealt' not in self.ever and any(self.fight['hands'].values()):
+            self.ever.add('dealt')
+            out.append('Each of you has two cards in hand. In a fight you may each play one of them, in place of a blow, and then it is shredded. There is a new copy after the tea break, before the next mission.')
         if F.get('WetFloor'):
             out.append(data('class_cards')['Wet']['Start'])
         return out
@@ -2007,11 +2097,13 @@ class World(object):
         h = self._hero()
         if h is None:
             return [(_foes_move_label(f['foes']), 'fight foes')]
+        if f.get('ask'):                                            # 0.4.20: a card has been chosen, and asks at whom
+            return [(c['label'], c['cmd']) for c in self._hand_cards()]
         o = []
         for i, foe in enumerate(f['foes']):
             if not foe['down']:
-                ab, _ = sheet.attack_bonus(h)
-                pct = _odds(foe['ac'] - ab, f.get('hazard') == i)
+                ab, _, ac, adv = self._to_hit(h, foe)
+                pct = _odds(ac - ab, adv)
                 o.append(('%s: hit %s with %s (%d%%; %d of %d left)' % (h['name'], foe['name'], h['weapon']['name'], pct, foe['hp'], foe['max']), 'fight hit %d' % i))
         talk = self._talker()
         if talk:
@@ -2049,6 +2141,9 @@ class World(object):
             elif q == 'Small Fire':
                 o.append(('%s: Small Fire (startle a foe with a candle-flame distraction)' % h['name'], 'fight quirk'))
         o += [(c['label'], c['cmd']) for c in self._class_cards()]
+        own = ('offswitch', 'peptalk', 'haveyoutried', 'hotplate', 'doors', 'quirk', 'clipboard', 'sealed')
+        at = next((k for k, x in enumerate(o) if x[1].split()[1] in own), len(o))      # as on the desk: _fight_card_options
+        o[at:at] = [(c['label'], c['cmd']) for c in self._hand_cards() if c['playable']]
         if f['F'].get('Run'):
             o.append(('Everyone: run for the stairs', 'fight run'))
         return o + [(c['label'], c['cmd']) for c in self._yours()]
@@ -2070,6 +2165,20 @@ class World(object):
         if verb == 'foes':
             return out + self._foes_turn()
         h = self._hero()
+        if verb == 'deck':                                          # 0.4.20: one of the two in hand. Asking at whom takes no turn
+            if h is None:
+                return ['That card is not in the hand just now.']
+            said, played = self._play_card(h, arg)
+            if not played:
+                return said
+            f['acted'].add(next(i for i, v in enumerate(self.team) if v is h))
+            out += said
+            if all(x['down'] for x in f['foes']):
+                return out + self._fight_end()
+            if self._hero() is None:
+                out += self._foes_turn()
+            return out
+        f.pop('ask', None)
         if verb in ('clipboard', 'sealed') and 'fight ' + verb not in [c['cmd'] for c in self._class_cards()]:
             return ['That card is not in your hand.']
         if verb == 'sealed':                                        # it takes no turn
@@ -2090,64 +2199,7 @@ class World(object):
         f['acted'].add(next(i for i, v in enumerate(self.team) if v is h))
 
         if verb == 'hit':
-            foe = f['foes'][int(arg)]
-            ab, dm = sheet.attack_bonus(h)
-            adv = 1 if f.get('hazard') == int(arg) else 0           # 0.4.12: the Steward's yellow cone
-            if F.get('Wool') and not f.get('wool'):
-                f['wool'] = True
-                adv = 1
-                out.append('Granny Pruitt throws a ball of wool, for luck. (Advantage.)')
-            r = rules.check(self.dice, ab, foe['ac'], adv=adv, what='%s attacks' % h['name'], yours=True)
-            if not r['ok'] and h.get('quirk') == 'Lucky' and h.get('quirk_uses', 0) == 0:
-                _, ql = rules.quirk_use(h, self.dice)
-                out += ['[ROLL] %s at %s: d20 %s %+d = %d vs AC %d. MISS.' % (h['name'], foe['name'], rules.said(r), ab, r['total'], foe['ac'])] + ql
-                r = rules.check(self.dice, ab, foe['ac'], adv=adv, what='%s attacks, the Lucky roll' % h['name'], yours=True)
-            out.append('[ROLL] %s at %s: d20 %s %+d = %d vs AC %d. %s.' % (
-                h['name'], foe['name'], rules.said(r), ab, r['total'], foe['ac'], 'HIT' if r['ok'] else 'MISS'))
-            if r['ok']:
-                n, s = h['weapon']['dmg']
-                is_const = any(k in foe['name'].lower() for k in ('unit', 'press', 'arm'))
-                dmg = rules.roll_dmg(self.dice, (n, s, dm), 'damage') + (2 if (h['class'] == 'Hygienist' and is_const) else 0)
-                if r['d20'] == 20:
-                    dmg += rules.roll_dmg(self.dice, (n, s, 0), 'critical')
-                foe['hp'] = max(0, foe['hp'] - max(1, dmg))
-                out.append('%s %d damage. %s' % (
-                    self._blow('Best' if r['d20'] == 20 else 'Machine' if h['class'] == 'Hygienist' and is_const else 'Hit', h['name'], foe['name'], h['weapon']['name']), max(1, dmg),
-                    self._falls(F, foe['name']) if foe['hp'] == 0 else '%s has %d left.' % (_cap(foe['name']), foe['hp'])))
-                if foe['hp'] == 0:
-                    foe['down'] = True
-                    h['sat'] = h.get('sat', 0) + 1
-                    if F.get('BodyStops') and foe.get('body'):
-                        for x in f['foes']:
-                            if not x['down']:
-                                x['down'] = True
-                                out.append(' %s goes still.' % _cap(x['name']))
-                    # Hygienist L2 Mop Up: cleave attack once/turn when dropping a foe!
-                    if h['class'] == 'Hygienist' and h['level'] >= 2:
-                        nxt_foe = next((x for x in f['foes'] if not x['down']), None)
-                        if nxt_foe:
-                            r2 = rules.check(self.dice, ab, nxt_foe['ac'], what='%s, Mop Up' % h['name'], yours=True)
-                            out.append('[ROLL] %s Mop Up at %s: d20 %d %+d = %d vs AC %d. %s.' % (
-                                h['name'], nxt_foe['name'], r2['d20'], ab, r2['total'], nxt_foe['ac'], 'HIT' if r2['ok'] else 'MISS'))
-                            if not r2['ok']:
-                                out.append(self._blow('MopUpNot', h['name'], nxt_foe['name'], h['weapon']['name']))
-                            if r2['ok']:
-                                is_const2 = any(k in nxt_foe['name'].lower() for k in ('unit', 'press', 'arm'))
-                                d2 = max(1, rules.roll_dmg(self.dice, (n, s, dm), 'Mop Up') + (2 if is_const2 else 0) + (rules.roll_dmg(self.dice, (n, s, 0), 'critical') if r2['d20'] == 20 else 0))      # 0.4.9 (by hand): a 20 is a 20 here too
-                                nxt_foe['hp'] = max(0, nxt_foe['hp'] - d2)
-                                out.append('%s %d Mop Up damage. %s' % (                       # 0.4.16 (by hand): it was a number
-                                    self._blow('MopUp', h['name'], nxt_foe['name'], h['weapon']['name']), d2,
-                                    self._falls(F, nxt_foe['name']) if nxt_foe['hp'] == 0 else '%s has %d left.' % (_cap(nxt_foe['name']), nxt_foe['hp'])))
-                                if nxt_foe['hp'] == 0:
-                                    nxt_foe['down'] = True
-                                    h['sat'] = h.get('sat', 0) + 1
-                                    if F.get('BodyStops') and nxt_foe.get('body'):
-                                        for x in f['foes']:
-                                            if not x['down']:
-                                                x['down'] = True
-                                                out.append(' %s goes still.' % _cap(x['name']))
-            else:
-                out.append(self._blow('Miss', h['name'], foe['name'], h['weapon']['name']))
+            self._strike(h, f['foes'][int(arg)], out)
         elif verb == 'peptalk':
             cha_m = max(1, rules.mod(h['scores']['Cha']))
             used_p = sum(1 for k in h.get('feat_used', []) if k.startswith('pep_'))
@@ -2155,7 +2207,8 @@ class World(object):
                 self._use_feat(h, 'pep_%d' % (used_p + 1))
                 tgt = min(self.up(), key=lambda x: x['hp'])
                 thp = max(1, self.dice.d(6, 'Pep Talk') + rules.mod(h['scores']['Cha']))
-                tgt['temp_hp'] = max(tgt.get('temp_hp', 0), thp)
+                if thp > tgt.get('temp_hp', 0):
+                    tgt['temp_hp'], tgt['temp_from'] = thp, 'the Pep Talk'
                 who_tgt = 'themselves' if tgt is h else tgt['name']
                 out.append('%s gives %s a Pep Talk (+%d temp HP). %s' % (h['name'], who_tgt, thp, self._blow('PepTalk', h['name'], '').strip()))
         elif verb == 'talk':
@@ -2396,6 +2449,7 @@ class World(object):
             if not up:
                 break
             v = up[self.dice.d(len(up), 'who it picks') - 1]
+            v = next((x for x in up if x['name'] == foe.get('mine')), v)      # 0.4.20: a card has its eye
             # Safety Steward L2 Stand Clear: intercept hit aimed at low-HP ally once/round
             if stewards_l2 and not stand_clear_used and v['class'] != 'Safety Steward' and v['hp'] <= v['max_hp'] // 2:
                 st = stewards_l2[0]
@@ -2407,6 +2461,9 @@ class World(object):
             adv_foe = 0
             if stewards and v['class'] != 'Safety Steward':
                 adv_foe = -1
+                if not f.get('vest'):                               # 0.4.21 (by hand): "d20 9 (of 16 and 9)", all fight long, and nothing said why
+                    f['vest'] = True
+                    out.append('%s is all vest and tape, and it is hard to look at anybody else. (Two dice for a blow at the others, and the worse one.)' % stewards[0]['name'])
             elif archivists_l3 and not footnote_used:
                 footnote_used = True
                 adv_foe = -1
@@ -2414,12 +2471,22 @@ class World(object):
 
             if f.get('signed') == self.team.index(v):               # 0.4.12: the Courier's sealed item, and it does not add to the vest
                 adv_foe = -1
+            if foe.get('worse') or foe.get('clip') and foe['clip'] != v['name']:      # 0.4.20: a card, and that does not add to it either
+                adv_foe = -1
             if v is slipped:                                        # and one thing for and one against is one die
                 adv_foe += 1
-            ac_eff = v['ac'] + v.pop('dodge_ac', 0)
-            r = rules.check(self.dice, foe['hit'], ac_eff, adv=adv_foe, what='%s attacks' % foe['name'])
+            ac_eff = v['ac'] + v.pop('dodge_ac', 0) + sum(f.get('guard', {}).get(v['name'], (0, 0)))
+            hit = foe['hit'] - foe.get('off', 0)
+            r = rules.check(self.dice, hit, ac_eff, adv=adv_foe, what='%s attacks' % foe['name'])
             out.append('[ROLL] %s at %s: d20 %s %+d = %d vs AC %d. %s.' % (
-                foe['name'], v['name'], rules.said(r), foe['hit'], r['total'], ac_eff, 'HIT' if r['ok'] else 'MISS'))
+                foe['name'], v['name'], rules.said(r), hit, r['total'], ac_eff, 'HIT' if r['ok'] else 'MISS'))
+            if r['ok'] and f.get('shield'):
+                S = f.pop('shield')
+                n = max(1, rules.roll_dmg(self.dice, tuple(S['temp']), S['by']))
+                if n > v.get('temp_hp', 0):
+                    v['temp_hp'], v['temp_from'] = n, S['by']
+                out.append('%s: it does not count. %s takes nothing, and has %d hit points on top.' % (S['by'], v['name'], n))
+                continue
             if not r['ok'] and v['class'] == 'Courier' and v['level'] >= 3:
                 v['dodge_ac'] = 1
                 out.append(' Return to Sender: %s is not at this address, and will be harder to find next time.' % v['name'])
@@ -2434,7 +2501,7 @@ class World(object):
                     dmg -= absorb
                 v['hp'] = max(0, v['hp'] - dmg)
                 out.append(' ' + _cap(self._turn_of(F, 'Hit').format(foe=foe['name'], who=v['name'])) + ' %d damage%s; %s has %d.' % (
-                    full, '' if full == dmg else ', and the Pep Talk takes %s' % ('it all' if not dmg else '%d of it' % (full - dmg)), v['name'], v['hp']))      # 0.4.12 (by hand): it said 0 damage
+                    full, '' if full == dmg else ', and %s takes %s' % (v.get('temp_from') or 'the Pep Talk', 'it all' if not dmg else '%d of it' % (full - dmg)), v['name'], v['hp']))      # 0.4.12 (by hand): it said 0 damage
                 if v['hp'] == 0:
                     if F.get('Hold'):
                         # Caterer L3 Comfort Food cancels one 'held' condition per mission!
@@ -2451,6 +2518,12 @@ class World(object):
                         v['down'] = True
                         out.append(' %s is out of the fight.' % v['name'])
 
+        for foe in f['foes']:                                       # 0.4.20: what the cards left on them is over
+            for k in ('worse', 'off', 'easy', 'mine', 'clip'):
+                foe.pop(k, None)
+        f['guard'] = {k: [0, g[1]] for k, g in f.get('guard', {}).items() if g[1]}
+        f.pop('every', None)
+        f.pop('shield', None)
         f['round'] += 1
         f['acted'] = set()
         if not self.up():
@@ -2466,6 +2539,7 @@ class World(object):
         was_you = not self.team[0].get('retired')
         for v in self.team:
             v['temp_hp'] = 0
+            v.pop('temp_from', None)
             v.pop('dodge_ac', 0)
             if v['down'] and v.pop('held', False):
                 v['hp'], v['down'] = max(1, v['hp']), False
@@ -2635,7 +2709,7 @@ class World(object):
         base_text = ch['Text'].strip()
         short_title = self._short(base_text)
         label = ch['Text']
-        who = 'Team'
+        who = self.lead()['name'] if self.team and d.get('end_visit') else 'Team'
         kind = 'Choice'
         badge = 'Proceed'
         detail = 'No roll. You simply do it.'
@@ -2650,7 +2724,7 @@ class World(object):
             kind = 'Check'
             who = actor['name']
             badge = '%s DC %d' % (_SHORT_SKILL.get(sk, sk), k['dc'])
-            adv_tag = ', the better of two dice' if adv > 0 else ''
+            adv_tag = ', the better of two dice: %s' % self._two_why(actor, sk) if adv > 0 else ''
             sure = self._sure(actor, sk) if not d.get('then') else ''
             detail = '%s succeeds without a roll: %s, %s.' % (actor['name'], sure, sk) if sure else '%s rolls d20 %+d vs DC %d (%s, ~%d%%%s).' % (actor['name'], bonus, k['dc'], sk, pct, adv_tag)
             detail += '' if sure else self._gift_said([(actor, sk)])
@@ -2697,7 +2771,9 @@ class World(object):
         code = 'FORM %s-%02d' % (self.aside()['Id'] if self.aside() else 'M%d' % (self.mi + 1), idx)
         if ch.get('Secret'):
             code = ('CLUB M%d' if ch.get('Club') else 'SLIP M%d') % (self.mi + 1)
-        if d.get('smile_pass') or d.get('frown_fail'):
+        if d.get('end_visit'):
+            detail += ' One Frown less if it goes well, %s if not.' % self._fr(d['frown_fail']) if d.get('frown_less') else ' One Smile if it goes well.%s' % (' If not, there is a visit before the next mission too.' if self.mi + 1 < len(self.missions) else ' A miss costs nothing.') if d.get('smile_me') else ' It costs nothing, and it gives nothing.'
+        elif d.get('smile_pass') or d.get('frown_fail'):
             detail += ' +%d Smile each if it goes well, %s for %s if not.' % (d.get('smile_pass', 0), self._fr(d.get('frown_fail', 0)), who)
         elif self.aside() and d.get('check'):                      # 0.4.11: the first roll of a story or a job changed nothing, and no card said what the second was for
             R = self.here(d.get('go')).get('Reward')
@@ -2837,6 +2913,8 @@ class World(object):
                 'All standing Volunteers have acted this round; resolve enemy actions and hazards.',
                 lbl, playable=True)]
 
+        if f.get('ask'):
+            return self._hand_cards()
         playable_cards = []
         dimmed_cards = []
         ab, dm = sheet.attack_bonus(h)
@@ -2844,7 +2922,8 @@ class World(object):
         has_construct = any(any(k in x['name'].lower() for k in ('unit', 'press', 'arm')) and not x['down'] for x in f['foes'])
 
         for i, foe in enumerate(f['foes']):
-            pct = _odds(foe['ac'] - ab, f.get('hazard') == i)
+            ab, _, ac, adv = self._to_hit(h, foe)
+            pct, why = _odds(ac - ab, adv), self._hit_why(foe)
             is_const = any(k in foe['name'].lower() for k in ('unit', 'press', 'arm'))
             plus = dm + (2 if (h['class'] == 'Hygienist' and is_const) else 0)
             dmg_str = '%dd%d%s' % (wn, ws, ('%+d' % plus) if plus else '')
@@ -2855,7 +2934,7 @@ class World(object):
             if len(title) > 42:
                 title = title[:39].rsplit(' ', 1)[0] + '...'
             detail = '%s attacks %s (%s): d20 %+d vs AC %d (%d%%%s, %s dmg; HP %d/%d).' % (
-                h['name'], foe['name'], h['weapon']['name'], ab, foe['ac'], pct, ', the better of two dice' if f.get('hazard') == i else '', dmg_str, foe['hp'], foe['max'])
+                h['name'], foe['name'], h['weapon']['name'], ab, ac, pct, ', the better of two dice: %s' % why if adv and why else ', with %s' % why if why else '', dmg_str, foe['hp'], foe['max'])
             if not foe['down']:
                 playable_cards.append(self._make_card(
                     'fight hit %d' % i, lbl, 'ACT-HIT-%d' % (i + 1), 'Attack',
@@ -2870,7 +2949,7 @@ class World(object):
         if talk:
             v, sk, dc, adv, _ = talk
             bonus = self._bonus(v, sk)
-            pct = '~%d%%%s' % (_odds(dc - bonus, adv), ', the better of two dice' if adv else '')
+            pct = '~%d%%%s' % (_odds(dc - bonus, adv), ', the better of two dice: %s' % (self._two_why(v, sk) or 'a Technician') if adv else '')
             lbl = '%s: talk them down (%s DC %d, one try a round)' % (v['name'], sk, dc)
             playable_cards.append(self._make_card(
                 'fight talk', lbl, 'ACT-TALK', 'Talk',
@@ -2890,7 +2969,7 @@ class World(object):
             if by:
                 v, sk, dc, adv, _ = by
                 bonus = self._bonus(v, sk)
-                pct = '~%d%%%s' % (_odds(dc - bonus, adv), ', the better of two dice' if adv else '')
+                pct = '~%d%%%s' % (_odds(dc - bonus, adv), ', the better of two dice: %s' % (self._two_why(v, sk) or 'a Technician') if adv else '')
                 lbl = '%s: %s (%s DC %d, one try a round)' % (v['name'], A['Text'], sk, dc)
                 playable_cards.append(self._make_card(
                     'fight act %d' % i, lbl, 'ACT-OBJ-%d' % (i + 1), 'Action',
@@ -3000,6 +3079,10 @@ class World(object):
                     q, h['name'], 'Quirk', det_q, lbl_q, playable=False, reason=why))
 
         playable_cards += self._class_cards()
+        deck = self._hand_cards()                                  # the two in hand come right after the blows and the talking, so that they are on the first page of the tray
+        at = next((k for k, c in enumerate(playable_cards) if c['form_code'].startswith(('FEAT', 'QUIRK'))), len(playable_cards))
+        playable_cards[at:at] = [c for c in deck if c['playable']]
+        dimmed_cards = [c for c in deck if not c['playable']] + dimmed_cards
         if f['F'].get('Run'):
             lbl_r = 'Everyone: run for the stairs'
             playable_cards.append(self._make_card(
@@ -3026,7 +3109,7 @@ class World(object):
         if s == 'style':
             notes = {
                 'story': 'Foes step down 1 rank; downed Volunteers stand back up at 1 HP without burning a Spare.',
-                'thick': 'Standard Gladhaven rules: 5 Spares, Gap rolls on reprint, and full enemy ranks.',
+                'thick': 'Standard Cheerwell rules: 5 Spares, Gap rolls on reprint, and full enemy ranks.',
                 'master': 'Foes hit harder (+1 hit, +10% HP) and every Frown incident adds +1 extra Frown.',
             }
             titles = {'story': 'Story-Heavy Pace', 'thick': 'In the Thick of It', 'master': 'Master Clearance'}
@@ -3215,7 +3298,7 @@ class World(object):
                     'commend', lbl_cm, 'COMM-DECK', 'Commendation',
                     'Commendation Deck Swap', me['name'], '%d Eligible' % elig_n,
                     'Open the Shared Commendation Deck (%d-Star grade or lower). Swap 1 slot in your deck for a Commendation card.' % st_p,
-                    'Your new Star grade entitles you to swap 1 card for a Shared Commendation card.'))
+                    'Your new Star grade lets you swap 1 card for a Commendation card. They are for the table game: no fight in here deals them yet.'))
             cls_u = len(self.unlocked_deck(me))
             com_u = len(me.get('commendations') or [])
             com_w = 'Commendation' if com_u == 1 else 'Commendations'
@@ -3228,9 +3311,9 @@ class World(object):
                 'Browse all 10 %s expansion cards (Init, Top/Bottom, LOST) and 16 Shared Commendation cards.' % me['class'])
             cards_card = self._make_card(
                 'cards', lbl_dk, 'DECK-V2', 'Deck',
-                'Unlocked Pool (%d/10)' % cls_u, me['name'], 'Lv %d · %d %s' % (me['level'], me['stars'], 'Star' if me['stars'] == 1 else 'Stars'),
+                'Your Card Folder (%d/10)' % cls_u, me['name'], 'Lv %d · %d %s' % (me['level'], me['stars'], 'Star' if me['stars'] == 1 else 'Stars'),
                 det_dk,
-                'Inspect your unlocked class pool, upcoming unlocks, and Commendation Deck entries.')
+                'Read what you have and what comes next. These cards are for the table game: no fight in here deals them yet.')
             for A in self.offers():
                 st = A['Id'][0] == 'S'
                 zone = next(iter(A['Scenes'].values()))['Zone']
@@ -3246,8 +3329,8 @@ class World(object):
                 lbl_n = 'Next: Mission %d, %s.' % (self.mi + 2, nxt['Title'])
                 playable.append(self._make_card(
                     'next', lbl_n, 'NEXT-M%d' % (self.mi + 2), 'Debrief',
-                    'Mission %d: %s' % (self.mi + 2, nxt['Title']), 'All Volunteers', 'Rest + Deploy',
-                    'Rests in the bunks (restoring HP and per-mission features) and deploys to Mission %d.' % (self.mi + 2),
+                    'Mission %d: %s' % (self.mi + 2, nxt['Title']), 'All Volunteers', 'Tea Break + Deploy',
+                    'A night in the bunks and a tea break: hit points, class gifts and shredded cards come back. Then Mission %d.' % (self.mi + 2),
                     lbl_n))
                 lbl_e = 'Go home. (Stop here for today.)'
                 playable.append(self._make_card(
@@ -3303,7 +3386,7 @@ class World(object):
         w.heard = {str(k): int(v) for k, v in (j.get('heard') or {}).items()}       # before 0.4.14 nobody counted
         w.mine = bool(j.get('mine'))                            # before 0.4.13 nobody put a hand up
         dv = j.get('deck_view')
-        w.deck_view = dv if dv in ('cards', 'commend') and w.screen == 'debrief' else None
+        w.deck_view = dv if (dv in ('cards', 'commend') or isinstance(dv, str) and ability_card_by_id(dv[5:]) and dv.startswith('give:')) and w.screen == 'debrief' else None
         w._settle()
         if w.scene:
             w.flags.add('been-' + w.scene)
@@ -3314,6 +3397,8 @@ class World(object):
             f_copy = copy.deepcopy(j['fight'])
             f_copy['acted'] = set(f_copy['acted'])
             w.fight = f_copy
+            if 'hands' not in f_copy:                           # before 0.4.20 nobody held a card
+                w._deal_hands()
         return w
 
     def save(self, path):

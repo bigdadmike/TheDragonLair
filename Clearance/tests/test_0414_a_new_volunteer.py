@@ -1,4 +1,4 @@
-"""0.4.14 (by hand): after the last page of a campaign, "New game" put the new Volunteer under GLADHAVEN CAMPAIGN COMPLETE, with a line about the last one's file."""
+"""0.4.14 (by hand): after the last page of a campaign, "New game" put the new Volunteer under CHEERWELL CAMPAIGN COMPLETE, with a line about the last one's file."""
 import os
 import sys
 import unittest
@@ -10,7 +10,7 @@ from test_045_pages import Base, setUpModule  # noqa: F401,E402
 class ANewVolunteer(Base):
     def test_the_desk_is_a_clean_desk(self):
         v = self.titled()
-        for home in ('Gladhaven campaign complete', 'Home for today'):
+        for home in ('Cheerwell campaign complete', 'Home for today'):
             v.first_screen(home, ["Barnaby Loach's file is kept. Continue opens it at the same debrief."])
             self.assertIn('Barnaby', v.note)
             v.title_new()

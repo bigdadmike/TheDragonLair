@@ -20,9 +20,10 @@ HELP = (
         'Read what happened, at the left. Choose a card in the tray: a click, the arrows, or its number.',
         'The large card tells you who does it, what is rolled and what it costs. PLAY CARD, or Enter, plays it.',
         'A dimmed card cannot be played now, and says why.',
+        'In a fight everybody holds two cards from their folder, and may play one of them in place of a blow.',
         'Between two missions a side story and an odd job are pinned by the door. You may take them or leave them.')),
     ('What the team carries', (
-        'Stars, 1 to %d: how much Gladhaven trusts you.' % rules.STAR_MAX,
+        'Stars, 1 to %d: how much Cheerwell trusts you.' % rules.STAR_MAX,
         'Smiles: SUNNY is pleased. One rolls a failed die again, two take a Frown away, and %d buy a Review, for a star.' % rules.REVIEW_SMILES,
         'Frowns: SUNNY noticed. At %d a visit is planned, and at %d you lose a star.' % (rules.FROWN_WELLNESS, rules.FROWN_MAX),
         'Spares, %d to begin with: at 0 hit points the next copy of you steps out of the tube. When they are gone, you retire.' % rules.SPARES,
@@ -125,7 +126,7 @@ class Front(object):
 
     def title_new(self):
         self.page, self.files_out = '', False
-        self.said, self.home, self.note = self.first_words(), '', ''        # 0.4.14 (by hand): a new Volunteer sat under "GLADHAVEN CAMPAIGN COMPLETE"
+        self.said, self.home, self.note = self.first_words(), '', ''        # 0.4.14 (by hand): a new Volunteer sat under "CHEERWELL CAMPAIGN COMPLETE"
         self._last_state_sig = None
 
     def title_files(self):
@@ -212,7 +213,7 @@ class Front(object):
     def _draw_title(self):
         from play import DIM, H, INK, SUN
         self._backdrop()
-        self._center('GLADHAVEN MUNICIPAL INTAKE', self.font_hdr, DIM, 132)
+        self._center('CHEERWELL MUNICIPAL INTAKE', self.font_hdr, DIM, 132)
         self._center('CLEARANCE', self.font_huge, SUN, 168)
         self._center(UNDER, self.font_title_i, INK, 312)
         y = self._buttons(self.page_items(), 408)
@@ -286,7 +287,7 @@ class Front(object):
         from play import DIM, FROWN, INK, PANEL, RULE, RULE_BRIGHT, SMILE, SUN, W, WELL
         self._backdrop()
         e = self.ending
-        self._center('THE FILE IS CLOSED' if e['Gone'] else 'GLADHAVEN CAMPAIGN COMPLETE', self.font_hdr, DIM, 86)
+        self._center('THE FILE IS CLOSED' if e['Gone'] else 'CHEERWELL CAMPAIGN COMPLETE', self.font_hdr, DIM, 86)
         self._center('CLEARANCE', self.font_huge, SUN, 116)
         self._center('%d of %d missions' % (e['Missions'], e['Of']), self.font_title, INK, 258)
         if e['Favours']:

@@ -133,7 +133,9 @@ class TestUnlocksAndCommendationSwaps(unittest.TestCase):
         self.assertEqual(len(c_opts), 5)
         self.assertEqual(sum(1 for c in c_cards if not c['playable']), 12)
         # Swap in clr_com_04 (Vats Loyalty Punch, LOST)
-        out = w.act('commend pick clr_com_04')
+        w.act('commend pick clr_com_04')                                  # 0.4.20: it asks which of yours goes
+        self.assertEqual(w.deck_view, 'give:clr_com_04')
+        out = w.act(w.options()[0][1])
         self.assertIsNone(w.deck_view)
         self.assertEqual(w.team[0]['commendations'], ['clr_com_04'])
         self.assertEqual(w.team[0]['comm_swapped_stars'], [2])

@@ -180,7 +180,7 @@
    },
    "M4": {
     "Text": "Share your lunch with the pigeon on the landing.",
-    "Pass": "There are no pigeons in Gladhaven. This one eats half of your sandwich, looks at you with one eye and then with the other, to be sure, and walks on up the stairs as if it had a pass."
+    "Pass": "There are no pigeons in Cheerwell. This one eats half of your sandwich, looks at you with one eye and then with the other, to be sure, and walks on up the stairs as if it had a pass."
    },
    "M5": {
     "Text": "Drop some of the biscuits behind the comfortable chairs.",
@@ -196,7 +196,7 @@
    ],
    "Founds": [
     "Your ankle purrs. Everybody looks at your ankle.",
-    "\"I sneeze,\" somebody says, sneezing, \"only for one reason.\" They look at your sleeves. \"And there isn't one of those in Gladhaven.\""
+    "\"I sneeze,\" somebody says, sneezing, \"only for one reason.\" They look at your sleeves. \"And there isn't one of those in Cheerwell.\""
    ]
   },
   "the Lending Shelf": {
@@ -380,6 +380,9 @@
  },
  "Dones": [
   "Word gets round, the way it does when nobody has said anything. Your Club's gift works twice this mission, and somebody holds a door for you, and smiles.",
-  "By supper three people have winked at you, one of them with both eyes. Your Club's gift works twice this mission. Somebody smiles at you as if they had been saving it."
+  "By supper three people have winked at you, one of them with both eyes. Your Club's gift works twice this mission. Somebody smiles at you as if they had been saving it.",
+  "Nobody in your Club says well done. There is a biscuit on your pillow, and it is one of the good ones. Its gift works twice this mission. Somebody you have never met smiles, and goes on walking.",
+  "Your Club has a way of clearing its throat when it is proud. You hear it twice before supper, on two different levels. Its gift works twice this mission, and a smile comes down the corridor and stops at you.",
+  "By now half the corridor knows, and all of it is looking at the ceiling. Your Club's gift works twice this mission. Somebody smiles at you openly, in front of a speaker, and does not seem to mind who sees."
  ]
 }

@@ -18,7 +18,7 @@ class Words(unittest.TestCase):
     A = world.data('after')
 
     def test_every_flag_it_asks_for_is_one_the_game_sets(self):
-        text = ''.join(json.dumps(world.data('mission0%d' % n)) for n in range(1, 7)) + json.dumps(world.asides())
+        text = ''.join(json.dumps(world.data('mission0%d' % n)) for n in range(1, 7)) + json.dumps(world.asides()) + json.dumps(world.visits())
         with open(os.path.join(ROOT, 'clearance', 'world.py'), encoding='utf-8') as f:
             code = f.read()
         for P in self.A['People']:
@@ -29,7 +29,7 @@ class Words(unittest.TestCase):
                 elif ':' in f:
                     self.assertTrue('"%s"' % k in text or "'%s'" % k in code, f)
                 else:
-                    self.assertIn(f, world.asides())
+                    self.assertIn(f, dict(world.asides(), **world.visits()))
 
     def test_all_eight_classes_and_somebody_is_always_told(self):
         self.assertEqual(sorted(self.A['Classes']), sorted(sheet.IN_HAND))

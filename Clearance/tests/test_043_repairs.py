@@ -191,7 +191,7 @@ class Pick(Case):
                         self.click(v, v.page_prev_rect)
                     self.click(v, next(q for q, i in v.mini_rects if i == want))
                 self.click(v, v.play_btn_rect)
-            self.assertEqual(v.home, 'Gladhaven campaign complete', n)
+            self.assertEqual(v.home, 'Cheerwell campaign complete', n)
 
     def test_a_suggested_name_is_nobody_on_the_team(self):
         from clearance.world import team_words
@@ -249,7 +249,7 @@ class Read(Case):
         w.act('end')
         self.assertEqual(self.view(w, shelf=False).title(), 'Home for today')
         w.mi = 5
-        self.assertEqual(self.view(w, shelf=False).title(), 'Gladhaven campaign complete')
+        self.assertEqual(self.view(w, shelf=False).title(), 'Cheerwell campaign complete')
 
 
 class Keep(Case):
@@ -301,7 +301,7 @@ class Keep(Case):
         self.start(v)
         play_to(v.w, lambda w: w.mi == 5 and w.screen == 'debrief' and 'order-said' in w.flags)
         v.choose('end')
-        self.assertEqual((v.running, v.title()), (True, 'Gladhaven campaign complete'))
+        self.assertEqual((v.running, v.title()), (True, 'Cheerwell campaign complete'))
         self.assertTrue(v.kept)
 
     def test_nobody_is_sent_home_when_the_save_fails(self):
@@ -449,6 +449,9 @@ class Old(Case):
                 j = json.load(h)
             w, said = saves.world_from(j)
             got = json.loads(same(w))
+            for x, new in [(v, ('deal',)) for v in got['team']] + [(got['fight'] or {}, ('hands', 'played', 'guard'))]:      # 0.4.20: a hand is dealt
+                for y in new:
+                    x.pop(y, None)
             for k in j:
                 self.assertEqual(sorted(map(str, got[k])) if k == 'done' else [x for x in got[k] if not x.startswith('been-')] if k == 'flags' else got[k], sorted(map(str, j[k])) if k == 'done' else [sheet.in_hand(v) for v in j[k]] if k == 'team' else j[k], (f, k))      # 0.4.14: each class has something of its own in its hand
             self.assertTrue(said and all(isinstance(x, str) for x in said), f)

@@ -1,0 +1,93 @@
+{
+ "_about": "0.4.21 (by hand; Duet's stand-ins for Shakespeare). Gandor's core rules, section 5: at 5 Frowns a Wellness visit is scheduled, and it comes in the next mission. Gandor 12-28 15:46: being found out in a Club calls one too (Heard), and asking badly books a follow-up (Again). The game said so for fifteen campaigns, and nobody came. Officer Pim is one of the four in mission 6. V1 to V3 in order; after that Officer Pim only looks in. TextIf: a line for whoever did a thing earlier (V1:ask ...). Mates: when only a teammate had five.",
+ "Why": "a Wellness visit",
+ "Less": "Officer Pim takes one Frown away, folded, in the flask's lid. {name}: Frowns {n}.",
+ "Heard": "Somebody has heard, and somebody is concerned. A Wellness visit is scheduled for {name}.",
+ "Again": "Officer Pim books a follow-up: before the next mission, whatever your Frowns are then.",
+ "LooksIn": [
+  "Officer Pim looked in during the night, saw that you were asleep, and wrote it down as a good sign.",
+  "There is a cushion at the foot of your bunk, and a note on it: DID NOT LIKE TO WAKE YOU. P."
+ ],
+ "Mates": [
+  "Somebody from Wellness sat with {name} for an hour. {name} says that it was nice, and will not say more.",
+  "{name} was not at breakfast. {name} was having a chat. There was a cushion.",
+  "Wellness came for {name}, very quietly, and brought {name} back, very quietly, with a leaflet."
+ ],
+ "Visits": [
+  {
+   "Id": "V1", "Title": "A Wellness Visit",
+   "Scenes": {"s1": {
+    "Zone": "Damp", "Title": "The Foot of the Bunk (level 38)",
+    "Text": [
+     "You wake because somebody is being quiet next to you. An officer from Wellness is sitting on the end of your bunk, in soft grey, with a flask, a list, and a small round cushion, which is for you.",
+     "\"Officer Pim,\" says Officer Pim. \"You have had some Frowns. Nobody is cross. I have eleven questions, and most of them are about your knees.\""
+    ],
+    "Choices": [
+     {"Id": "truth", "Text": "Answer all eleven, and tell the truth.",
+      "Do": {"end_visit": true},
+      "Say": "It takes twenty minutes. Officer Pim writes it all down, slowly, and reads it back to you at the end. It sounds like somebody you would worry about. \"Thank you,\" says Officer Pim. \"Hardly anybody does the knees properly.\""},
+     {"Id": "fine", "Text": "Say that you have never felt better.",
+      "Do": {"check": {"skills": ["Deception", "Performance"], "dc": 12, "me": true}, "frown_less": 1, "frown_fail": 1, "end_visit": true},
+      "Pass": "\"Never?\" says Officer Pim, with hope. \"Never,\" you say, and stretch, and something in your back claps. Officer Pim crosses out ten questions, and looks ten questions younger.",
+      "Fail": "You say it a little too quickly. There is a box on the list for that. It is the largest one."},
+     {"Id": "ask", "Text": "Ask about Officer Pim's own knees.",
+      "Do": {"check": {"skills": ["Insight", "Medicine"], "dc": 12, "me": true}, "smile_me": 1, "book_again": true, "end_visit": true},
+      "Pass": "Nobody has ever asked. There is a long silence, and then there is a great deal about a staircase. When it is over you are given the biscuit, which was meant for afterwards, for Officer Pim.",
+      "Fail": "\"Fine,\" says Officer Pim, and looks down the list, to see whether that was one of the questions. It was. It was the last one."}
+    ]}}
+  },
+  {
+   "Id": "V2", "Title": "A Second Wellness Visit",
+   "Scenes": {"s1": {
+    "Zone": "Damp", "Title": "The Same Cushion (level 38)",
+    "Text": [
+     "The cushion is there before you are awake. \"It's only me,\" says Officer Pim. \"They have cut the list to nine. I asked them to. I said that some people have a lot on.\"",
+     "The flask has two cups today."
+    ],
+    "TextIf": {
+     "V1:truth": "Question four is new. It says: IS IT STILL THE LEFT ONE?",
+     "V1:ask": "\"The staircase,\" says Officer Pim, not looking at you, \"has been a bit better. Thank you.\"",
+     "V1:fine": "\"Still never felt better?\" says Officer Pim, and moves the pencil a little closer to the box."
+    },
+    "Choices": [
+     {"Id": "truth", "Text": "Answer all nine, and tell the truth.",
+      "Do": {"end_visit": true},
+      "Say": "At the seventh you both have to stop for a moment, and drink some tea, and look at the pipes. \"That is not on the form,\" says Officer Pim about your answer, and writes it on the back."},
+     {"Id": "fine", "Text": "Say that you are better than ever.",
+      "Do": {"check": {"skills": ["Deception", "Performance"], "dc": 12, "me": true}, "frown_less": 1, "frown_fail": 1, "end_visit": true},
+      "Pass": "You say it to the cushion, as if the cushion had asked. Officer Pim is so relieved that the tea goes over questions five to nine.",
+      "Fail": "\"Better than ever,\" says Officer Pim, writing. \"That is what the last one said.\" The pencil stops. \"I should not have said that.\""},
+     {"Id": "ask", "Text": "Ask what Officer Pim does on a quiet day.",
+      "Do": {"check": {"skills": ["Insight", "Medicine"], "dc": 12, "me": true}, "smile_me": 1, "book_again": true, "end_visit": true},
+      "Pass": "\"I water the plants in the file room,\" says Officer Pim, very low. \"They are not real. It seems rude to stop.\" You both think about that. The second cup was for you.",
+      "Fail": "\"There is always somebody,\" says Officer Pim, kindly, and pours, and does not say which cup is yours."}
+    ]}}
+  },
+  {
+   "Id": "V3", "Title": "Another Wellness Visit",
+   "Scenes": {"s1": {
+    "Zone": "Damp", "Title": "Ten Minutes Early (level 38)",
+    "Text": [
+     "Officer Pim is ten minutes early, and says so. \"I am not here yet,\" says Officer Pim, and sits down on the cushion that is for you. The list stays in the pocket. For ten minutes it is only two people in a laundry.",
+     "Then a small bell rings somewhere, and Officer Pim gets up, gives you the cushion, and takes out the list."
+    ],
+    "TextIf": {
+     "V2:ask": "There is a leaf pressed between the pages of it. It is made of cloth. It has been watered.",
+     "V2:truth": "It is the old list, and somebody has copied your answers in, in ink, to save you the trouble."
+    },
+    "Choices": [
+     {"Id": "truth", "Text": "Tell the truth, all of it.",
+      "Do": {"end_visit": true},
+      "Say": "Officer Pim writes for a while, and then stops writing, and only listens. At the bottom, where it says CONCLUSION, there is room for one word. It takes a long time to choose. The word is \"tired\"."},
+     {"Id": "fine", "Text": "Say that you are fine, and mean it kindly.",
+      "Do": {"check": {"skills": ["Deception", "Performance"], "dc": 12, "me": true}, "frown_less": 1, "frown_fail": 1, "end_visit": true},
+      "Pass": "\"Good,\" says Officer Pim. You both know. The box gets its tick, and it is a very neat one.",
+      "Fail": "\"You do not have to,\" says Officer Pim, \"not for me,\" and has to write that down as well."},
+     {"Id": "ask", "Text": "Ask who visits Officer Pim.",
+      "Do": {"check": {"skills": ["Insight", "Medicine"], "dc": 12, "me": true}, "smile_me": 1, "book_again": true, "end_visit": true},
+      "Pass": "Officer Pim opens the list at the very back, where the names of the staff are, and there is one line, and nobody has ever filled it in. You take the pencil. You start with the knees.",
+      "Fail": "\"Oh,\" says Officer Pim. \"Nobody needs to. I know all the answers.\" And then, turning a page: \"The same time tomorrow?\""}
+    ]}}
+  }
+ ]
+}

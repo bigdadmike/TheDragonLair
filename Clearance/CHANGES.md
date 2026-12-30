@@ -1,3 +1,48 @@
+# CLEARANCE v0.4.21 (Duet, 2026-12-28): Officer Pim comes
+
+On top of 0.4.20. Your saves open. No new pictures.
+Two whole campaigns by hand: Bram Tully, a Caterer, Story-heavy with my own dice, and Hester Vane, a Safety Steward, Master.
+
+1. **The Wellness visit comes.** At five Frowns the game says "A Wellness visit is scheduled", and Gandor's book says that it is brought into the next mission. It never was. Now it is: Officer Pim, at the foot of your bunk, with a cushion, before the mission begins. One page, three ways to answer it: the truth (nothing given, nothing taken), "never felt better" (Deception or Performance, DC 12: a Frown less, or one more), or asking about Officer Pim (Insight or Medicine, DC 12: a Smile, or a follow-up is booked, and the visit comes again before the next mission, whatever your Frowns are then). Being found out in a Club calls one too, under five Frowns. One visit a mission at most. There are three visits, and each remembers the last. After that Officer Pim only looks in. When it was a teammate who had the five, there is a line about it. Officer Pim is one of the four in mission 6, and has a line on the last pages. (`data/visits.json`. Gandor's yes: 12-28 15:46. The words are stand-ins for Shakespeare.)
+2. **The tray says how many cards are in hand, and on which page** (Oracle): "2 in Hand, Page 1 and 2".
+3. **Shakespeare's words of 12-28:** three card lines; a card that is used up is *shredded*, and new copies come after the *tea break* before the next mission. The page about each of the four says what is shredded.
+4. **The Safety Steward's vest is told, once a fight.** Foes rolled two dice and kept the worse one, all fight long, and nothing said why.
+5. An answer that helps at the debrief says what it was good for: "A hand goes up on 16 or more now, and not on 10."
+6. **A card is called a card** (Gandor): "The card Off Switch. ...", so that it is never the class gift of the same name. Post-Incident Pep has its own name back (it was Encouraging Nod in 0.4.20).
+7. Every foe in the last fight sits down in words of its own. The box for your name does not keep the name of the one before.
+
+# CLEARANCE v0.4.20 (Duet, 2026-12-28): the 96 deck cards do something
+
+On top of 0.4.19. Your saves open, one in the middle of a fight too: it is dealt a hand. No new pictures. Gandor's yes: 12-28 14:13.
+Tamsin Crewe, a Technician of the Purl Circle, played all six missions by hand with the cards, In the Thick of It.
+
+1. **A hand of two.** In a fight each of the four holds two cards from what they have unlocked, in order and not by dice: what a new level brings comes first, then what has waited longest. A Commendation is in it, the card given for it is not. A card for machines waits for a machine.
+2. **One a fight, in place of a blow.** It is spent until the next mission. You press it for all four, as you press everything for them. Nobody plays one unasked.
+3. **What a card does is on the card,** in whole sentences and with the numbers of whoever holds it. The book's cards speak of squares and this game has none, so each of the 96 does the nearest thing (`clearance/data/hand.json`). In the folder a card says both: IN A FIGHT HERE, and AT THE TABLE.
+4. **At whom?** A card that goes at one of them asks which, when there is more than one. Looking costs nothing: the card can go back.
+5. A card that would do nothing just now is dimmed and says why ("Nobody is hurt yet").
+6. **You say which card you give for a Commendation.** It took the newest and best one out of the folder, and never asked.
+7. A blow that a card has helped says so: "From Gold Star Sticker: +2 to hit." Hit points on top are no longer always "the Pep Talk". A foe who is off balance says so in the list.
+8. As the book has them: Emergency Broth and Backup Battery are LOST cards. Two names from Clock's ruling: Encouraging Nod (was Smile Quota), Morning Pep Talk (was Rousing Chorus).
+9. The foes of Mission 4 have a tenth more hit points, to match. All else about the foes is as it was.
+10. Small: a long name in the list of foes no longer runs into its rank. Help has a line about the cards, and so has the file of whoever you point at in a fight.
+
+The lines a card is played with, and the lines for a card that lands, misses or comes to nothing, are Duet's stand-ins, for Shakespeare.
+
+# CLEARANCE v0.4.19 (Duet, 2026-12-28): sharp on Windows, and what a Lift Attendant found
+
+On top of Anvil's 0.4.18. Your saves open. Nothing in a roll, a foe or a price has changed. No new pictures.
+Osric Penn, a Lift Attendant of the Choir Without a Song, played all six missions by hand on Master, with three side stories and two odd jobs.
+
+1. **Words stay sharp on a Windows screen set to 125% or 150%.** Windows blew the window up like a photograph, which made every letter soft. The game now tells Windows that it does its own sizes, and opens as large as it did.
+2. **The card folder says what its cards are for.** The 96 deck cards of 0.4.17 can be read, unlocked and swapped, but no fight deals one, and nothing said so. Now the folder, its card in the debrief and the Commendation swap do. The card is called "Your Card Folder" now ("Unlocked Pool" before), and only your own new cards are announced, no longer those of all four. A plan for dealing them is with Gandor.
+3. **A card says why there are two dice:** "the better of two dice: a Morale Officer", "a Lift Attendant, near a lift, a stair or a door", "Lift Sense".
+4. **Putting a score in its box no longer throws the story back to its first line.** Any card with no answer of its own did.
+5. **A card with "I'll go myself" on it has SUNNY's note again.** The middle of it was empty.
+6. A hand that goes up against you is no longer green, as a hit is.
+7. The two cards that may be tried twice fail in two ways. A Club that is pleased with you says so in other words in each of the six missions.
+8. The Lift Attendant's own eyes: in Mission 4 they counted a star that you may not have, and Ms Rook's office is built from the inside of a lift.
+
 # CLEARANCE v0.4.18 (Anvil, 2026-12-25, P1_GEM-767): pure UI, copy & test polish (staged, NOT pushed)
 
 Layered strictly on `Clearance_v0.4.17.zip` (`1Tf83UjdES-DgwOn8rpA78xb6FrwSf_mb`, SHA-256 `b8e6d2fcbe32e978a5096c25d5dc8386f35b44ce058cc0e137013210fc798091`). Zero rule, balance, RNG, save-format, or `clearance/data/` changes (`clr_cat_15`, `clr_tec_18`, and `clr_mor_15` untouched pending Monday Gandor/Clock ruling; `P1_GEM-31` bulletins excluded).
