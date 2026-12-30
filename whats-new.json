@@ -2,6 +2,13 @@
   "_how": "Newest first. The front page shows the first three. link is a tab (#read) or a page; keep text to one or two sentences.",
   "items": [
     {
+      "date": "2026-12-30",
+      "title": "Twelve Bells arrives on PC",
+      "text": "A fantasy board game for two to six heroes, with two adventures in the box and a town bell that rings twelve times.",
+      "link": "guides/twelve-bells.html",
+      "label": "Read the guide"
+    },
+    {
       "date": "2026-12-24",
       "title": "Three full-length comics",
       "text": "The Frequency, The Twelfth Before Dawn and The Eleventh Restore: three issues each, 39 pages, free to read.",

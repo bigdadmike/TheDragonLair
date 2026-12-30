@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Twelve Bells &mdash; Teach a Friend in Five Minutes (Two-Page Sheet)</title>
+<meta name="description" content="Two-page printable desk sheet for teaching Twelve Bells in five minutes: the goal, both adventures, your turn, the three places and five winning habits.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317181c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23e0b15a'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../lair-theme.css">
+<link rel="stylesheet" href="../lair-pages.css">
+<style>
+  :root {
+    --t-paper: #f6eedc;
+    --t-paper2: #ebe0c6;
+    --t-ink: #231a11;
+    --t-muted: #584632;
+    --t-brass: #8a6a2f;
+    --t-gold: #e0b15a;
+    --t-gold2: #f6dc9a;
+    --t-wax: #8f1d1d;
+  }
+  .teach-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 14px 14px 44px;
+  }
+  .teach-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .teach-bar-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .teach-bar a, .teach-bar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--t-gold2);
+    background: #231912;
+    border: 1px solid var(--t-brass);
+  }
+  .teach-bar button.btn-print {
+    color: #241406;
+    background: linear-gradient(180deg, var(--t-gold2), var(--t-gold) 65%, #b88735);
+    border-color: #6b4c18;
+  }
+  .teach-bar a:hover, .teach-bar button:hover,
+  .teach-bar a:focus-visible, .teach-bar button:focus-visible {
+    border-color: var(--t-gold2);
+    filter: brightness(1.06);
+  }
+
+  .sheet {
+    background: var(--t-paper);
+    color: var(--t-ink);
+    border: 2px solid var(--t-brass);
+    border-radius: 10px;
+    padding: clamp(18px, 4vw, 28px);
+    margin-bottom: 20px;
+    box-shadow: 0 10px 24px -12px rgba(0,0,0,0.75);
+  }
+  .sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    border-bottom: 2px solid var(--t-brass);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .sheet-head h1, .sheet-head h2 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--t-wax);
+    margin: 0;
+    line-height: 1.18;
+  }
+  .sheet-head h1 { font-size: clamp(19px, 4.5vw, 24px); }
+  .sheet-head h2 { font-size: clamp(17px, 4vw, 21px); }
+  .sheet-num {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--t-muted);
+  }
+  .sheet-sub {
+    font-style: italic;
+    color: var(--t-muted);
+    font-size: 15.5px;
+    margin: 0 0 12px;
+  }
+  .sheet h3 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--t-ink);
+    font-size: 15.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 14px 0 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(138,106,47,0.4);
+  }
+  .sheet p, .sheet li {
+    color: var(--t-ink);
+    font-size: 15.5px;
+    line-height: 1.46;
+    margin: 0 0 7px;
+  }
+  .sheet ul, .sheet ol {
+    margin: 0 0 10px;
+    padding-left: 20px;
+  }
+  .sheet ul ul, .sheet ol ul {
+    margin: 4px 0 6px;
+    padding-left: 18px;
+  }
+  .sheet strong { color: #160e07; }
+  .sheet code {
+    background: var(--t-paper2);
+    color: #160e07;
+    border: 1px solid rgba(138,106,47,0.4);
+    padding: 0 5px;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 680px) {
+    .two-col { grid-template-columns: 1fr 1fr; }
+  }
+  .box {
+    background: #fbf5e6;
+    border: 1px solid rgba(138,106,47,0.55);
+    border-radius: 7px;
+    padding: 10px 12px;
+  }
+  .box h3 { margin-top: 0; }
+
+  .tbl-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 8px 0 10px;
+  }
+  table.win-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffdf7;
+    color: var(--t-ink);
+    border: 1px solid var(--t-brass);
+    font-size: 14.5px;
+  }
+  table.win-table th {
+    background: #2b2016;
+    color: var(--t-gold2);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 7px 9px;
+    border-bottom: 2px solid var(--t-brass);
+  }
+  table.win-table td {
+    padding: 6px 9px;
+    border-bottom: 1px solid #d9cbb0;
+    color: var(--t-ink);
+    vertical-align: top;
+  }
+  table.win-table tr:nth-child(even) td {
+    background: #f5ecda;
+  }
+  .keys-strip {
+    background: var(--t-paper2);
+    border: 1px solid var(--t-brass);
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--t-ink);
+  }
+
+  /* Two-sheet US Letter print layout */
+  @page {
+    size: letter portrait;
+    margin: 0.42in;
+  }
+  @media print {
+    html, body {
+      background: #fff !important;
+      color: #160e07 !important;
+      font-size: 10pt;
+      line-height: 1.32;
+    }
+    body:before, #hol-snow, .no-print, .banner-foot {
+      display: none !important;
+    }
+    .teach-wrap {
+      max-width: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sheet {
+      background: #fffdf8 !important;
+      border: 1.5pt solid #8a6a2f;
+      border-radius: 4pt;
+      box-shadow: none;
+      padding: 12pt 14pt;
+      margin: 0;
+      page-break-after: always;
+      break-after: page;
+    }
+    .sheet:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .sheet-head h1 { font-size: 14.5pt; }
+    .sheet-head h2 { font-size: 13pt; }
+    .sheet-sub { font-size: 9.5pt; margin-bottom: 7pt; }
+    .sheet h3 { font-size: 10pt; margin: 8pt 0 4pt; }
+    .sheet p, .sheet li { font-size: 9.1pt; line-height: 1.28; margin-bottom: 4pt; }
+    .two-col { grid-template-columns: 1fr 1fr; gap: 9pt; }
+    .box { padding: 6pt 8pt; }
+    table.win-table { font-size: 8.6pt; }
+    table.win-table th { font-size: 8pt; padding: 4pt 6pt; }
+    table.win-table td { padding: 3.5pt 6pt; }
+    .keys-strip { font-size: 8.6pt; padding: 6pt 8pt; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="teach-wrap">
+  <div class="teach-bar no-print">
+    <div class="teach-bar-links">
+      <a href="twelve-bells.html">&larr; Full Player&#39;s Guide</a>
+      <a href="../index.html#read">The Dragon Lair</a>
+    </div>
+    <button type="button" class="btn-print" onclick="window.print()">Print 2-Page Sheet</button>
+  </div>
+
+  <article class="sheet" aria-labelledby="sheet1-title">
+    <div class="sheet-head">
+      <h1 id="sheet1-title">Twelve Bells &mdash; Teach a Friend in Five Minutes</h1>
+      <span class="sheet-num">Page 1 of 2</span>
+    </div>
+    <p class="sheet-sub">An SSGMS adventure. Two to six heroes, two complete adventures, and twelve tolls of the bronze bell. Print double-sided on one sheet.</p>
+    <h3>The Pitch (Read Aloud in Twenty Seconds)</h3>
+    <p>Our company of <strong>two to six heroes</strong> leaves a roadside inn to cross three places before <strong>Bell Twelve</strong> tolls. Pick <strong>The Drake of the Forgotten Undercroft</strong> (<em>Sten Quarry</em> beneath Braniaby: <strong>the Road, the Undercroft, the Heart</strong>) or click <strong>Another adventure</strong> for <strong>The Bargain of the Ashen Warrens</strong> (<em>Maud Whitlow</em> beneath Mardale: <strong>the Road, the Warrens, the Heart</strong>). solve encounters by matching four symbols with cards from your hand (or rolling <code>d20</code> gambits), help townsfolk for <strong>Bell Tokens</strong>, and either defeat the Guardian before Bell 12 or hold <strong>3 Bell Tokens and the Pledge Ring</strong> on one hero when Bell 12 tolls.</p>
+    <h3>Setup</h3>
+    <ol>
+<li>Choose your adventure, <strong>2 to 6 heroes</strong> (<code>1</code> to <code>4</code> human players; extra seats played by the game with random classes), <strong>Co-op or Competitive</strong>, <strong>Difficulty</strong> (<em>Story-heavy</em>, <em>In the thick of it</em>, or <em>Master</em>), and <strong>Dice</strong> (<em>The table rolls for me</em> or <em>I roll my own dice</em>).</li>
+<li>Each hero picks a <strong>Lineage</strong> (<code>6</code>, all holding <strong>5 cards</strong>), <strong>Class &amp; Subclass</strong> (<code>6</code> classes / <code>12</code> subclasses, each with one Bonus and one Disadvantage), and <strong>Starting Gear</strong> (<code>6</code>).</li>
+<li>Start at the roadside inn on <strong>the Road</strong>. Your game autosaves at the end of every turn (<strong>Carry on</strong> resumes safely; <code>F5</code> / <code>F9</code> quick-saves and loads).</li>
+</ol>
+    <h3>Your Turn in Four Steps</h3>
+    <ol>
+<li><strong>Spin &amp; Move:</strong> Spin the brass dial and walk along your current place (<code>Careful Stride</code> stops <code>1</code> space short; <code>Reverse Step</code> costs <code>1</code> Coin). On a Gate or the Guardian's place, <strong>Stand Your Ground</strong> stays and faces it again.</li>
+<li><strong>Resolve the Space:</strong> Solve the encounter, help a Patron, rest at the Inn or Mill, or cross a Gate into the next place.</li>
+<li><strong>Buy from the Market Row:</strong> Spend <code>2</code> to <code>6</code> Coin to add a stronger card to your deck.</li>
+<li><strong>Draw Back Up:</strong> Refill your hand to <code>5</code> cards. Once active (one round after the first step below, or Round 4 on the Road), <strong>the bronze bell ticks up by 1</strong> after every full round.</li>
+</ol>
+    <h3>Solving Encounters: Tracks, Assists, and Gambits</h3>
+    <p>Every meeting tells you what a win gives and what a failed die costs:</p>
+    <ul>
+<li><strong><code>[Iron]</code> = Might</strong> / <strong><code>[Shadow]</code> = Guile</strong> / <strong><code>[Spark]</code> = Arcana</strong> / <strong><code>[Hearth]</code> = Resolve</strong> / <strong><code>[Any]</code> = Any symbol</strong>.</li>
+<li><strong>Match the Track:</strong> Play matching cards from hand left-to-right. Allies in your same place may play <strong>Assist</strong> cards (<strong>Rift-Caller</strong> and <em>any-place</em> Market cards assist from anywhere).</li>
+<li><strong>Or Roll a <code>d20</code> Gambit:</strong> Roll <code>1d20</code> + your stat modifier against the printed <code>DC</code>. Pick a card from your hand (or an ally's hand in the same place) to pitch for <strong><code>+3</code></strong>, and a second for <strong>Advantage</strong> (<em>roll two <code>d20</code>, keep the higher</em>). Warning: a failed die resets the track and triggers the hazard.</li>
+<li><strong>0 HP:</strong> Wakes you at the roadside inn with your gear and deck intact while the bell keeps ticking.</li>
+</ul>
+    <h3>How to Win (Before Bell 12)</h3>
+    <ul>
+<li><strong>Victory by Steel:</strong> Defeat <strong>Sten Quarry</strong> (<code>Might DC 18</code>) or <strong>Maud Whitlow</strong> (<code>Resolve DC 17</code>) in the Heart before Bell 12.</li>
+<li><strong>The Quiet Ending:</strong> if <strong>one hero</strong> holds <strong>3 Bell Tokens and the Pledge Ring</strong> when Bell 12 tolls, the company wins, wherever that hero stands. The table shows "Quiet Ending ready" when you have it. In a competitive game, that hero wins.</li>
+</ul>
+  </article>
+
+  <article class="sheet" aria-labelledby="sheet2-title">
+    <div class="sheet-head">
+      <h2 id="sheet2-title">The Three Places, Both Adventures, and Five Winning Habits</h2>
+      <span class="sheet-num">Page 2 of 2</span>
+    </div>
+    <h3>The Three Places and Their Gates</h3>
+    <div class="tbl-scroll"><table class="win-table"><thead><tr>
+<th>Place</th>
+<th>Spaces</th>
+<th>How to Enter</th>
+<th>What to Look For</th>
+</tr></thead><tbody>
+<tr><td><strong>The Road</strong></td><td><code>16</code></td><td>Start here (<em>Black Giant</em> / <em>Golden Lantern</em>)</td><td><code>4</code> Patrons (each awards a <strong>Bell Token</strong>), safe healing, Market buys, Road foes.</td></tr>
+<tr><td><strong>The Undercroft / The Warrens</strong></td><td><code>12</code></td><td><strong>Stair Gate:</strong> <code>2</code> Coin, <code>2</code> Trophies, or <code>[Iron] [Shadow]</code> (<code>Might DC 11</code>)</td><td><strong>Steward's Room</strong> / <strong>The Pantry</strong> (holds the <strong>Pledge Ring</strong> + Bell Token), trolls (bring fire), traps.</td></tr>
+<tr><td><strong>The Heart</strong></td><td><code>6</code></td><td><strong>Three Keyholes:</strong> Co-op Tokens (<code>2/2/3/3/4</code> for <code>2-6</code> heroes), <code>[Iron] [Spark] [Hearth]</code> (<code>Arcana DC 13</code>), or <strong>opens at Bell 6</strong> (<code>7</code> Master)</td><td><strong>Counting Floor / Bargain Floor</strong> (1st visit = Hoard/Cup; 2nd visit = Bell Token via <code>[Shadow] [Hearth] [Any]</code> or <code>Resolve DC 14</code>), <strong>Hour-Ago Mirror</strong>, and the <strong>Guardian</strong>.</td></tr>
+</tbody></table></div>
+    <h3>Twelve Shown Bells on Every Setting</h3>
+    <ul>
+<li><strong>Story-heavy:</strong> Adds <strong>two quiet strokes</strong> at Bell 6 after the Three Keyholes open.</li>
+<li><strong>In the thick of it:</strong> Standard <code>1</code> to <code>12</code>, gate opens at Bell <code>6</code>.</li>
+<li><strong>Master:</strong> Starts with <strong>2 bells already lit</strong> (<code>2</code> to <code>12</code>), gate opens at shown Bell <code>7</code>, and checks below the Road are <strong><code>+1</code> harder</strong>.</li>
+</ul>
+    <h3>Patrons &amp; Guardians Side by Side</h3>
+    <ul>
+<li><strong>Adventure 1 &ndash; Braniaby (Undercroft):</strong> Patrons <strong>Garrow Longstride</strong> (free tolls), <strong>Odo Coldwell</strong> (salt ward), <strong>Lysa Underhay</strong> (<code>+4</code> Coin, free Mill heal), <strong>Yselle Vane</strong> (<strong>Arcana DC 16</strong> clue). Guardian: <strong>Sten Quarry</strong> (<code>[Iron] [Spark] [Shadow] [Hearth] [Iron] [Any]</code>, <strong>Might DC 18</strong>, or <strong>Arcana DC 16</strong> with Yselle; bad roll = <strong>3 HP</strong>; <code>6</code>-Coin aura).</li>
+<li><strong>Adventure 2 &ndash; Mardale (Ashen Warrens):</strong> Patrons <strong>Bera Coldwell</strong> (free tolls), <strong>Wat Dunmore</strong> (salt ward), <strong>Hesta Ashdown</strong> (<code>+4</code> Coin, free Mill heal), <strong>Quin Vane</strong> (<strong>Arcana DC 15</strong> clue). Guardian: <strong>Maud Whitlow, the Marsh Hag</strong> (<code>[Spark] [Hearth] [Shadow] [Iron] [Spark] [Any]</code>, <strong>Resolve DC 17</strong>, or <strong>Arcana DC 15</strong> with Quin; bad roll = <strong>3 HP</strong>; <code>6</code>-Coin aura).</li>
+</ul>
+    <h3>Five Habits That Win First Adventures</h3>
+    <ol>
+<li><strong>Visit the patron with the guardian's secret (<code>Yselle</code> / <code>Quin</code>) and Mill Patron (<code>Lysa</code> / <code>Hesta</code>) on Bells 1 to 3.</strong> The clue shifts the guardian test to <strong>Arcana</strong> (<code>DC 16</code> / <code>DC 15</code>), and <code>+4</code> Coin sets up the entire run.</li>
+<li><strong>Spend your Coin before entering the Heart.</strong> Carrying more than <code>6</code> Coin (<code>5</code> Cutpurse) makes the Guardian <code>+1</code> harder; buy <strong>Alchemical Fire-Pot</strong> (<code>4</code>), <strong>Signal Horn</strong> (<code>3</code>), or <strong>Black Giant Stew</strong> (<code>2</code>).</li>
+<li><strong>Put 3 Bell Tokens and the Pledge Ring on one hero.</strong> With the Quiet Ending ready, you do not have to fight - hold on until Bell 12.</li>
+<li><strong>Bring fire for trolls.</strong> A <strong>Storm Lantern</strong>, <strong>Ash-Touched</strong> lineage, or <strong>Alchemical Fire-Pot</strong> stops trolls from mending.</li>
+<li><strong>Pair up in the same place.</strong> Sharing <strong>Assist</strong> cards and pitching an ally's card for <code>+3</code> and <strong>Advantage</strong> turns tough Heart rolls into wins.</li>
+</ol>
+    <h3>Quick Controls</h3>
+    <p><strong>Mouse Wheel / Zoom</strong> (Whole Board / One Place / Close Up) / <strong>Folio</strong> stats &amp; deck / <strong>Click</strong> move or play cards / <strong><code>F5</code> / <code>F9</code></strong> save &amp; load / <strong><code>Esc</code></strong> menu.</p>
+  </article>
+
+  <footer class="banner-foot no-print">
+    <div class="bf-links"><a href="twelve-bells.html">Full Player&#39;s Guide</a> &middot; <a href="../index.html">The Dragon Lair</a> &middot; <a href="../index.html#legal">Legal and privacy</a></div>
+    <div class="bf-copy">&copy; 2026 Michael Knight / Simulacrum Studios</div>
+  </footer>
+</div>
+<script src="../lair-theme.js"></script>
+</body>
+</html>
