@@ -2,30 +2,32 @@
 rem Starfall on pygame: the same window as Play-Starfall.cmd, drawn the way the browser copy draws it. Needs Python 3.10+ and pygame.
 setlocal
 cd /d "%~dp0"
-rem Looking must never fetch a Python: the newest Windows "py" can download one that is only asked about.
-set "PYTHON_MANAGER_AUTOMATIC_INSTALL=false"
-set "PY="
-where py >nul 2>nul
-if not errorlevel 1 set "PY=py -3"
-if not defined PY (
-  where python >nul 2>nul
-  if not errorlevel 1 set "PY=python"
-)
+call "%~dp0tools\pick-python-pygame.cmd"
 if not defined PY goto nopython
 %PY% -c "import pygame" >nul 2>nul
-if not "%errorlevel%"=="0" (
-  echo.
-  echo  Starfall on pygame draws its window with pygame, which is not on this PC yet.
-  echo  Installing it now for you only: %PY% -m pip install --user pygame
-  echo.
-  %PY% -m pip install --user pygame
-)
+if "%errorlevel%"=="0" goto play
+echo.
+echo  Starfall on pygame draws its window with pygame, which is not on this PC yet.
+echo  Installing it now for you only: %PY% -m pip install --user pygame
+echo.
+%PY% -m pip install --user pygame
+%PY% -c "import pygame" >nul 2>nul
+if not "%errorlevel%"=="0" goto nopygame
+:play
 %PY% play_pygame.py
 if not "%errorlevel%"=="0" pause
 goto :eof
+:nopygame
+echo.
+echo  pygame could not be installed. The newest Python often has no pygame yet.
+echo  Python 3.13 works: get it from https://www.python.org/downloads/ and double-click this file again.
+echo  Or play now without pygame: double-click Play-Starfall.cmd
+echo.
+pause
+goto :eof
 :nopython
 echo.
-echo  Starfall needs Python 3.10 or later. Get it from https://www.python.org/downloads/
+echo  Starfall needs Python 3.10 or later. Get Python 3.13 from https://www.python.org/downloads/
 echo  and tick "Add python.exe to PATH". Then double-click this file again.
 echo.
 pause
