@@ -22,6 +22,7 @@ body.lair-sub{padding-bottom:110px}
 .listen .n{font-weight:700;font-size:19px;color:#3a2a17}.listen .w{color:#5d4526;font-size:16px}
 .listen .bar{height:6px;background:#cdb57e;border-radius:3px;margin:12px 0;overflow:hidden}.listen .bar i{display:block;height:100%;width:0;background:#8f1d1d}
 .listen .v{display:flex;flex-wrap:wrap;gap:8px}.listen .tot{color:#5d4526;font-size:15px;margin-top:8px}.listen .need{color:#8f1d1d;font-size:16px;margin-top:6px}
+.listen .by{margin-bottom:12px}
 .listen textarea{width:100%;box-sizing:border-box;margin-top:10px;background:#fffaf0;color:#3a2a17;border:1px solid #8a6a2f;border-radius:8px;padding:10px;font:17px/1.4 Georgia,serif;resize:vertical}
 body.lair-sub>.sendbar{position:fixed;z-index:20;inset:auto 0 0 0;background:#1a120b;border-top:1px solid #8a6a2f;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 .sendbar div{max-width:820px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
@@ -38,6 +39,9 @@ body.lair-sub>.sendbar{position:fixed;z-index:20;inset:auto 0 0 0;background:#1a
 <div id="list"></div>
 <noscript><p>This page needs JavaScript to play the tunes.</p></noscript>
 <p class="by" id="how"></p>
+<p class="by">We read votes and comments to make the games better. We do not put you on any list, and we never publish your name.</p>
+<p class="by" id="young"></p>
+<p class="by">All music made by our AI team, with recordings of real instruments from VSCO 2: Community Edition (public domain, CC0).</p>
 </article>
 <footer class="banner-foot">
   <div class="bf-links"><a href="../index.html#legal">Legal and privacy</a> &middot; <a href="../parents.html">For parents</a> &middot; <a href="mailto:mtkinsac@gmail.com?subject=Dragon%20Lair%20feedback">Feedback: mtkinsac@gmail.com</a></div>
@@ -62,6 +66,7 @@ function keep() { try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch
 $("how").textContent = VOTES_ENDPOINT
   ? "No name or email is asked. We keep your votes, your comments and a random number for this browser. Please leave names and private details out of comments."
   : "Send my votes opens an email from you to us, so we will see the address you send it from. Until you send it, your votes stay in this browser.";
+if (VOTES_ENDPOINT) $("young").remove(); else $("young").textContent = "Under 13? Ask a grown-up to send them for you.";
 
 const a = new Audio(); a.volume = 0.7; a.preload = "none"; let cur = -1; const rows = [];
 function paint() { rows.forEach((r, i) => { const on = i === cur && !a.paused; r.box.classList.toggle("on", i === cur); r.play.textContent = on ? "Pause" : "Play"; r.play.setAttribute("aria-label", (on ? "Pause " : "Play ") + T[i].title); }); }
@@ -97,7 +102,7 @@ async function toSheet(todo) {
 async function byMail(answered) {
   const text = "Music votes, " + G[g].name + "\n\n" + answered.map((t) => { const m = mine[t.id]; return t.title + ": " + (V.find((x) => x[0] === m.v)?.[1] || "no vote") + ((m.c || "").trim() ? " - " + m.c.trim() : ""); }).join("\n");
   const u = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Music votes: " + G[g].name) + "&body=" + encodeURIComponent(text.replace(/\n/g, "\r\n"));
-  if (u.length < 1900) { const l = el("a"); l.href = u; l.click(); say("Your email should open. Press send there. If nothing opens, write to " + MAIL); return; }
+  if (u.length < 1900) { const l = el("a"); l.href = u; let copied = false; try { await navigator.clipboard.writeText(text); copied = true; } catch (e) {} l.click(); say(copied ? "Your email should open. Press send there. If nothing opens, your votes are copied: paste them in an email to " + MAIL : "Your email should open. Press send there. If nothing opens, write to " + MAIL); return; }
   try { await navigator.clipboard.writeText(text); say("Copied. Paste your votes in an email to " + MAIL); }
   catch (e) { let b = $("copy"); if (!b) { b = el("textarea"); b.id = "copy"; b.rows = 6; b.setAttribute("aria-label", "Your votes, to copy"); $("list").after(b); } b.value = text; b.scrollIntoView({ block: "center" }); b.focus(); b.select(); say("Copy the marked text and email it to " + MAIL); }
 }
