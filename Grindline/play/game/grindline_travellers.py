@@ -266,7 +266,22 @@ class Travellers:
             d = self.rng.choice((-1, 1))
         elif d == "lean_toward_trailing":
             return n
-        return n * (1 if int(d) >= 0 else -1)
+        if t.get("id") == "tax_man" and self._law() is not None:
+            n += self._law().tax_step()                        # 0.8.8: the Transit Act gave him a pass too
+        return (n + self._year()) * (1 if int(d) >= 0 else -1)
+
+    @staticmethod
+    def _year():
+        """0.9.1: the Year of the Commute, in Endless: everybody who walks the ring walks 1 square further."""
+        g = _gp()
+        c = g.city_on() if g is not None and hasattr(g, "city_on") else None
+        return c.traveller_step() if c is not None else 0
+
+    @staticmethod
+    def _law():
+        """0.8.8: the Crosstown Council, when it is ticked for this season; else None."""
+        g = _gp()
+        return g.council_on() if g is not None and hasattr(g, "council_on") else None
 
     def week_open(self, week, players=None):
         self.week = int(week)
@@ -301,7 +316,7 @@ class Travellers:
         for t in self.list:
             here = self.pos[t["id"]]
             if (t.get("move") or {}).get("dir") == "lean_toward_trailing":
-                n = int((t.get("move") or {}).get("n", 4))
+                n = int((t.get("move") or {}).get("n", 4)) + self._year()
                 if trailer is not None and b is not None:
                     k = n if b.dist(b.step(here, n), int(getattr(trailer, "pos", 0))) <= b.dist(b.step(here, -n), int(getattr(trailer, "pos", 0))) else -n
                 else:
@@ -376,11 +391,18 @@ class Travellers:
             return True
         return False
 
+    def _clown_near(self, sq):
+        """0.8.8: with the Neighborhood Watch Charter the Clown also reaches the squares next to his."""
+        r = self._law().clown_reach() if self._law() is not None else 0
+        c = self.by_id.get("clown") if r else None
+        at = int(self.pos.get("clown", -99)) if c else -99
+        return [c] if c and at >= 0 and 0 < min((at - int(sq)) % 40, (int(sq) - at) % 40) <= r else []
+
     def land(self, p, sq=None, ctx=None, players=None):
         sq = int(p.pos if sq is None else sq)
         players = list(players or [])
         hours = 0
-        for t in self.at(sq):
+        for t in self.at(sq) + self._clown_near(sq):
             key = (self.week, t["id"], id(p))
             if key in self.met:
                 continue
@@ -452,6 +474,12 @@ class Travellers:
             pass
         if gp is not None and getattr(gp, "seasons_on", None) and gp.seasons_on() is not None:
             bonus += gp.seasons_on().postman()                 # 0.8.3: spring mail
+        if self._law() is not None:
+            bonus += self._law().postman()
+        cp = gp.coop_on() if gp is not None and hasattr(gp, "coop_on") else None
+        dues, dues_line = cp.postman(p) if cp is not None else (0, "")       # 0.8.9: a partner's check, whatever else you pick
+        if dues:
+            p.cash += dues
         n_draw = int(t.get("draw", 2))
         opts = [
             {"key": "1", "label": f"Open the parcel: draw {n_draw} cards", "button_label": f"Draw {n_draw} cards",
@@ -461,7 +489,7 @@ class Travellers:
             {"key": "3", "label": "Read the note about the Net Worth leader", "button_label": "A tip on a rival's plans",
              "effect": "see what the Net Worth leader is holding", "disabled": False, "disabled_reason": None},
         ]
-        a = self._open(p, t, [t.get("hello", ""), letter], opts, "  Which part of the letter? ", default="2")
+        a = self._open(p, t, [t.get("hello", ""), letter] + ([dues_line] if dues else []), opts, "  Which part of the letter? ", default="2")
         if a is None:
             a = "1" if len(getattr(p, "hand", []) or []) <= 4 else "2"
         if a == "1":
@@ -611,7 +639,7 @@ class Travellers:
         t = t or self.by_id.get("tax_man") or {}
         base = max(0.0, float(p.cash)) if RL.on() is None else RL.on().tax_base(p)      # 0.7.17: he counts shares too
         amt = max(float(t.get("pct_cash", 0.10)) * base, float(t.get("per_lot", 45)) * self._lots_owned(p))
-        amt = min(amt, float(t.get("cap", 600)))
+        amt = min(amt, float(t.get("cap", 600)) if self._law() is None else self._law().tax_cap(t.get("cap", 600)))
         halved = self.owns(p, "cnt_accountant") or self._insured(p)
         if halved:
             amt *= 0.5
@@ -619,7 +647,21 @@ class Travellers:
             amt *= 1 - SK.of(p).rank(p, "budgeting") * 0.10           # 0.8.0: Budgeting
         return int(round(amt)), halved
 
+    def _on_the_platform(self, p, t):
+        """0.9.0: the Sleeper Pass, at a stop of the train."""
+        import grindline_rail090 as RA
+        if RA.on() is None or not RA.on().safe(p):
+            return False
+        name = "The Bandit" if t["id"] == "bandit" else "The Tax Collector"
+        self.blocked += 1
+        self._open(p, t, [t.get("hello", ""), RA.on().safe_line(name)], [], "")
+        self._record(p, {"type": "event", "kind": "traveller", "traveller": t["id"], "blocked": "rail", "amount": 0,
+                         "caption": f"{name} walked past {self._who(p)} at the train."})
+        return True
+
     def _meet_tax_man(self, p, t, players, ctx):
+        if self._on_the_platform(p, t):
+            return 0
         amt, halved = self.tax_due(p, t)
         slept = RL.on().tax_skipped(p) if RL.on() is not None else None       # 0.7.17: he stayed at your Bed & Breakfast
         if slept:
@@ -668,6 +710,8 @@ class Travellers:
             self._record(p, {"type": "event", "kind": "traveller", "traveller": "bandit", "blocked": "family_table",
                              "caption": f"Family Table: Ricky Slate waved and walked right past {self._who(p)}."})
             return 0
+        if self._on_the_platform(p, t):
+            return 0
         if self.guard_until.get(id(p), -1) >= self.week or self.owns(p, "cnt_bodyguard"):
             self.blocked += 1
             self._open(p, t, [t.get("hello", ""), self._q(t, "blocked_bodyguard") or t.get("guard_line", "")], [], "")
@@ -695,6 +739,13 @@ class Travellers:
             self._record(p, {"type": "event", "kind": "traveller", "traveller": "bandit", "blocked": "watch",
                              "caption": f"The neighborhood watch sent the Bandit away from {self._who(p)}."})
             return 0
+        watch = self._law().bandit_stopped(p) if self._law() is not None else None          # 0.8.8: the Neighborhood Watch Charter
+        if watch:
+            self.blocked += 1
+            self._open(p, t, [t.get("hello", ""), watch], [], "")
+            self._record(p, {"type": "event", "kind": "traveller", "traveller": "bandit", "blocked": "charter",
+                             "caption": f"The Neighborhood Watch sent the Bandit away from {self._who(p)}."})
+            return 0
         if SK.of(p) is not None and SK.of(p).escape(p, "bandit", "keep your card and your next move"):
             self.blocked += 1
             self._record(p, {"type": "event", "kind": "traveller", "traveller": "bandit", "blocked": "street_smarts",
@@ -709,6 +760,9 @@ class Travellers:
         lines = [t.get("hello", ""), ql or self._line(t)]
         if not ql:
             lines.append(f"He took {name}." if name else "Your pockets were empty, so he took your afternoon instead.")
+        crate = gp.coop_on().bandit(p, self._insured(p)) if gp is not None and hasattr(gp, "coop_on") and gp.coop_on() is not None else ""
+        if crate:
+            lines.append(crate)                                              # 0.8.9: the Co-Op's crates
         lines.append(t.get("skip_line", ""))
         self._open(p, t, lines, [], "")
         self._record(p, {"type": "event", "kind": "traveller", "traveller": "bandit", "card": name,
@@ -747,6 +801,10 @@ class Travellers:
                 p.bonus_joy = max(-10, getattr(p, "bonus_joy", 0) + j)
             bits.append(f"{j:+d} Joy")
         k = int(card.get("clout", 0) or 0)
+        if card.get("good"):
+            g91 = _gp()
+            c91 = g91.city_on() if g91 is not None and hasattr(g91, "city_on") else None
+            k += c91.headline_clout() if c91 is not None else 0          # 0.9.1: the Year of the Arts & Press
         if k < 0 and has_pass:
             k = int(round(k * 0.5))
         if k:
@@ -814,7 +872,7 @@ class Travellers:
         off = RL.on().ice_cream_off(self.pos.get(t["id"], p.pos)) if RL.on() is not None else 0     # 0.7.17: near a Community Garden
         _g83 = _gp()
         _su = _g83.seasons_on().ice_cream() if _g83 is not None and getattr(_g83, "seasons_on", None) and _g83.seasons_on() is not None else 0
-        fee, joy = max(0, int(t.get("fee", 15)) - off - _su), int(t.get("joy", 2))
+        fee, joy = max(0, (self._law().ice_cream(t.get("fee", 15)) if self._law() is not None else int(t.get("fee", 15))) - off - _su), int(t.get("joy", 2))
         can = p.cash >= fee
         opts = [{"key": "1", "label": f"Buy a cone ({money(fee)}): +{joy} Joy, clears a Burnout",
                  "button_label": f"Buy a cone · {money(fee)} · +{joy} Joy, and one Burnout is gone", "effect": "and one Burnout card goes",

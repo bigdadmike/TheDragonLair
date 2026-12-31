@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRINDLINE · The Dragon Lair</title>
+<meta name="description" content="GRINDLINE: a card-driven life sim. One city, one week at a time. Free, in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Dragon Lair">
+<meta property="og:title" content="GRINDLINE: play free in your browser">
+<meta property="og:description" content="One city, one week at a time. Play your cards for the job, the rent, the people you love and the dream on the side.">
+<meta property="og:url" content="https://bigdadmike.github.io/TheDragonLair/Grindline/play/">
+<meta property="og:image" content="https://bigdadmike.github.io/TheDragonLair/articles/grindline-art/img/scene_morning.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.js"}}</script>
+<link rel="stylesheet" href="style.css?v=__BUILD__">
+</head>
+<body>
+<canvas id="scene" aria-label="The board"></canvas>
+<div id="table" class="hidden">
+  <div id="top" class="win"></div>
+  <button id="ticker" aria-label="Crosstown ticker"></button>
+  <section id="seats" class="win" aria-label="Players"></section>
+  <div id="say" class="win gone" role="status"></div>
+  <div id="hint" class="win"></div>
+  <div id="finish" class="win"></div>
+  <div id="tray"><img class="wood" alt="" src="art/tray.webp"><div id="piles"></div><div id="hand" aria-label="Your hand"></div></div>
+  <button id="market" class="win"></button>
+  <button id="map" class="win" aria-label="Board map: show the whole board">Board map<canvas width="492" height="236"></canvas></button>
+  <button id="end"></button>
+</div>
+<div id="shade"></div>
+<script type="module" src="table.js?v=__BUILD__"></script>
+</body>
+</html>

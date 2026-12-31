@@ -257,7 +257,7 @@
    "close": "Act Three's done. If you're still standing, sit down. You've earned it."
   },
   "4": {
-   "open": "Act Four: Peak Velocity. Six weeks left. The city speeds up, and so does everyone in it.",
+   "open": "Act Four: Peak Velocity. {weeks_left} weeks left. The city speeds up, and so does everyone in it.",
    "close": "And that's the season. Crosstown goes quiet. For about a day."
   }
  },

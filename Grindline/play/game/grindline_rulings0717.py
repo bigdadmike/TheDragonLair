@@ -24,6 +24,13 @@ FILE = "grindline_rulings0717.json"
 OVERRIDES = {}          # {"win_hold": False} or {"polymath": {"min_bankroll": 80}}, for tools/bots_0717.py
 
 
+def experience(gp, p, n):
+    """0.9.0: Experience is kept with the career (grindline076). The fair wrote it on the player, where nothing reads it."""
+    g = getattr(gp, "G076", None)
+    if g is not None and getattr(g, "roles", None) is not None:
+        g.roles.add_exp(p, int(n))
+
+
 def build(rules):
     import grindline_rules0717 as R
     return Rulings(rules, R.load_json(FILE, rules.here))
@@ -132,7 +139,22 @@ class Rulings:
         self.nofit = []                           # 0.8.1: the same, for what a square gave and a full meter lost
         self.new080 = R.at_least(getattr(rules, "edition", None), "0.8.0")
         self.new3 = R.at_least(getattr(rules, "edition", None), "0.8.0-3")
+        self.gm094 = dict(self.doc.get("gm094") or {})
         self._setup()
+
+    def mends_094(self):
+        """True when 0.9.4 Step 3 mends are active for this season; False for older editions and pre-0.9.4 saves."""
+        play = getattr(self.gp, "PLAY", None) or {}
+        if "mends_094" in play:
+            return bool(play["mends_094"])
+        if "keepsakes_094" in play and not play["keepsakes_094"]:
+            return False
+        if "act4_093" in play and not play["act4_093"]:
+            return False
+        if "deck_85" in play and not play["deck_85"]:
+            return False
+        import grindline_rules0717 as R
+        return R.at_least(getattr(self.r, "edition", None), R.EDITION)
 
     # ------------------------------------------------------------------ switches
     def is_on(self, k):
@@ -311,9 +333,12 @@ class Rulings:
         self.home[id(p)] = int(p.housing_idx)
         self.subs[id(p)] = set()
         self.note_subs(p)
+        if self.r.get("climb") is not None:
+            self.r.get("climb").rent_paid(p)
 
     def rent_mult(self, p):
-        return float(self.m["master_squeeze"]["rent_mult"]) if self._squeezed(p) else 1.0
+        c = self.r.get("climb")                              # 0.9.1: the rent notice in act 3 of the Climb
+        return (float(self.m["master_squeeze"]["rent_mult"]) if self._squeezed(p) else 1.0) * (c.rent_mult(p) if c is not None else 1.0)
 
     def food_mult(self, p):
         return float(self.m["master_squeeze"]["food_mult"]) if self._squeezed(p) else 1.0
@@ -835,7 +860,7 @@ class Rulings:
         return int(e["hours"])
 
     def _villa_winter_bonus(self, base_clear):
-        if int(base_clear) <= 0:
+        if int(base_clear) <= 0 or not self.gp.PLAY.get("villa_winter", True):      # a season from before 0.8.4 keeps its own rule
             return 0
         seasons = (self.r.get("seasons") if hasattr(self.r, "get") else None) or getattr(self.gp, "SEASONS", None)
         if seasons is None:

@@ -1,0 +1,881 @@
+{
+ "meta": {
+  "version": "0.8.0",
+  "by": "Dexter; numbers Gandor v2; words Shakespeare; built by Duet",
+  "sources": [
+   "GRL_skills-feats-abilities_GAMERZ_v1",
+   "GRL_skills-feats-abilities_numbers_GAN_v1",
+   "GRL_0.8.0_skills_numbers_GAN_v2 (wins)",
+   "GRL_skills-answers-to-codez_GAN_v1",
+   "GRL_skills-words_SHK_v1",
+   "GRL_skills-readings-for-dexter_GAN_v1"
+  ]
+ },
+ "rules": {
+  "full_bankroll": {"classic_24": 26000},
+  "full_bankroll_step1": {"classic_24": 28000},
+  "full_meter": {
+   "one": "Your {meter} is full, so {helper} had nothing to add.",
+   "both": "Your Joy and Clout are both full, so {helper} had nothing to add.",
+   "told": "{helper} had nothing to add."
+  },
+  "commuter_ask": {
+   "text": "Commuter knows another way round.",
+   "fewer": "{k} fewer: {square}",
+   "keep": "Keep the {n}: {square}",
+   "more": "{k} more: {square}"
+  },
+  "skill_points": 6,
+  "max_skill_rank": 3,
+  "starting_feats": 2,
+  "feats_per_promotion": 1,
+  "weekly_hours_cap": 1,
+  "weekly_cash_cap": 25,
+  "food_floor": 15,
+  "food_base": 60,
+  "hours_cap_line": "You have the extra hour already.",
+  "cash_cap_line": "You already save all that a week can save.",
+  "caps_by_season": {
+   "classic_24": {
+    "hours": 1,
+    "cash": 25
+   },
+   "standard_36": {
+    "hours": 1,
+    "cash": 25
+   },
+   "extended_48": {
+    "hours": 1,
+    "cash": 25
+   },
+   "endless": {
+    "hours": 1,
+    "cash": 25
+   }
+  },
+  "opens_a_door_line": "This one still opens doors.",
+  "escape_need": 14,
+  "_escape_note": "Builder: Street Smarts says '+2 on rolls to get out of trouble on the street', and there was no such roll. So with a rank in it, Gridlock, the DMV line, the Bandit and a bad Street Wildcard each give you one d20: 14 or more and you are out of it. For Gandor to rule on."
+ },
+ "categories": [
+  {
+   "id": "work",
+   "name": "Work"
+  },
+  {
+   "id": "money",
+   "name": "Money"
+  },
+  {
+   "id": "streets",
+   "name": "Streets"
+  },
+  {
+   "id": "heart",
+   "name": "Heart"
+  }
+ ],
+ "skills": [
+  {
+   "id": "haggling",
+   "name": "Haggling",
+   "tag": "Shop and Pawn haggling",
+   "ranks": [
+    "+2 on Haggle rolls.",
+    "+4 on Haggle rolls.",
+    "+6 on Haggle rolls."
+   ],
+   "cap_group": null,
+   "effect": {
+    "haggle_bonus_per_rank": 2,
+    "bonus_per_rank": 2
+   }
+  },
+  {
+   "id": "small_talk",
+   "name": "Small Talk",
+   "tag": "Interviews, Network cards",
+   "ranks": [
+    "+1 on interviews. +1 Clout on Network cards.",
+    "+2 on interviews. +2 Clout on Network cards.",
+    "+3 on interviews. +3 Clout on Network cards."
+   ],
+   "cap_group": null,
+   "effect": {
+    "interview_bonus_per_rank": 1,
+    "network_clout_per_rank": 1,
+    "bonus_per_rank": 1
+   }
+  },
+  {
+   "id": "handy",
+   "name": "Handy",
+   "tag": "Property work, used-item flaws",
+   "ranks": [
+    "Property maintenance takes 1 hour less. Flaws cost 25% less.",
+    "Property maintenance takes 1 hour less. Flaws cost 50% less.",
+    "Property maintenance takes 1 hour less. Flaws cost 75% less."
+   ],
+   "cap_group": null,
+   "effect": {
+    "flaw_reduction_pct_per_rank": 25,
+    "maint_discount_once": 1,
+    "maint_hours_saved": 1
+   }
+  },
+  {
+   "id": "night_owl",
+   "name": "Night Owl",
+   "tag": "Overtime, Night Study",
+   "ranks": [
+    "The first hour of Overtime each week adds no Burnout.",
+    "The first 2 hours of Overtime each week add no Burnout.",
+    "The first 3 hours of Overtime each week add no Burnout. Night Study gives +1 Credential."
+   ],
+   "cap_group": null,
+   "effect": {
+    "free_ot_hours_per_rank": 1,
+    "night_study_cred_min_rank": 3,
+    "night_study_cred": 1
+   }
+  },
+  {
+   "id": "street_smarts",
+   "name": "Street Smarts",
+   "tag": "Gridlock, the DMV, the Bandit",
+   "ranks": [
+    "+2 on rolls to get out of trouble on the street.",
+    "+4 on rolls to get out of trouble on the street.",
+    "+6 on rolls to get out of trouble on the street."
+   ],
+   "cap_group": null,
+   "effect": {
+    "trap_bonus_per_rank": 2
+   }
+  },
+  {
+   "id": "book_smarts",
+   "name": "Book Smarts",
+   "tag": "Study cards, Campus, Trades Hall",
+   "ranks": [
+    "+1 Credential each time you finish a Study card or course.",
+    "+2 Credentials each time you finish a Study card or course.",
+    "+3 Credentials each time you finish a Study card or course."
+   ],
+   "cap_group": null,
+   "effect": {
+    "cred_bonus_per_rank": 1
+   }
+  },
+  {
+   "id": "budgeting",
+   "name": "Budgeting",
+   "tag": "Sunday food, fines",
+   "ranks": [
+    "$5 off food every week. Fines are 10% smaller.",
+    "$10 off food every week. Fines are 20% smaller.",
+    "$15 off food every week. Fines are 30% smaller."
+   ],
+   "cap_group": "money",
+   "effect": {
+    "food_discount_per_rank": 5,
+    "fine_cut_pct_per_rank": 10
+   }
+  },
+  {
+   "id": "market_sense",
+   "name": "Market Sense",
+   "tag": "The Exchange",
+   "ranks": [
+    "See which way 1 company leans next week. Right about 6 times in 10.",
+    "See which way 2 companies lean next week. Right about 6 times in 10.",
+    "See which way 3 companies lean next week. Right about 6 times in 10."
+   ],
+   "cap_group": null,
+   "effect": {
+    "look_ahead_odds": 7,
+    "companies_per_rank": 1,
+    "pulse_bonus_per_rank": 1,
+    "shown_odds": 6
+   }
+  },
+  {
+   "id": "people_reading",
+   "name": "People Reading",
+   "tag": "Rival disputes, Crossroads",
+   "ranks": [
+    "+2 against rivals in a dispute. See which Crossroads choices come back later.",
+    "+4 against rivals in a dispute. See which Crossroads choices come back later.",
+    "+6 against rivals in a dispute. See which Crossroads choices come back later."
+   ],
+   "cap_group": null,
+   "effect": {
+    "dispute_bonus_per_rank": 2
+   }
+  },
+  {
+   "id": "self_care",
+   "name": "Self-Care",
+   "tag": "Rest cards, Gym, Clinic",
+   "ranks": [
+    "+1 Joy from Rest cards and the Gym. Clinic bills are 10% smaller.",
+    "+2 Joy from Rest cards and the Gym. Clinic bills are 20% smaller.",
+    "+3 Joy from Rest cards and the Gym. Clinic bills are 30% smaller."
+   ],
+   "cap_group": null,
+   "effect": {
+    "joy_bonus_per_rank": 1,
+    "clinic_cut_pct_per_rank": 10
+   }
+  },
+  {
+   "id": "side_hustle",
+   "name": "Odd Jobs",
+   "tag": "Hustle cards, Payday squares",
+   "ranks": [
+    "+$10 on each Hustle card and Payday square.",
+    "+$20 on each Hustle card and Payday square.",
+    "+$30 on each Hustle card and Payday square."
+   ],
+   "cap_group": "money",
+   "effect": {
+    "cash_bonus_per_rank": 10
+   }
+  },
+  {
+   "id": "fine_print",
+   "name": "Fine Print",
+   "tag": "Insurance, buying property",
+   "ranks": [
+    "Cut-rate insurance always pays. A lot costs 5% less to buy.",
+    "Cut-rate insurance always pays. A lot costs 12% less to buy.",
+    "Cut-rate insurance always pays. A lot costs 20% less to buy."
+   ],
+   "cap_group": null,
+   "effect": {
+    "insurance_always_pays": true,
+    "insurance_bonus_per_rank": 1,
+    "closing_cut_pct": [
+     5,
+     12,
+     20
+    ]
+   }
+  },
+  {
+   "id": "commuter",
+   "name": "Commuter",
+   "tag": "The weekly commute roll",
+   "ranks": [
+    "Every second week, once you've seen your commute roll, walk 1 square more or fewer.",
+    "Every week, once you've seen your commute roll, walk 1 square more or fewer.",
+    "Every week, once you've seen your commute roll, walk 1 or 2 squares more or fewer."
+   ],
+   "cap_group": null,
+   "effect": {
+    "max_nudge": 2,
+    "decide_after_roll_rank": 3
+   }
+  },
+  {
+   "id": "neighborly",
+   "name": "Neighborly",
+   "tag": "Family, visits, promises",
+   "ranks": [
+    "+1 Joy and +1 Clout on family and neighbor stops.",
+    "+2 Joy and +2 Clout on family and neighbor stops.",
+    "+3 Joy and +3 Clout on family and neighbor stops."
+   ],
+   "cap_group": null,
+   "effect": {
+    "joy_bonus_per_rank": 1,
+    "clout_bonus_per_rank": 1
+   }
+  }
+ ],
+ "feats": [
+  {
+   "num": 1,
+   "cat": "work",
+   "id": "firm_handshake",
+   "name": "Firm Handshake",
+   "text": "+3 on every interview.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "interview_bonus": 3
+   },
+   "opens_door": false
+  },
+  {
+   "num": 2,
+   "cat": "work",
+   "id": "quick_learner",
+   "name": "Quick Learner",
+   "text": "Your first Study card each week takes 1 hour less.",
+   "cap_group": "hours",
+   "use": null,
+   "effect": {
+    "study_hours_discount": 1
+   },
+   "opens_door": false
+  },
+  {
+   "num": 3,
+   "cat": "work",
+   "id": "early_bird",
+   "name": "Early Bird",
+   "text": "Start every Monday with 1 more hour.",
+   "cap_group": "hours",
+   "use": null,
+   "effect": {
+    "regular_hours_add": 1
+   },
+   "opens_door": true
+  },
+  {
+   "num": 4,
+   "cat": "work",
+   "id": "clean_inbox",
+   "name": "Clean Inbox",
+   "text": "Every 2 weeks, skip the Clout you lose for playing no Network card.",
+   "cap_group": null,
+   "use": "2 weeks",
+   "effect": {
+    "every_n_weeks": 2
+   },
+   "opens_door": false
+  },
+  {
+   "num": 5,
+   "cat": "work",
+   "id": "second_wind",
+   "name": "Home Stretch",
+   "text": "Once a week, a Shift card in Overtime takes 1 hour less.",
+   "cap_group": "hours",
+   "use": "week",
+   "effect": {
+    "ot_hours_saved": 1
+   },
+   "opens_door": false
+  },
+  {
+   "num": 6,
+   "cat": "work",
+   "id": "good_references",
+   "name": "Good References",
+   "text": "Fail an interview, and your next try gets +3 more.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "next_try_bonus": 3
+   },
+   "opens_door": true
+  },
+  {
+   "num": 7,
+   "cat": "work",
+   "id": "transferable_skills",
+   "name": "Transferable Skills",
+   "text": "Change careers and keep 75% of your Experience, not 50%.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "pivot_exp_keep_pct": 75
+   },
+   "opens_door": false
+  },
+  {
+   "num": 8,
+   "cat": "work",
+   "id": "corner_office_eye",
+   "name": "Corner Office Eye",
+   "text": "Signature and Role cards give +2 Clout.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "clout_bonus": 2
+   },
+   "opens_door": true
+  },
+  {
+   "num": 9,
+   "cat": "money",
+   "id": "coupon_clipper",
+   "name": "Coupon Clipper",
+   "text": "$10 off food every Sunday.",
+   "cap_group": "money",
+   "use": null,
+   "effect": {
+    "food_discount": 10
+   },
+   "opens_door": false
+  },
+  {
+   "num": 10,
+   "cat": "money",
+   "id": "thrift_eye",
+   "name": "Thrift Eye",
+   "text": "Once a week, roll again when a used item turns out flawed.",
+   "cap_group": null,
+   "use": "week",
+   "effect": {
+    "rerolls": 1
+   },
+   "opens_door": false
+  },
+  {
+   "num": 11,
+   "cat": "money",
+   "id": "regular_customer",
+   "name": "Regular Customer",
+   "text": "+1 Joy for buying at the Market or QuickCup, up to 3 times a week.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "joy": 1,
+    "times_a_week": 3
+   },
+   "opens_door": false
+  },
+  {
+   "num": 12,
+   "cat": "money",
+   "id": "dividend_watcher",
+   "name": "Dividend Watcher",
+   "text": "Your shares pay a quarter more in dividends.",
+   "cap_group": "money",
+   "use": null,
+   "effect": {
+    "dividend_mult_add": 0.25
+   },
+   "opens_door": false
+  },
+  {
+   "num": 13,
+   "cat": "money",
+   "id": "lucky_ticket",
+   "name": "Lucky Ticket",
+   "text": "Your first Weekly Draw ticket costs $5, not $15.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "first_ticket_cost": 5
+   },
+   "opens_door": false
+  },
+  {
+   "num": 14,
+   "cat": "money",
+   "id": "rainy_day_jar",
+   "name": "Rainy Day Jar",
+   "text": "Every 4 weeks, a sudden bill can't take your last $200.",
+   "cap_group": null,
+   "use": "4 weeks",
+   "effect": {
+    "protected_cash": 200,
+    "cooldown_weeks": 4
+   },
+   "opens_door": false
+  },
+  {
+   "num": 15,
+   "cat": "money",
+   "id": "smart_shopper",
+   "name": "Smart Shopper",
+   "text": "A bad Haggle roll never raises the price.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "no_raise": true
+   },
+   "opens_door": false
+  },
+  {
+   "num": 16,
+   "cat": "money",
+   "id": "landlords_touch",
+   "name": "Landlord's Touch",
+   "text": "+$5 a week for each lot you own, up to $25.",
+   "cap_group": "money",
+   "use": null,
+   "effect": {
+    "rent_bonus_per_lot": 5,
+    "weekly_cap": 25
+   },
+   "opens_door": false
+  },
+  {
+   "num": 17,
+   "cat": "streets",
+   "id": "shortcut_runner",
+   "name": "Shortcut Runner",
+   "text": "Take a shortcut on the board and get 1 hour back.",
+   "cap_group": "hours",
+   "use": null,
+   "effect": {
+    "hours_back": 1
+   },
+   "opens_door": false
+  },
+  {
+   "num": 18,
+   "cat": "streets",
+   "id": "traffic_dodger",
+   "name": "Traffic Dodger",
+   "text": "Getting out of Gridlock takes 2 hours less.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "gridlock_hours_saved": 2
+   },
+   "opens_door": false
+  },
+  {
+   "num": 19,
+   "cat": "streets",
+   "id": "paperwork_pro",
+   "name": "Paperwork Pro",
+   "text": "At the Permit Office and the Audit, roll two dice, keep the higher.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "dice": 2
+   },
+   "opens_door": true
+  },
+  {
+   "num": 20,
+   "cat": "streets",
+   "id": "bodega_regular",
+   "name": "Bodega Regular",
+   "text": "Every 4 weeks, pet the Bodega Cat for +2 Joy. No card needed.",
+   "cap_group": null,
+   "use": "4 weeks",
+   "effect": {
+    "cooldown_weeks": 4,
+    "joy": 2
+   },
+   "opens_door": false
+  },
+  {
+   "num": 21,
+   "cat": "streets",
+   "id": "street_whisperer",
+   "name": "Street Whisperer",
+   "text": "On Street Wildcard and Ticker Corner, see 2 outcomes and pick 1.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "outcomes": 2
+   },
+   "opens_door": true
+  },
+  {
+   "num": 22,
+   "cat": "streets",
+   "id": "toll_pass",
+   "name": "Toll Pass",
+   "text": "Never pay the Bridge Toll.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "toll": 0
+   },
+   "opens_door": false
+  },
+  {
+   "num": 23,
+   "cat": "streets",
+   "id": "friendly_face",
+   "name": "Friendly Face",
+   "text": "Postman, Ice Cream Man, Newspaper Boy: $20 or 2 Joy more.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "cash": 20,
+    "joy": 2
+   },
+   "opens_door": true
+  },
+  {
+   "num": 24,
+   "cat": "streets",
+   "id": "detour_proof",
+   "name": "Detour Proof",
+   "text": "When a Detour drags you across town, lose 2 hours less.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "detour_hours_saved": 2
+   },
+   "opens_door": false
+  },
+  {
+   "num": 25,
+   "cat": "heart",
+   "id": "meal_prepper",
+   "name": "Meal Prepper",
+   "text": "Skip food and roll a d6. On 4 or more, no Hangry card.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "d6_min": 4
+   },
+   "opens_door": true
+  },
+  {
+   "num": 26,
+   "cat": "heart",
+   "id": "deep_sleeper",
+   "name": "Deep Sleeper",
+   "text": "Every 2 weeks, a Rest card clears 1 more Burnout or Hangry.",
+   "cap_group": null,
+   "use": "2 weeks",
+   "effect": {
+    "every_n_weeks": 2
+   },
+   "opens_door": false
+  },
+  {
+   "num": 27,
+   "cat": "heart",
+   "id": "gym_buddy",
+   "name": "Gym Buddy",
+   "text": "The Gym takes 1 hour less and gives +2 Joy.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "joy": 2,
+    "hours_saved_gym": 1
+   },
+   "opens_door": false
+  },
+  {
+   "num": 28,
+   "cat": "heart",
+   "id": "calm_under_fire",
+   "name": "Calm Under Fire",
+   "text": "Lose only half when Court or HR goes against you.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "loss_mult": 0.5
+   },
+   "opens_door": true
+  },
+  {
+   "num": 29,
+   "cat": "heart",
+   "id": "promise_keeper",
+   "name": "Promise Keeper",
+   "text": "Keep a promise and get 3 Joy and 2 Clout on top.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "joy": 3,
+    "clout": 2
+   },
+   "opens_door": false
+  },
+  {
+   "num": 30,
+   "cat": "heart",
+   "id": "homebody",
+   "name": "Homebody",
+   "text": "In a Studio, Condo or Loft, you get +2 Joy when the rent is paid.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "joy": 2
+   },
+   "opens_door": true
+  },
+  {
+   "num": 31,
+   "cat": "heart",
+   "id": "fast_recovery",
+   "name": "Fast Recovery",
+   "text": "Once a season, a 2-week Clinic stay takes 1 week.",
+   "cap_group": null,
+   "use": "season",
+   "effect": {
+    "clinic_weeks": 1
+   },
+   "opens_door": false
+  },
+  {
+   "num": 32,
+   "cat": "heart",
+   "id": "silver_lining",
+   "name": "Silver Lining",
+   "text": "A bad headline gives you +2 Joy and +1 Experience.",
+   "cap_group": null,
+   "use": null,
+   "effect": {
+    "joy": 2,
+    "xp": 1
+   },
+   "opens_door": false
+  }
+ ],
+ "abilities": [
+  {
+   "id": "corporate",
+   "path": "corporate",
+   "name": "Pull Strings",
+   "cost_hours": 0,
+   "text": "+4 on your next interview, or stop one loss of Clout.",
+   "button": "Pull Strings",
+   "effect": {
+    "interview_bonus": 4,
+    "block_clout_hits": 1
+   }
+  },
+  {
+   "id": "tech",
+   "path": "tech",
+   "name": "Quick Script",
+   "cost_hours": 0,
+   "text": "Take 1 hour off one Shift or Study card. Never below 2 hours.",
+   "button": "Run the Script",
+   "effect": {
+    "hours_saved": 1,
+    "min_hours": 2
+   },
+   "cap_group": "hours"
+  },
+  {
+   "id": "trades",
+   "path": "trades",
+   "name": "Fix It Myself",
+   "cost_hours": 0,
+   "text": "Cancel 1 flaw, 1 repair bill, or this week's property work.",
+   "button": "Fix It",
+   "effect": {
+    "cancels": 1
+   }
+  },
+  {
+   "id": "healthcare",
+   "path": "healthcare",
+   "name": "Catch Your Breath",
+   "cost_hours": 0,
+   "text": "Clear 1 Burnout or Hangry card from your hand. +2 Joy.",
+   "button": "Breathe",
+   "effect": {
+    "joy": 2,
+    "shred": 1
+   }
+  },
+  {
+   "id": "creator",
+   "path": "creator",
+   "name": "Go Live",
+   "cost_hours": 2,
+   "text": "Roll a d6. 1 to 3: $40 and 2 Clout. 4 to 6: $100 and 4 Clout.",
+   "button": "Go Live",
+   "effect": {
+    "low_cash": 40,
+    "low_clout": 2,
+    "high_cash": 100,
+    "high_clout": 4
+   }
+  },
+  {
+   "id": "finance",
+   "path": "finance",
+   "name": "Market Call",
+   "cost_hours": 0,
+   "text": "See which way 2 companies lean next week. Right about 7 times in 10.",
+   "button": "Make the Call",
+   "effect": {
+    "companies_count": 2,
+    "look_ahead_odds": 8,
+    "shown_odds": 7,
+    "free_trade": false
+   }
+  },
+  {
+   "id": "hospitality",
+   "path": "hospitality",
+   "name": "House Special",
+   "cost_hours": 0,
+   "text": "$25 off this week's food, and +3 Joy. At QuickCup or the Bodega, +5.",
+   "button": "Cook",
+   "effect": {
+    "food_off": 25,
+    "joy": 3,
+    "joy_at_square": 5,
+    "squares": [
+     2,
+     6
+    ]
+   },
+   "cap_group": "money"
+  },
+  {
+   "id": "entrepreneur",
+   "path": "entrepreneur",
+   "name": "Flash Hustle",
+   "cost_hours": 2,
+   "text": "Trade one card for $70 and draw a new one.",
+   "button": "Hustle",
+   "effect": {
+    "cash": 70,
+    "draw": 1
+   }
+  }
+ ],
+ "starter_packs": {
+  "corporate": {
+   "small_talk": 3,
+   "people_reading": 2,
+   "commuter": 1
+  },
+  "tech": {
+   "book_smarts": 3,
+   "night_owl": 2,
+   "market_sense": 1
+  },
+  "trades": {
+   "handy": 3,
+   "street_smarts": 2,
+   "budgeting": 1
+  },
+  "healthcare": {
+   "self_care": 3,
+   "neighborly": 2,
+   "night_owl": 1
+  },
+  "creator": {
+   "side_hustle": 2,
+   "small_talk": 2,
+   "self_care": 2
+  },
+  "finance": {
+   "market_sense": 3,
+   "fine_print": 2,
+   "budgeting": 1
+  },
+  "hospitality": {
+   "neighborly": 3,
+   "self_care": 2,
+   "haggling": 1
+  },
+  "entrepreneur": {
+   "side_hustle": 3,
+   "haggling": 2,
+   "commuter": 1
+  }
+ },
+ "titles": {
+  "skills_page": "What Are You Good At?",
+  "skills_sub": "Six points. Nobody is good at everything. Some people are very good at one thing.",
+  "feats_page": "What Do People Say About You?",
+  "feats_sub": "Pick two. They stay with you.",
+  "promotion_page": "A New Job, and Something New About You",
+  "promotion_sub": "Pick one. It stays with you.",
+  "suggest": "Suggest for Me"
+ }
+}

@@ -52,10 +52,70 @@ def at_least(edition, since):
     return e in NEW_RULES and NEW_RULES.index(e) >= NEW_RULES.index(since)
 
 
+def version_core(v):
+    """"0.8.6" or "0.8.4-r2" as (0, 8, 6) or (0, 8, 4); () when it is no version."""
+    try:
+        return tuple(int(x) for x in str(v or "").strip().split("-")[0].split(".")[:3])
+    except ValueError:
+        return ()
+
+
 def can_continue(doc, game_version):
+    """0.8.7: a season on today's rules opens in every build from the one that began those rules up to this one. It was a list
+    of version numbers, and 0.8.5 and 0.8.6 weren't on it, so those two could not open the seasons they had just saved."""
     ed = edition_of_save(doc)
-    gv = str((doc or {}).get("game_version") or "")
-    return ed == EDITION and gv.startswith(("0.8.1", "0.8.2", "0.8.3", "0.8.4")) or ed in OLD_SAVES_WE_CAN_PLAY
+    gv = version_core((doc or {}).get("game_version"))
+    return ed == EDITION and version_core(EDITION) <= gv <= version_core(game_version) or ed in OLD_SAVES_WE_CAN_PLAY
+
+
+def villa_winter(doc):
+    """The Villa's winter rest came with 0.8.4. A season saved before that keeps its own rule, so its replay lands on the
+    saved numbers. True for a season that has it."""
+    o = (doc or {}).get("options") or {}
+    return bool(o["villa_winter"]) if "villa_winter" in o else version_core((doc or {}).get("game_version")) >= (0, 8, 4)
+
+
+def chair_booth(doc):
+    """The Chair's free booth at the fair came with 0.8.9. A season saved before that pays as it did."""
+    o = (doc or {}).get("options") or {}
+    return bool(o["chair_booth"]) if "chair_booth" in o else version_core((doc or {}).get("game_version")) >= (0, 8, 9)
+
+
+def fair_exp(doc):
+    """The mixer at the fair gives its Experience since 0.9.0; before, it was written where nothing reads it. A season saved
+    before that goes on without."""
+    o = (doc or {}).get("options") or {}
+    return bool(o["fair_exp"]) if "fair_exp" in o else version_core((doc or {}).get("game_version")) >= (0, 9, 0)
+
+
+def city(doc):
+    """Living Crosstown came with 0.9.1. A season saved before that goes on without it."""
+    o = (doc or {}).get("options") or {}
+    return bool(o["city"]) if "city" in o else version_core((doc or {}).get("game_version")) >= (0, 9, 1)
+
+
+def deck_85(doc):
+    """The 85 base expansion cards came with 0.9.3. A season saved before that keeps its old deck."""
+    o = (doc or {}).get("options") or {}
+    return bool(o["deck_85"]) if "deck_85" in o else version_core((doc or {}).get("game_version")) >= (0, 9, 3)
+
+
+def act4_093(doc):
+    """Act 4 Final Stretch came with Step 3 of 0.9.3. Earlier saves (including Step 2-only 0.9.3) keep Act 4 off."""
+    o = (doc or {}).get("options") or {}
+    return bool(o["act4_093"]) if "act4_093" in o else False
+
+
+def keepsakes_094(doc):
+    """Story Keepsakes came with 0.9.4. Earlier saves (including 0.9.3.1) keep keepsakes off."""
+    o = (doc or {}).get("options") or {}
+    return bool(o["keepsakes_094"]) if "keepsakes_094" in o else False
+
+
+def mends_094(doc):
+    """Step 3 small mends came with 0.9.4. Earlier saves (including 0.9.3.1) keep mends_094 off."""
+    o = (doc or {}).get("options") or {}
+    return bool(o["mends_094"]) if "mends_094" in o else False
 
 
 def has_new_rules(edition):
@@ -99,7 +159,7 @@ class Rules0717:
             fn = getattr(part, "week_open", None)
             if fn is None or (t81 is not None and name == "story"):          # 0.8.1: at a table for more, a scene waits for its own player's turn
                 continue
-            if t81 is not None and name in ("brink", "finish", "seasons"):
+            if t81 is not None and name in ("brink", "finish", "seasons", "council", "coop", "rail", "city", "act4"):
                 with t81.everyone():
                     fn(week, players)
             else:
@@ -161,7 +221,7 @@ def install(gp, data, seed, diff="thick", family=False, auto=False, say=print, a
     r = Rules0717(gp, data, seed, diff, family, auto, say, ask, here, edition)
     r.add("market", grindline_market0717.build(r))
     for mod in ("grindline_projects0717", "grindline_rulings0717", "grindline_brink0717", "grindline_finish0718", "grindline_story0718",
-                "grindline_skills080", "grindline_paper080", "grindline_seasons083"):
+                "grindline_skills080", "grindline_paper080", "grindline_seasons083", "grindline_council088", "grindline_coop089", "grindline_rail090", "grindline_city091", "grindline_climb091", "grindline_act4_093", "grindline_keepsakes_094"):
         try:
             m = __import__(mod)
         except ModuleNotFoundError as exc:
@@ -169,7 +229,7 @@ def install(gp, data, seed, diff="thick", family=False, auto=False, say=print, a
                 raise
             continue
         part = m.build(r)
-        if part is not None or mod != "grindline_seasons083":
-            r.add(mod.replace("grindline_", "").replace("0717", "").replace("0718", "").replace("080", "").replace("083", ""), part)
+        if part is not None or mod not in ("grindline_seasons083", "grindline_council088", "grindline_coop089", "grindline_rail090", "grindline_city091", "grindline_climb091", "grindline_act4_093", "grindline_keepsakes_094"):
+            r.add(mod.replace("grindline_", "").replace("0717", "").replace("0718", "").replace("080", "").replace("083", "").replace("088", "").replace("089", "").replace("090", "").replace("091", "").replace("_093", "").replace("_094", ""), part)
     gp.R17 = r
     return r

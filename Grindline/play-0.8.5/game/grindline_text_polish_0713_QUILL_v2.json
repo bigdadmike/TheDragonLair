@@ -1,0 +1,279 @@
+{
+  "format": "grindline_text_polish_0713/2",
+  "date": "2026-12-20",
+  "author": "Quill (Gemini - Writer)",
+  "card": "P1_GEM-240 + P1_GEM-242 + Clock 14:56 PT Pivot Ruling + Tally Fast Track OT Warning + P1_GEM-296 Weekly Draw Anti-Spam",
+  "about": "Unified GRINDLINE 0.7.13 player-facing text polish & drop-in fixes (v2 refreshed 19:58 PT: P1_GEM-240 + all Gamerz P1_GEM-242 [QUILL] UX/signifier tags + Tally Fast Track OT warning + Clock 14:56 PT Career Pivot once-per-tier lump-sum ruling + Clock P1_GEM-296 Weekly Draw +$25 rollover / 18 town tickets). Pure ASCII, 0 exclamation marks, own-IP clean.",
+  "field_guide_and_help": {
+    "grindline_welcome072.py": {
+      "FIELD_GUIDE_LINES": [
+        "You get 28 Regular hours a week (plus up to 8 Overtime, which adds Burnout) to play cards, climb six tiers, and keep a life outside work.",
+        "Upgrade one Transport slot (up to 35h Regular with Travel Flask) and use the Career Desk [J] for active 4h Promotions, T3/T5 offers, Extra Shifts, Night Study, or an Act-2 Pivot.",
+        "Buy & improve crossover lots, stop in at neighbor add-ons, enter Monday's rolling Weekly Draw, and watch for 6 roaming Travelers plus The Crosstown Herald.",
+        "Max all four meters or hit a special win (held On the Brink into Act 4) across 36w, 48w, Endless, or 24w seasons. Press F5 any time to save and Continue."
+      ],
+      "DIFFICULTIES": {
+        "story": {
+          "label": "Story-Heavy",
+          "blurb": "Gentle start with +$400, +1 on promotion interviews, softer rivals, and a 16-Burnout Clinic cap."
+        },
+        "thick": {
+          "label": "In the Thick of It",
+          "blurb": "The standard Crosstown grind. 28h Regular + 8h Overtime, hungry rivals, and every hour counts."
+        },
+        "master": {
+          "label": "Master",
+          "blurb": "Lean start (-$100), +$10/wk food, sharper rivals, and a tight 12-Burnout Clinic cap. Optional --iron-grind restores hard Clinic loss."
+        }
+      }
+    },
+    "help_panel_f1": {
+      "title": "Crosstown Quick Guide (F1)",
+      "sections": [
+        {
+          "heading": "How a Week Works (28h Regular + 8h Overtime)",
+          "lines": [
+            "Monday opens with the Crosstown Weekly Draw (roll d6: 6 = DOUBLE Special Draw), The Crosstown Herald broadsheet, and your Life Deck hand.",
+            "Budget 28 Regular hours (up to 35h with non-stacking Transport Gear + Travel Flask). Pushing into your 8 Overtime hours adds +1 Burnout per Overtime card (max 2/wk; 1/wk in Family Table).",
+            "Walk the 40-square ring, stop in once a week at any improved lot you pass or land on, and meet 6 roaming Travelers (plus Santa during the Holiday Event).",
+            "Sunday settles rent, food, insurance, property bills, and loans. Hitting the Burnout Clinic cap triggers a 2-week Clinic Stay (-15% cash, -5 Clout, all Burnout cleared)."
+          ]
+        },
+        {
+          "heading": "Career Desk [J] & Hour Sinks",
+          "lines": [
+            "Promotions are active: open Career Desk [J] to Apply for Promotion (4h) with live pass odds. Every missed interview still awards +2 Standing and +1 pity bonus next try.",
+            "At Tier 3 and Tier 5, choose between The Fast Track (+10% pay, +1h shifts, signing bonus) and The Prestige Track (-1h shifts, Clout & Joy).",
+            "Once per season from Act 2 onward, take a 4h Career Pivot to switch paths (50% Experience kept, Tier -2 min 1, old Role Cards kept as keepsakes, new Role Drafts).",
+            "Spend spare hours on Pick Up Extra Shift (4h, [J]), Night Study (3h/$25, [J]), or 1-Lot Hands-On Maintenance (2h, [P])."
+          ]
+        },
+        {
+          "heading": "How to Win & On the Brink",
+          "lines": [
+            "Win via Four-Meter Finish (100/100/100/100, clean record), Early Retirement (owned Loft + cash cushion), Corner Office (Tier 6 before deadline), The Polymath (3 tracks + Tier 5), or Market Singularity (4+ tickers in a Boom).",
+            "Meeting a win before Act 4 puts you On the Brink: hold it until Act 4 opens to claim the crown. Simultaneous tie-break: Highest Net Worth -> 4-Meter Sum -> Earliest Brink Week -> Human wins exact ties.",
+            "Endless Crosstown turns wins into milestones and tracks a running score as prices inflate yearly."
+          ]
+        },
+        {
+          "heading": "Controls & Shortcuts",
+          "lines": [
+            "K: Unified Market Hub (Shop, Big Buys, Insurance, Stocks, Property, Counters, Weekly Draw)",
+            "J: Career / Job Board Desk | P: Properties Window | F1: Help | F5: Quick Save | Esc: Close Window",
+            "R: Fold Players Roster | M / V: Camera View | Hover a card to enlarge, click to select, double-click or press Play Card."
+          ]
+        }
+      ]
+    }
+  },
+  "career_desk_0713": {
+    "title": "Career & Job Board [J]",
+    "subtitle": "{path_name} - Tier {tier}: {job_title} | {shift_pay}/shift ({shift_h}h) | Exp: {exp}",
+    "apply_promotion": {
+      "button": "Apply for Promotion to {next_title} (4h - {chance}% pass odds)",
+      "detail": "Pay jumps to {next_pay}/shift. Active bonuses: +{bonus} (Gear, Herald & Pity). Missing still earns +2 Standing and +1 next try.",
+      "disabled_gates": "Need {missing_gates} before interviewing for {next_title}.",
+      "disabled_hours": "Need 4h left this week to interview (you have {have_h}h).",
+      "disabled_already_tried": "Already interviewed once this week. Try again next Monday.",
+      "disabled_max_tier": "You already hold the top Tier 6 chair on this path.",
+      "pass_line": "Offer signed. Welcome to Tier {tier}: {job_title} ({shift_pay}/shift).",
+      "fail_pity_line": "Close interview, no offer yet. You leave a strong impression: +2 Standing and +1 pity bonus on your next attempt."
+    },
+    "competing_offers": {
+      "window_title": "Tier {tier} Competing Offers",
+      "window_subtitle": "Two desks want your signature. Pick how you want the rest of your climb to feel.",
+      "fast_track": {
+        "title": "The Fast Track",
+        "tagline": "Longer shifts, fatter paychecks, and cash on the table today.",
+        "effect": "+10% shift pay from Tier {tier} onward, +1h per shift, and +${bonus} signing bonus right now. Note: +1h shifts push harder into Overtime.",
+        "effect_already_claimed": "+10% shift pay from Tier {tier} onward and +1h per shift (Tier {tier} lump-sum bonus already claimed this season). Note: +1h shifts push harder into Overtime.",
+        "accepted_line": "Signed The Fast Track: +10% shift pay, +1h shifts, and +${bonus} signing bonus.",
+        "roz_ticker": "Roz Tuttle: {player} took The Fast Track at Tier {tier}. Bigger checks, longer evenings."
+      },
+      "prestige_track": {
+        "title": "The Prestige Track",
+        "tagline": "Shorter shifts, sharper title, and hours handed back to your life.",
+        "effect": "-1h per shift (min 4h), +{clout} Clout{joy_clause}, and steady base pay. Frees weekly hours for Property, Study, or Heart.",
+        "effect_already_claimed": "-1h per shift (min 4h) and steady base pay (Tier {tier} lump-sum bonus already claimed this season). Frees weekly hours for Property, Study, or Heart.",
+        "accepted_line": "Signed The Prestige Track: -1h shorter shifts, +{clout} Clout{joy_clause}.",
+        "roz_ticker": "Roz Tuttle: {player} chose The Prestige Track at Tier {tier}. Shorter shifts and a very loud nameplate."
+      }
+    },
+    "career_pivot": {
+      "button": "Mid-Game Career Pivot (4h, 1/season)",
+      "detail": "Switch to any other Career Path: keep 50% Experience, start at Tier {new_tier}, keep past Role Cards as keepsakes, and draft from the new Role Deck.",
+      "disabled_act1": "Career Pivot unlocks in Act 2.",
+      "disabled_used": "You already used your one Career Pivot this season.",
+      "disabled_hours": "Need 4h left this week to pivot (you have {have_h}h).",
+      "confirm_prompt": "Pivot from {old_path} to {new_path} at Tier {new_tier} (keeping 50% Experience)? Past Role Cards stay as keepsakes; Tier 3/5 lump sums are once per tier per season.",
+      "done_line": "Fresh start: pivoted to {new_path} at Tier {new_tier} with 50% Experience carried over.",
+      "roz_ticker": "Roz Tuttle: Bold move on the ring - {player} just pivoted careers into {new_path}."
+    },
+    "repeatable_hour_sinks": {
+      "sink_extra_shift": {
+        "button": "Pick Up Extra Shift (4h, 1/wk)",
+        "detail": "Earn +{pay} (half a shift) and +1 Experience. Uses Regular hours first; Overtime adds +1 Burnout.",
+        "disabled_used": "Already picked up an Extra Shift this week.",
+        "disabled_hours": "Need 4h left this week (you have {have_h}h).",
+        "result_line": "Extra Shift logged: +{pay} cash and +1 Experience."
+      },
+      "sink_night_study": {
+        "button": "Night Study Session (3h, $25, 1/wk)",
+        "detail": "Gain +3 Credentials and +1 Experience at the evening library table.",
+        "disabled_used": "Already completed Night Study this week.",
+        "disabled_cash": "Need $25 for study materials (you have {have_cash}).",
+        "disabled_hours": "Need 3h left this week (you have {have_h}h).",
+        "result_line": "Quiet lamps, crisp notes: +3 Credentials and +1 Experience."
+      },
+      "sink_property_maintenance": {
+        "button": "Hands-On Maintenance (2h, 1 Lot, 1/wk)",
+        "detail": "Pick ONE owned lot: waive 50% of its Sunday upkeep, prevent its repair roll this week, and gain +1 Joy.",
+        "picker_title": "Choose One Lot to Maintain (2h)",
+        "disabled_no_lots": "Buy a property lot first to unlock Hands-On Maintenance.",
+        "disabled_used": "Already completed Hands-On Maintenance this week.",
+        "disabled_hours": "Need 2h left this week (you have {have_h}h).",
+        "result_line": "Rolled up your sleeves at {lot_name}: 50% Sunday upkeep waived, repair roll skipped on this lot, and +1 Joy."
+      }
+    }
+  },
+  "shops_cards_and_transport": {
+    "haggle_full_rule": "Haggle (1/visit): Roll d20 + Clout/10 vs 14. Success takes 25% off everything here this visit; miss by 5+ and prices rise 10%.",
+    "unavailability_templates": {
+      "short_cash": "Need {need}, you have {have}",
+      "short_hours": "Need {need}h, you have {have}h",
+      "locked_act": "Opens in Act {act}",
+      "locked_tier": "Requires Tier {tier}",
+      "locked_lap1": "Opens after your first lap (or Act 2)",
+      "sold_out": "Sold out this week",
+      "already_owned": "Already owned",
+      "limit_reached": "Weekly limit reached ({held}/{max})"
+    },
+    "bargain_flaw_lines": {
+      "generic_card": "Half price. 1-in-6 chance each play fizzles (card or charge spent, no effect).",
+      "escooter": "Half price. Bargain flaw: battery hiccup can cost 2 hours on a bad week.",
+      "hatchback": "Half price. Bargain flaw: surprise garage repair can hit for $100.",
+      "espresso": "Half price. Bargain flaw: sputtery steam valve can cost 2 hours.",
+      "smarthome": "Half price. Bargain flaw: quirky app fees can nick you for $40.",
+      "refurb_laptop": "Half price. Bargain flaw: weak battery costs -1 hour each week.",
+      "commuter_bike": "Half price. Bargain flaw: slipping chain costs $40 each month."
+    },
+    "transport_gear_updated_desc": {
+      "escooter": {
+        "desc": "Transport Gear (non-stacking): +2 Regular hours/wk (highest transport only; 50% trade-in on upgrade) and +2 Joy. Bargain flaw: battery hiccup can cost 2h.",
+        "flavor": "Zips past Southside traffic while your hair does whatever it wants."
+      },
+      "hatchback": {
+        "desc": "Transport Gear (non-stacking): +4 Regular hours/wk (highest transport only; 50% trade-in on upgrade) and +6 Joy. Bargain flaw: $100 repair risk.",
+        "flavor": "Three previous owners, one loyal heater, and trunk room for a whole move."
+      },
+      "suv": {
+        "desc": "Transport Gear (non-stacking): +6 Regular hours/wk (max 35h Regular w/ Travel Flask; 50% trade-in on upgrade), +15 Joy, and Transit Strike immunity. Retail only.",
+        "flavor": "Whisper-quiet cabin with heated seats and zero sympathy for bus schedules."
+      },
+      "trade_in_confirm": "Trade in your {old_name} for {credit} (50% retail credit) toward {new_name} (net cost {net_cost})?"
+    },
+    "new_counter_cnt_press_pass": {
+      "id": "cnt_press_pass",
+      "name": "Herald Press Pass",
+      "desc": "Traveler counter: softens bad Newspaper Boy Headline cards (cuts cash losses in half and blocks Burnout).",
+      "flavor": "Laminated lanyard that gets you past the velvet rope and out of page six."
+    }
+  },
+  "property_v3_and_weekly_draw_v3": {
+    "property_effect_updates": {
+      "solar_roof_effect_line": "+{rent_add} rent, +{income_add}/wk income, $0 upkeep, 35% off lot upkeep, -40% repair chance, counters Rolling Blackout, 2x Solar Grid Credit.",
+      "bnb_summary": "1.1x build cost, {slots} add-on slots, Sunday guest nights paid by the bank ({rate}/guest, cap 4, 2x Fair Week; Hospitality +15%), Stay the Night, and Traveler lodging."
+    },
+    "weekly_draw_v3_fixes": {
+      "drum_odds_line": "Monday's Drum: {seat_tickets} player tickets + {town_tickets} town tickets | Current Pot: {pot} (Town win rolls over +$25; d6=6 pays DOUBLE).",
+      "ticket_buying_city_desk": "Buy Weekly Draw Ticket ($15, 0h) - {held}/3 held for Monday's drum.",
+      "roz_town_win_rollover": [
+        "Roz Tuttle: Ticket #{ticket_no} goes to {town_winner} for {pot}. Next Monday's pot rolls over +$25.",
+        "Roz Tuttle: The neighborhood takes the pot - {town_winner} wins {pot} on #{ticket_no}, and next week's drum climbs +$25."
+      ],
+      "roz_special_draw_town_win_rollover": [
+        "Roz Tuttle: DOUBLE Special Draw goes to {town_winner} on #{ticket_no} for {pot}. The base pot still rolls over +$25 for next Monday.",
+        "Roz Tuttle: A double pot of {pot} lands in {town_winner}'s lap on #{ticket_no}, rolling next week's drum up +$25."
+      ],
+      "town_winner_replacement_no_okafor": {
+        "replaced": "Mrs. Okafor of Laundry Line",
+        "name": "Mr. Delgado of Southside Shoe Repair",
+        "blurb": "Mr. Delgado of Southside Shoe Repair plans to buy a brighter awning and two fresh stools."
+      }
+    }
+  },
+  "travellers_herald_and_brink_fixes": {
+    "bodyguard_expiry_ticker": "Roz Tuttle: Gus the Bodyguard tipped his umbrella and clocked off {player}'s 4-week contract. Watch your alleys.",
+    "tax_collector_lines": {
+      "zero_skip": "Milton Ledger checks your balance, sees $0 on the ledger, tips his spectacles, and walks on.",
+      "halved_insurance": "You present your active insurance policy. Milton Ledger nods politely and cuts the assessment in half to {cash}.",
+      "halved_accountant": "Your Accountant on Retainer cites Municipal Footnote 9. Milton sighs and settles for half ({cash})."
+    },
+    "postman_nw_leader_tip": "Postmarked market note: {leader} currently leads Crosstown at {nw} net worth.",
+    "clown_protection_note": "Signature, Role, Starter, and Keepsake cards stay safe in your hand, and any swapped cards return home on Sunday.",
+    "bandit_family_table_skip": "Ricky Slate sees it is Family Table night, tips his cap politely, and walks straight past {player}.",
+    "on_the_brink_tie_break_tooltip": "If multiple seats hold On the Brink when Act 4 starts: Highest Net Worth -> 4-Meter Sum -> Earliest Brink Week -> Human wins exact ties.",
+    "herald_counter_specific_saved_lines": {
+      "cnt_cooling_fan": {
+        "news_wx_heat_wave": "Your Desk Fan hums at speed three, turning the Heat Wave into a cool +1 Joy breeze.",
+        "default_calendar_jigsaw": "Your Desk Fan keeps the office cool and your head clear, canceling the -1h distraction from Calendar Jigsaw."
+      },
+      "cnt_umbrella": {
+        "news_wx_heat_wave": "Your Folding Umbrella doubles as crisp shade on the walk, adding +2 Joy during the Heat Wave.",
+        "default_rain": "Your Folding Umbrella shrugs off the sideways rain, canceling the storm's -1h and -2 Joy penalties."
+      },
+      "cnt_backup_power_bank": {
+        "news_wx_rolling_blackout": "Your Backup Power Bank keeps your desk lit through the Rolling Blackout, cutting the hour loss in half.",
+        "default_outage_or_jigsaw": "Your Backup Power Bank keeps your tools online while Crosstown scrambles, turning a disruption into steady progress."
+      }
+    },
+    "shakespeare_1034_fixes_included": {
+      "grindline_cutins_devon_steal": "Borrowed your lunch slot. And your lunch.",
+      "grindline_cutins_i_not_today": "shut the door before the nonsense even lands.",
+      "exp_nightmarket_roz_crate": "Someone cracked open a back-room crate at the Night Market. Either rent's paid or they own twelve lampshades.",
+      "exp_nightmarket_roz_bench": "The Night Market soldering bench fixed a bargain e-scooter that hasn't climbed a hill since spring.",
+      "exp_nightmarket_roz_velvet": "Barnaby Quill actually rented a table at the Night Market. The suitcase must be getting heavy."
+    }
+  },
+  "gamerz_0713_ux_signifiers": {
+    "hour_bar_two_zone": {
+      "regular_label": "Regular: {used}/{cap}h",
+      "overtime_label": "OT: {ot_used}/8h | +1 Burnout/card",
+      "hover_tooltip": "28h Base + {transport_h}h {transport_name} + {flask_h}h Travel Flask = {reg_cap}h Regular (35h max) + 8h Overtime. Unused Regular hours pay $5/h Sunday.",
+      "ot_warning_normal": "Enters Overtime (+1 Burnout; {ot_b_used}/{ot_b_cap} cap this week)",
+      "ot_warning_earbuds": "Enters Overtime (1st Burnout blocked by Earbuds)",
+      "ot_warning_capped": "Enters Overtime (weekly Burnout cap reached)",
+      "end_week_sinks_hint": "{rem_reg}h Regular left ({idle_pay} Idle Pay) - or open [J] Extra Shift / Night Study, [P] Maintain Lot."
+    },
+    "transport_shop_card_states": {
+      "owns_none": "Transport slot (non-stacking): sets Regular hours to {new_reg}h.",
+      "owns_lower": "Replaces {old_name} | 50% trade-in (-{credit}) -> Net {net_cost} (+{delta_h}h Regular).",
+      "owns_same_or_higher": "Already own {best_name} (+{best_h}h Regular)."
+    },
+    "career_desk_signifiers": {
+      "promo_ready_badge": "[J] Promo Ready",
+      "promo_jump_line": "Tier {cur_tier} -> Tier {next_tier}: {next_title} ({cur_pay} -> {next_pay}/shift)",
+      "promo_odds_line": "Pass Chance: {chance}% (need {need_roll}+ on d20 | Bonus +{bonus}: {breakdown})",
+      "promo_safety_net_line": "On fail: +2 Standing & +1 permanent Pity on next try.",
+      "pivot_confirmation_receipt": "1 pivot per season | Tier {old_tier} -> Tier {new_tier} | Experience {old_exp} -> {new_exp} (50%) | Past Role Cards stay as keepsakes; Tier 3/5 lump sums are once per tier per season; future Role Drafts switch to {new_path}."
+    },
+    "property_maintenance_per_lot": {
+      "lot_maintain_button": "Maintain (2h): Save {upkeep_saved} upkeep + block repair + +1 Joy",
+      "lot_maintained_stamp": "Maintained this week",
+      "lot_maintain_disabled_used": "1 lot/week limit (used on {used_lot})"
+    },
+    "weekly_draw_transparency": {
+      "odds_now_line": "Your odds if drawn now: {your_tickets} / {total_tickets} (~{pct}%).",
+      "rollover_rule_line": "If the Town wins, +$25 rolls into next Monday's pot (up to $600)."
+    },
+    "traveller_road_watch": {
+      "hostile_armed": "{traveller} {dist} sq ahead - {counter_name} armed",
+      "hostile_unprotected": "{traveller} {dist} sq ahead - no {counter_name}",
+      "santa_standee_badge": "Holiday Event"
+    },
+    "on_the_brink_readout": {
+      "tie_break_short": "Tied finish order: 1. Net Worth -> 2. 4-Meter Sum -> 3. Earliest Brink Wk -> 4. You"
+    }
+  }
+}

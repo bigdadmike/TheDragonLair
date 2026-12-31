@@ -1,0 +1,68 @@
+{
+ "_about": "v2, with Oracle's three answers of 07:52: rivals no longer play cards on you, Burnout can't end these weeks, and dreams, people and story still count while winning, speed and money records do not. GRINDLINE 0.7.18, 'Finish My Season': somebody has won, and the player lives out the weeks that are left. Shakespeare, 2026-12-22. {who} the winner's short name, {name} yours, {n} the week of the win, {left} weeks left.",
+ "show_the_button_when": "at least one week is left. Never on the last week.",
+ "last_page_first_time": {
+  "button": "Finish My Season",
+  "help_rival_won": "{who} has won. The rest of the year is still yours.",
+  "help_you_won": "You have won. Nobody says you have to go home yet."
+ },
+ "first_monday": {
+  "rival_won": {
+   "title": "The Rest of the Year",
+   "line": "{who} has Crosstown, and the paper has printed it. You have {left} weeks, a dream and five people who still expect you on Sunday."
+  },
+  "rival_won_one_week": {
+   "title": "The Rest of the Year",
+   "line": "{who} has Crosstown, and the paper has printed it. You have one week left, a dream and five people. That is plenty for a week."
+  },
+  "you_won": {
+   "title": "The Rest of the Year",
+   "line": "It's in the paper. You won. There are {left} weeks left and nothing to prove, so you could try enjoying them."
+  },
+  "you_won_one_week": {
+   "title": "The Rest of the Year",
+   "line": "It's in the paper. You won. There is one week left and nothing to prove."
+  },
+  "button": "Good Morning",
+  "small_print": "Nobody plays cards on you now. Your dream, your people and your story still count. Records for winning, speed and money are closed."
+ },
+ "ribbon": {
+  "rival_won": "{who} won in week {n}. This part is yours.",
+  "you_won": "You won in week {n}. This part is for you."
+ },
+ "goals_page": "The season is won. These are for your own wall now.",
+ "you_get_there_too": {
+  "title": "You Got There Too",
+  "line": "{who} was first, in week {n}. You were next, and you still had time for supper. The Herald gives it a corner of page two.",
+  "button": "I'll Take the Corner"
+ },
+ "stop_early": {
+  "menu_button": "End the Year Here",
+  "title": "End the Year Here?",
+  "line": "The last page prints with what you have today. You can't come back to this season after that.",
+  "yes": "Print It",
+  "no": "Not Yet"
+ },
+ "last_page_second_time": {
+  "headline_you_got_there": "{name} Gets There Too",
+  "headline_dream": "{name} Finishes What {name} Started",
+  "headline_plain": "{name} Stayed for the Whole Year",
+  "under_headline_rival": "{who} won Crosstown in week {n}. You stayed for the rest of it.",
+  "under_headline_you": "You won Crosstown in week {n}, and then you stayed."
+ },
+ "herald_after_the_win": [
+  "THE RACE IS OVER. Residents report that Monday came anyway.",
+  "{who} HAS BEEN SEEN SITTING DOWN. Witnesses disagree about how long.",
+  "NO STANDINGS THIS WEEK. Roz Tuttle has printed a soup recipe where they used to go.",
+  "LOCAL WINNER ASKS WHAT PEOPLE DO ON WEDNESDAYS. Several people offer to show them.",
+  "TROPHY CASE AT CITY HALL FOUND TO CONTAIN ONE TROPHY AND A SANDWICH. The sandwich is newer.",
+  "CROSSTOWN HAS A WINNER. It also has potholes. The paper will be covering both."
+ ],
+ "burnout_in_these_weeks": {
+  "title": "Too Much",
+  "line": "You are worn out, and it costs you the usual. It can't end your year, though. Not this part of it. Go and lie down.",
+  "button": "Lie Down"
+ },
+ "rival_card_that_would_have_hit_you": "{who} looks at you, thinks about it, and puts the card away.",
+ "stands_unless": "Gandor objects by noon."
+}

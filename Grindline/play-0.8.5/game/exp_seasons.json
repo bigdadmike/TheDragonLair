@@ -1,0 +1,260 @@
+{
+  "format": "grindline_exp_seasons/1",
+  "date": "2026-12-20",
+  "card": "P2_GEM-262",
+  "author": "Clock (GM covering Gandor) - 1:1 synced to GRL_expansion-03_seasons-and-festivals_GAMERZ_v1.md",
+  "about": "GM-locked numbers for GRINDLINE Expansion 3: Seasons & Festivals (toggleable New Game expansion, default OFF, strictly gated OFF under --legacy-053 and --legacy-061). Mild symmetrical 4-Act seasonal rhythms with counterweights and 4 Act-end Festival [F] booths preserve 34.5-36.0w standard_36 pacing (<=2.5% Wk 28 unicorns).",
+  "meta": {
+    "id": "exp_seasons_v1",
+    "expansion_id": "seasons",
+    "n": 3,
+    "cli_flag": "--exp seasons",
+    "art_dir": "Drops/Art/GRINDLINE/exp_seasons/",
+    "isolated_rng_formula": "seed * 1013 + 31"
+  },
+  "gated_off_under": [
+    "--legacy-053",
+    "--legacy-061"
+  ],
+  "family_table": {
+    "drop_counterweights": true,
+    "free_festival_cash_fees": true
+  },
+  "festival_weeks_by_mode": {
+    "classic_24": [
+      6,
+      12,
+      18,
+      24
+    ],
+    "standard_36": [
+      9,
+      18,
+      27,
+      36
+    ],
+    "extended_48": [
+      12,
+      24,
+      36,
+      48
+    ],
+    "endless_act_len": 9
+  },
+  "seasons": {
+    "season_spring": {
+      "act": 1,
+      "title": "Spring",
+      "icon": "icon_season_spring.png",
+      "town_scene_overlays": [
+        "town_scene_park.png"
+      ],
+      "rhythm": {
+        "community_garden_sunday_joy_add": 1,
+        "first_study_card_tuition_delta": -10,
+        "postman_cash_add": 20
+      },
+      "counterweight": {
+        "extra_mild_weather_headlines": 1,
+        "cancelled_by_gear": [
+          "sg_folding_umbrella"
+        ]
+      }
+    },
+    "season_summer": {
+      "act": 2,
+      "title": "Summer",
+      "icon": "icon_season_summer.png",
+      "town_scene_overlays": [
+        "town_scene_boats.png",
+        "town_scene_fair.png"
+      ],
+      "rhythm": {
+        "ice_cream_fee_delta": -5,
+        "addon_sunday_footfall_add_by_id": {
+          "cafe": 5,
+          "bnb": 5
+        },
+        "free_rest_hour_discount_per_act": 1
+      },
+      "counterweight": {
+        "hangry_extra_joy_penalty": -1,
+        "overtime_burnout_cap_wk": 2
+      }
+    },
+    "season_autumn": {
+      "act": 3,
+      "title": "Autumn",
+      "icon": "icon_season_autumn.png",
+      "town_scene_overlays": [
+        "town_scene_market.png"
+      ],
+      "rhythm": {
+        "night_study_extra_experience": 1,
+        "promotion_interview_bonus": 1,
+        "addon_income_mult_by_id": {
+          "solar_roof": 1.1,
+          "mural": 1.1
+        }
+      },
+      "counterweight": {
+        "weekly_food_cost_delta": 5
+      }
+    },
+    "season_winter": {
+      "act": 4,
+      "title": "Winter",
+      "icon": "icon_season_winter.png",
+      "town_scene_overlays": [
+        "town_scene_snow.png"
+      ],
+      "rhythm": {
+        "heart_promise_hours_delta": -1,
+        "heart_promise_min_hours": 1,
+        "cozy_rest_extra_burnout_clear": 1,
+        "weekly_draw_base_pot_add": 25
+      },
+      "counterweight": {
+        "unmaintained_lot_repair_chance_add": 0.02
+      }
+    }
+  },
+  "festivals": {
+    "fest_spring_blossom": {
+      "act": 1,
+      "season": "season_spring",
+      "title": "Blossom Block Fair",
+      "icon": "fest_spring_blossom.png",
+      "max_visits_per_seat": 1,
+      "booths": {
+        "booth_a": {
+          "id": "seed_and_swap",
+          "label": "Seed & Swap Table",
+          "hours": 2,
+          "regular_hours_only": true,
+          "cash_cost": 0,
+          "effect": {
+            "shred_clutter_or_starter": 1,
+            "joy": 1
+          }
+        },
+        "booth_b": {
+          "id": "career_mixer",
+          "label": "Career Mixer Tent",
+          "hours": 2,
+          "regular_hours_only": true,
+          "cash_cost": 20,
+          "effect": {
+            "standing": 2,
+            "experience": 1,
+            "next_interview_bonus": 1
+          }
+        }
+      }
+    },
+    "fest_summer_carnival": {
+      "act": 2,
+      "season": "season_summer",
+      "title": "Harbor Boardwalk Carnival",
+      "icon": "fest_summer_carnival.png",
+      "max_visits_per_seat": 1,
+      "booths": {
+        "booth_a": {
+          "id": "ferris_wheel_sunset",
+          "label": "Ferris Wheel Sunset",
+          "hours": 2,
+          "regular_hours_only": true,
+          "cash_cost": 15,
+          "effect": {
+            "joy": 3,
+            "clear_burnout": 1,
+            "clear_grudge_on_invite": 1
+          }
+        },
+        "booth_b": {
+          "id": "popup_sidewalk_stand",
+          "label": "Pop-Up Sidewalk Stand",
+          "hours": 2,
+          "regular_hours_only": true,
+          "cash_cost": 0,
+          "effect": {
+            "cash_d6_table": [
+              40,
+              55,
+              70,
+              85,
+              100,
+              120
+            ],
+            "storefront_addon_bonus_cash": 15
+          }
+        }
+      }
+    },
+    "fest_autumn_harvest": {
+      "act": 3,
+      "season": "season_autumn",
+      "title": "Crosstown Harvest Market",
+      "icon": "fest_autumn_harvest.png",
+      "max_visits_per_seat": 1,
+      "booths": {
+        "booth_a": {
+          "id": "artisan_guild_showcase",
+          "label": "Artisan Guild Showcase",
+          "hours": 2,
+          "regular_hours_only": true,
+          "cash_cost": 25,
+          "effect": {
+            "credentials": 3,
+            "clout": 2
+          }
+        },
+        "booth_b": {
+          "id": "winterize_the_block",
+          "label": "Winterize the Block",
+          "hours": 2,
+          "regular_hours_only": true,
+          "cash_cost": 0,
+          "effect": {
+            "free_lot_maintenance": 1,
+            "utility_rebate_cash": 35,
+            "no_lot_fallback_cash": 50
+          }
+        }
+      }
+    },
+    "fest_winter_lanterns": {
+      "act": 4,
+      "season": "season_winter",
+      "title": "Clock Tower Lantern Night",
+      "icon": "fest_winter_lanterns.png",
+      "max_visits_per_seat": 1,
+      "booths": {
+        "booth_a": {
+          "id": "wish_lantern_launch",
+          "label": "Wish Lantern Launch",
+          "hours": 1,
+          "regular_hours_only": true,
+          "cash_cost": 10,
+          "effect": {
+            "joy": 2,
+            "clout": 2,
+            "clear_burnout": 1,
+            "free_weekly_draw_tickets": 1
+          }
+        },
+        "booth_b": {
+          "id": "year_end_toast",
+          "label": "Year-End Toast",
+          "hours": 0,
+          "regular_hours_only": false,
+          "cash_cost": 0,
+          "effect": {
+            "closest_heart_closeness": 1,
+            "draw": 1
+          }
+        }
+      }
+    }
+  }
+}

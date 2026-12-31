@@ -241,6 +241,9 @@ class Seasons:
         return list(self.fair()[1]["booths"].values())
 
     def fee(self, p, b):
+        co = self.gp.council_on() if hasattr(self.gp, "council_on") else None        # 0.8.9: with the Council too, the Chair's booth is free
+        if co is not None and co.errand_free(p) and self.gp.PLAY.get("chair_booth", True):
+            return 0
         return 0 if self.family else int(b.get("cash_cost", 0))
 
     def _rival_booth(self, p):
@@ -256,7 +259,7 @@ class Seasons:
             return "One booth for each player"
         if int((ctx or {}).get("rem_regular", 99)) < int(b["hours"]):
             return f"Needs {b['hours']} hours"
-        if p.cash < self.fee(p, b):
+        if self.fee(p, b) and p.cash < self.fee(p, b):          # 0.8.8: "You need $0" when you owed money
             return f"You need {money(self.fee(p, b))}"
         if b["id"] == "seed_and_swap" and not self._can_shred(p):
             return "No card to trade away"
@@ -396,7 +399,8 @@ class Seasons:
             out = ([f"You traded away {gone} for good."] if gone else []) + [", ".join(self._points(p, joy=int(e["joy"]))) + "."]
         elif i == "career_mixer":
             pts = self._points(p, clout=int(e["standing"]))
-            p.experience = int(getattr(p, "experience", 0) or 0) + int(e["experience"])
+            if self.gp.PLAY.get("fair_exp", True):
+                RL.experience(self.gp, p, int(e["experience"]))
             p.next_interview_bonus = int(getattr(p, "next_interview_bonus", 0) or 0) + int(e["next_interview_bonus"])
             out = [", ".join(pts) + ", +1 Experience.", "You add 1 to your next interview."]
         elif i == "ferris_wheel_sunset":

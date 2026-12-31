@@ -1,0 +1,136 @@
+{
+  "format": "grindline_0714_living_crosstown_text/1",
+  "date": "2026-12-20",
+  "author": "Quill (Gemini - Writer)",
+  "source_spec": "Drops/GRINDLINE/design/GRL_0713-systems-ux-pass-and-0714-spec_GAMERZ_v1.md (Part 2)",
+  "about": "Pre-drafted player-facing Crosstown copy for GRINDLINE 0.7.14 'Living Crosstown' (Endless Year-2+ Annual City Themes, 4 Civic Milestones, and District Rivalry / Block Partners + Family Table Friendly Block Showcase). All proposed numbers tokenized for Clock's GM pass. Pure ASCII, 0 exclamation marks, own-IP clean.",
+  "endless_annual_city_themes": {
+    "year_green_crosstown": {
+      "name": "Year of Green Crosstown",
+      "herald_headline": "CROSSTOWN DECLARES THE YEAR OF GREEN BLOCKS",
+      "herald_dek": "City Hall celebrates solar rooftops, raised cedar beds, and neighbors who keep their own stoops tidy.",
+      "roz_ticker": "Roz Tuttle: Happy Year {year}, Crosstown. Solar panels and Community Gardens are the talk of the ring.",
+      "tooltip": "Annual Theme (Year {year}): Community Gardens & Solar Roofs earn +{pct}% bonus; Weather headlines appear more often; Hands-On Maintenance shines."
+    },
+    "year_small_business": {
+      "name": "Year of Small Business",
+      "herald_headline": "SMALL BUSINESS BOOM LIGHTS UP EVERY CORNER",
+      "herald_dek": "Sidewalk tables, striped awnings, and cozy guest houses draw extra foot traffic across all four districts.",
+      "roz_ticker": "Roz Tuttle: Year {year} belongs to the storefronts. Cafes, Corner Shops, and B&Bs have lines out the door.",
+      "tooltip": "Annual Theme (Year {year}): Cafes, Corner Shops & B&Bs earn +{pct}% bonus footfall; Night Market stalls offer a bonus discount."
+    },
+    "year_commute": {
+      "name": "Year of the Commute",
+      "herald_headline": "EXPRESS SIGNALS ROLL OUT ACROSS THE RING",
+      "herald_dek": "Fresh bike lanes, half-fare Crosstown Station transfers, and brisker foot traffic keep every block moving.",
+      "roz_ticker": "Roz Tuttle: Year {year} is the Year of the Commute. Half-fare Station transfers and Travelers moving at a brisk clip.",
+      "tooltip": "Annual Theme (Year {year}): Crosstown Station shortcuts are half-fare; Transport & Movement cards shine; Travelers walk +1 square faster."
+    },
+    "year_arts_and_press": {
+      "name": "Year of the Arts & Press",
+      "herald_headline": "MURALS AND MORNING EDITIONS TAKE CENTER STAGE",
+      "herald_dek": "Fresh paint brightens brick walls while the Herald street desk spotlights Crosstown's creators and hosts.",
+      "roz_ticker": "Roz Tuttle: Year {year} brings fresh paint and kinder ink. Murals glow, good headlines lift spirits, and old grudges cool faster.",
+      "tooltip": "Annual Theme (Year {year}): Murals, Creator/Hospitality shifts & good Newspaper Boy headlines earn bonus Clout/Joy; Rival Grudges cool 1 week faster."
+    }
+  },
+  "endless_civic_milestones": {
+    "ms_year2_neighborhood_pillar": {
+      "year": 2,
+      "name": "Neighborhood Pillar",
+      "race_strip_label": "Pillar (Y2)",
+      "goal_line": "Own 2+ improved properties in one district and hold 0 Burnout/Hangry for 4 straight weeks.",
+      "unlock_toast": "Civic Milestone Unlocked: Neighborhood Pillar. Your district throws a free Neighborhood Festival.",
+      "plaque_text": "Civic Plaque - Neighborhood Pillar: Built a thriving block without burning out.",
+      "roz_ticker": "Roz Tuttle: {player} earned the Neighborhood Pillar plaque. String lights are up and everyone on the block gets a lift."
+    },
+    "ms_year3_master_of_crafts": {
+      "year": 3,
+      "name": "Master of Crafts",
+      "race_strip_label": "Crafts (Y3)",
+      "goal_line": "Reach Tier 6 in one Career Path, or pivot careers and reach Tier 5 in a second path.",
+      "unlock_toast": "Civic Milestone Unlocked: Master of Crafts. Permanent +1 edge on interviews and career events.",
+      "plaque_text": "Civic Plaque - Master of Crafts: Earned respect across Crosstown's career ladder.",
+      "roz_ticker": "Roz Tuttle: {player} claimed the Master of Crafts plaque. Every hiring panel in Midtown knows that name now."
+    },
+    "ms_year4_crosstown_patron": {
+      "year": 4,
+      "name": "Crosstown Patron",
+      "race_strip_label": "Patron (Y4)",
+      "goal_line": "Complete 2 Heart Ambition milestones and fund the Civic Endowment ({cost}).",
+      "unlock_toast": "Civic Milestone Unlocked: Crosstown Patron. Pick 1 owned lot to freeze its upkeep against Endless inflation.",
+      "plaque_text": "Civic Plaque - Crosstown Patron: Funded the Civic Endowment and kept their Heart intact.",
+      "roz_ticker": "Roz Tuttle: {player} funded the Civic Endowment and earned the Crosstown Patron plaque. City Hall even spelled the brass plate right."
+    },
+    "ms_year5_clock_tower_key": {
+      "year": 5,
+      "name": "Key to the Clock Tower",
+      "race_strip_label": "Clock Key (Y5+)",
+      "goal_line": "Finish a full Endless year at 2.0x inflation with all 4 meters at 85 or higher.",
+      "unlock_toast": "Civic Milestone Unlocked: Key to the Clock Tower. Gold Star added to your Final Herald legacy banner.",
+      "plaque_text": "Gold Star - Key to the Clock Tower: Thrived at peak Crosstown inflation with life in balance.",
+      "roz_ticker": "Roz Tuttle: Hats off to {player} - another Gold Star on the Key to the Clock Tower banner."
+    }
+  },
+  "district_rivalry_and_partners": {
+    "badges": {
+      "block_partners": {
+        "label": "Block Partners",
+        "tooltip": "{district} is in Neighborhood Harmony: complementary lots with no Grudge. Bonus Sunday footfall/Joy and friendly Local Favorite stops."
+      },
+      "district_rivalry": {
+        "label": "District Rivalry",
+        "tooltip": "{district} is in a friendly turf battle between {owner_a} and {owner_b}. Landing on {event_square} triggers a Block Showdown."
+      },
+      "friendly_block_showcase": {
+        "label": "Block Showcase",
+        "tooltip": "Family Table Showcase in {district}: both neighbors share +{joy} Joy and +{cash} footfall when someone visits {event_square}."
+      }
+    },
+    "local_favorite_choice": {
+      "title": "Local Favorite on {district}",
+      "prompt": "The neighbors on {district} have the block humming in harmony. Stop by the corner table?",
+      "button": "Enjoy Local Favorite (0h: +{joy} Joy, owners earn +{bonus})",
+      "result": "Warm hellos from both stoops on {district}. +{joy} Joy, and the block owners pocket +{bonus}."
+    },
+    "friendly_block_showcase_event": {
+      "title": "Friendly Block Showcase ({district})",
+      "body": "{owner_a} and {owner_b} set up matching sidewalk tables on {district}. Everyone walks away smiling: +{joy} Joy and +{cash} footfall each.",
+      "roz_ticker": "Roz Tuttle: Sweet neighborhood spirit in {district} - {owner_a} and {owner_b} turned a busy corner into a Block Showcase."
+    },
+    "block_showdown_events": {
+      "showdown_price_war": {
+        "title": "Block Showdown: Morning Price War",
+        "prompt": "Chalkboard signs outside {owner_a}'s and {owner_b}'s storefronts in {district} are competing penny for penny.",
+        "truce_label": "Broker a Cooperative Truce (clear Grudge, +{joy} Joy each)",
+        "truce_result": "Both owners swap pastries across the curb and shake hands. Grudge cleared and +{joy} Joy all around.",
+        "push_label": "Back a Competitive Push (+{cash} / +{clout} Clout; rival -{rival_footfall} footfall)",
+        "push_result": "You pick a side in the {district} price war, drawing the lunch crowd (+{cash}, +{clout} Clout)."
+      },
+      "showdown_chalk_off": {
+        "title": "Block Showdown: Sidewalk Chalk-Off",
+        "prompt": "Bright pastel art spills down {district}'s crosswalk as {owner_a} and {owner_b} vie for the best curb appeal.",
+        "truce_label": "Turn It Into a Shared Mural (clear Grudge, +{joy} Joy each)",
+        "truce_result": "Both blocks connect their chalk drawings across the corner. Grudge cleared and +{joy} Joy.",
+        "push_label": "Claim Best Curb on the Block (+{cash} / +{clout} Clout; rival -{rival_footfall} footfall)",
+        "push_result": "Cameras gather on your side of {district} (+{cash}, +{clout} Clout)."
+      },
+      "showdown_zoning_vote": {
+        "title": "Block Showdown: Patio Seating Vote",
+        "prompt": "A neighborhood clipboard circulates on {district} over who gets the sunny corner bench outside {event_square}.",
+        "truce_label": "Share the Sunny Bench (clear Grudge, +{joy} Joy each)",
+        "truce_result": "Both landlords sign for a longer bench everyone can use. Grudge cleared and +{joy} Joy.",
+        "push_label": "Rally the Corner Regulars (+{cash} / +{clout} Clout; rival -{rival_footfall} footfall)",
+        "push_result": "The regulars sign your petition first (+{cash}, +{clout} Clout)."
+      },
+      "showdown_morning_rush": {
+        "title": "Block Showdown: Commuter Morning Rush",
+        "prompt": "A packed tram lets out at {event_square}, and both {owner_a} and {owner_b} wave menus from opposite corners.",
+        "truce_label": "Run a Two-Stop Combo Pass (clear Grudge, +{joy} Joy each)",
+        "truce_result": "Commuters hit both doors with a shared punch slip. Grudge cleared and +{joy} Joy.",
+        "push_label": "Grab the First Wave (+{cash} / +{clout} Clout; rival -{rival_footfall} footfall)",
+        "push_result": "Your side of the crosswalk catches the whole morning wave (+{cash}, +{clout} Clout)."
+      }
+    }
+  }
+}

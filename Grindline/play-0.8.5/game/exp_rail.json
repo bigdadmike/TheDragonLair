@@ -1,0 +1,145 @@
+{
+  "format": "grindline_exp_rail/1",
+  "date": "2026-12-20",
+  "card": "P2_GEM-282",
+  "author": "Clock (GM covering Gandor) - 1:1 synced to GRL_expansion-05_crosstown-express_GAMERZ_v1.md",
+  "about": "GM-locked numbers for GRINDLINE Expansion 5: Crosstown Express & Suburbs (toggleable New Game expansion, default OFF, strictly gated OFF under --legacy-053 and --legacy-061). Commuter Passes add ZERO weekly hours (preserving the 35h ceiling and 34.5-36.0w standard_36 pacing). Also locks the 5 light cross-expansion synergy guardrails from GRL_multi-expansion-hud-and-synergy_GAMERZ_v1.md.",
+  "meta": {
+    "id": "exp_rail_v1",
+    "expansion_id": "rail",
+    "n": 5,
+    "cli_flag": "--exp rail",
+    "art_dir": "Drops/Art/GRINDLINE/exp_rail/",
+    "isolated_rng_formula": "seed * 1049 + 61"
+  },
+  "gated_off_under": [
+    "--legacy-053",
+    "--legacy-061"
+  ],
+  "entry_rule": {
+    "from_space_idx": 15,
+    "from_space_name": "Crosstown Station",
+    "cost_hours_remote": 1,
+    "cost_hours_at_station": 0,
+    "max_actions_per_week": 1
+  },
+  "pass_rules": {
+    "non_stacking": true,
+    "trade_in_pct": 0.5,
+    "adds_weekly_hours": false,
+    "local_suburb_ticket_cash": 15,
+    "express_nudge_per_week": 1,
+    "sleeper_monday_burnout_clear": 1,
+    "sleeper_burnout_min_trigger": 2,
+    "sleeper_station_ambush_immune": true
+  },
+  "family_table": {
+    "pass_cost_mult": 0.75,
+    "free_suburb_tickets": true,
+    "free_maple_creek_per_act": 1,
+    "maple_creek_all_joy": 2
+  },
+  "passes": {
+    "pass_local": {
+      "title": "Local Commuter Pass",
+      "icon": "pass_local.png",
+      "cost": 90,
+      "free_station_shortcuts": true,
+      "suburb_ticket_cash": 15,
+      "move_nudge_per_week": 0,
+      "calm_commute_burnout_clear": 0,
+      "station_ambush_immune": false
+    },
+    "pass_express": {
+      "title": "Crosstown Express Pass",
+      "icon": "pass_express.png",
+      "cost": 180,
+      "free_station_shortcuts": true,
+      "suburb_ticket_cash": 0,
+      "move_nudge_per_week": 1,
+      "calm_commute_burnout_clear": 0,
+      "station_ambush_immune": false
+    },
+    "pass_sleeper": {
+      "title": "Suburban Sleeper Pass",
+      "icon": "pass_sleeper.png",
+      "cost": 260,
+      "free_station_shortcuts": true,
+      "suburb_ticket_cash": 0,
+      "move_nudge_per_week": 1,
+      "calm_commute_burnout_clear": 1,
+      "station_ambush_immune": true
+    }
+  },
+  "suburban_stops": {
+    "sub_maple_creek": {
+      "title": "Maple Creek Green",
+      "icon": "sub_maple_creek.png",
+      "hours": 2,
+      "regular_hours_only": true,
+      "cash_cost": 0,
+      "effect": {
+        "joy": 2,
+        "closest_heart_closeness": 1,
+        "closeness_cap_per_act": 1
+      }
+    },
+    "sub_cedar_ridge": {
+      "title": "Cedar Ridge Outlet",
+      "icon": "sub_cedar_ridge.png",
+      "hours": 2,
+      "regular_hours_only": true,
+      "cash_cost": 40,
+      "effect": {
+        "repair_flawed_bargain_gear": 1,
+        "or_weekly_haggle_bonus": 1
+      }
+    },
+    "sub_bayview_docks": {
+      "title": "Bayview Boatyard",
+      "icon": "sub_bayview_docks.png",
+      "hours": 2,
+      "regular_hours_only": true,
+      "cash_cost": 0,
+      "effect": {
+        "cash": 55,
+        "standing": 1
+      }
+    },
+    "sub_oak_hollow": {
+      "title": "Oak Hollow Study Hall",
+      "icon": "sub_oak_hollow.png",
+      "hours": 2,
+      "regular_hours_only": true,
+      "cash_cost": 0,
+      "effect": {
+        "credentials": 2,
+        "clear_burnout": 1,
+        "experience": 1
+      }
+    }
+  },
+  "cross_expansion_synergies": {
+    "council_plus_coop": {
+      "partner_rank_civic_pull_add": 1,
+      "max_per_act": 1
+    },
+    "council_plus_seasons": {
+      "chair_festival_cash_fee_override": 0,
+      "hours_unchanged": true
+    },
+    "nightmarket_plus_coop": {
+      "harborline_partner_nm02_refund": 5,
+      "max_per_week": 1
+    },
+    "seasons_plus_rail": {
+      "summer_bayview_extra_cash": 10,
+      "winter_oak_hollow_extra_burnout_clear": 1,
+      "max_per_week": 1
+    },
+    "living0714_plus_rail": {
+      "year_commute_remote_rail_entry_hours": 0,
+      "endless_year_min": 2
+    }
+  }
+}

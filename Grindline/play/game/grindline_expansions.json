@@ -5,11 +5,22 @@
    "id": "nightmarket",
    "n": 1,
    "label": "Night Market",
-   "tagline": "Lantern Alley opens after dark behind Pawn & Refurb: dumplings, Benny's crates, a repair bench, a swap meet and Barnaby's velvet stall.",
+   "tagline": "Lantern Alley opens after dark: dumplings, Benny's crates, a repair bench, a swap meet and Barnaby's velvet stall.",
    "module": "grindline_nightmarket074",
    "class": "NightMarket",
    "data": "exp_nightmarket.json",
-   "adds": "A fourth City Desk window, Night Market [L].",
+   "adds": "You open it from the Market.",
+   "default_on": false
+  },
+  {
+   "id": "council",
+   "n": 2,
+   "label": "Crosstown Council",
+   "tagline": "Three times a season the city votes on a new law. Gather Pull at City Hall, vote, and earn the Chair's sash.",
+   "module": "grindline_council088",
+   "class": "Ticket",
+   "data": "exp_council.json",
+   "adds": "City Hall joins the Market, with eight laws that change the rules for everybody.",
    "default_on": false
   },
   {
@@ -21,6 +32,39 @@
    "class": "Ticket",
    "data": "exp_seasons.json",
    "adds": "The Fair joins the Market, and each player picks one booth.",
+   "default_on": false
+  },
+  {
+   "id": "coop",
+   "n": 4,
+   "label": "Crosstown Co-Op",
+   "tagline": "Four shops in town belong to the neighbors. Buy a share and it pays you every Sunday. Two shares make you a partner.",
+   "module": "grindline_coop089",
+   "class": "Ticket",
+   "data": "exp_coop.json",
+   "adds": "The Co-Op joins the Market. Carry crates, run a stand, and earn a favor from each shop.",
+   "default_on": false
+  },
+  {
+   "id": "rail",
+   "n": 5,
+   "label": "Crosstown Express",
+   "tagline": "A train runs through town. Get a pass, and once a week ride out to one of four quiet places.",
+   "module": "grindline_rail090",
+   "class": "Ticket",
+   "data": "exp_rail.json",
+   "adds": "The Express joins the Market. Better passes let you walk a square further and keep the Bandit away.",
+   "default_on": false
+  },
+  {
+   "id": "climb",
+   "n": 6,
+   "label": "The Crosstown Climb",
+   "tagline": "The campaign: four acts, each with a rival, things to do and a bell to ring at the end. Good for a first game.",
+   "module": "grindline_climb091",
+   "class": "Ticket",
+   "data": "exp_climb.json",
+   "adds": "The Climb joins the Market and shows what to do next.",
    "default_on": false
   },
   {

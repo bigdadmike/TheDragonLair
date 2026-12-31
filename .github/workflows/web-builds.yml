@@ -10,7 +10,6 @@ on:
             'AlteredHorizon/altered/**', 'AlteredHorizon/view/**', 'AlteredHorizon/data/**', 'AlteredHorizon/portraits/**', 'AlteredHorizon/web/**',
             'Phoenix/phoenix/**', 'Phoenix/view/**', 'Phoenix/data/**', 'Phoenix/art/**', 'Phoenix/sound/**', 'Phoenix/web/**',
             'Clearance/clearance/**', 'Clearance/view/**', 'Clearance/web/**',
-            'Grindline/*.py', 'Grindline/*.json', 'Grindline/VERSION.txt', 'Grindline/web/**', 'Grindline/art/board_kawaii/**',
             'RadfallCards/radfall/**', 'RadfallCards/view/**', 'RadfallCards/art/**', 'RadfallCards/sound/**', 'RadfallCards/web/**', 'RadfallCards/VERSION.txt',
             '.github/workflows/web-builds.yml']
   workflow_dispatch:
@@ -46,6 +45,7 @@ jobs:
             if [ "$game" = Phoenix ]; then python tools/site/light_pictures.py "$app/art"; fi
             pygbag --build --title "$title" "$app"
             rm -rf "$game/play"; mkdir -p "$game/play"; cp -r "$app/build/web/"* "$game/play/"
+            rm -f "$game/play/"*.apk                 # the same bundle twice: the .apk is only read on itch.io, our page loads the .tar.gz
             v="${GITHUB_SHA::8}"                     # browsers cache the game file: a new build gets a new address
             sed -i -E "s/(app_[a-z]+\.(apk|tar\.gz))\"/\1?v=$v\"/g" "$game/play/index.html"
             echo "$game: $(du -sh $game/play | cut -f1)"
@@ -61,14 +61,13 @@ jobs:
           # RADFALL: the Card Game (2026-12-28): both tables, the Arena first. Allowed to fail, so it never holds up the others.
           build RadfallCards "RADFALL: the Card Game" radfall view art sound VERSION.txt radfall_cards.png || echo "RADFALL cards browser build failed; the other games still ship"
           # GRINDLINE (2026-12-20): no pygbag. A static page: the 3D board in three.js, the rules (grindline_play.py) in Pyodide.
-          bash Grindline/web/build.sh Grindline/play || echo "GRINDLINE browser build failed; the other games still ship"
+          # Since 2026-12-31 Grindline/play is made by Grindline/web/table/build.sh from the PC release and put in the repository whole; nothing builds it here.
       - name: Commit the builds
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           git add Starfall/play Ashfall/play SplitHorizon/play NinthLamp/play AlteredHorizon/play Phoenix/play
           [ -d Clearance/play ] && git add Clearance/play
-          [ -d Grindline/play ] && git add Grindline/play
           [ -d RadfallCards/play ] && git add RadfallCards/play
           git diff --cached --quiet && exit 0
           git commit -m "Browser builds (pygbag)"

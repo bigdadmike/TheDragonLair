@@ -32,7 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FORMAT = "grindline-save"
 FORMAT_VERSION = 2
 PASS_THROUGH = {"quit_game", "done", "sunday"}       # engine messages that are not answered
-UNRECORDED_MENU_IDS = {"notice_r2"}                  # 0.7.16 r2: notices whose Continue press is never stored
+UNRECORDED_MENU_IDS = {"notice_r2", "title_load", "title_room"}                  # 0.7.16 r2: notices whose Continue press is never stored
 _LOCK = threading.Lock()
 
 
@@ -247,16 +247,77 @@ def read(path):
 
 
 def newest():
-    """The newest readable save (slot or autosave): (path, doc) or (None, None)."""
-    best = (None, None, -1.0)
-    for nm in ("slot1", "autosave"):
+    """The newest readable save (slot or autosave): (path, doc) or (None, None). A season that is over only when none is still running."""
+    best = (None, None, (False, -1.0))
+    for nm in ("slot1", "autosave") + PLACES:
         p = slot_path(nm)
         doc, _ = read(p)
         if doc:
-            t = os.path.getmtime(p)
+            t = (not done(doc), os.path.getmtime(p))
             if t > best[2]:
                 best = (p, doc, t)
     return best[0], best[1]
+
+
+# ---- 0.9.1: a place for each game. Until then every new season was saved over the last one, so two people at one computer took turns losing theirs.
+PLACES = ("game1", "game2", "game3")
+
+
+def gid(doc):
+    """Which game a save belongs to."""
+    o = (doc or {}).get("options") or {}
+    return str(o.get("gid") or f"seed{o.get('seed')}")
+
+
+def places():
+    """[(name, doc or None)] for the three places."""
+    return [(n, read(slot_path(n))[0]) for n in PLACES]
+
+
+def done(doc):
+    return bool(((doc or {}).get("extra") or {}).get("done"))
+
+
+def free_place():
+    """An empty place, or one whose season is over. None while all three hold a season that still runs."""
+    ps = places()
+    return next((n for n, d in ps if d is None and not os.path.isfile(slot_path(n))), None) or next((n for n, d in ps if d is not None and done(d)), None)
+
+
+def list_saves():
+    """Every game that can be picked on Load a Game: the three places, and an older save that has no place yet. The newest first."""
+    out, seen = [], set()
+    for n in PLACES + ("autosave", "slot1"):
+        d = read(slot_path(n))[0]
+        if d is not None and gid(d) not in seen:
+            seen.add(gid(d))
+            out.append({"name": n, "path": slot_path(n), "doc": d, "time": os.path.getmtime(slot_path(n))})
+    return sorted(out, key=lambda x: -x["time"])
+
+
+def put(place, doc):
+    """The same save in the game's own place. Another season that is still there is kept under a name of its own first."""
+    p = slot_path(place)
+    old = read(p)[0]
+    kept = None
+    if os.path.isfile(p) and (old is None or gid(old) != gid(doc)) and not done(old):
+        kept = os.path.join(os.path.dirname(p), "kept_" + time.strftime("%Y%m%d-%H%M%S") + f"_{place}.json")
+        os.replace(p, kept)
+    with open(p + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(doc, f, indent=0, separators=(",", ":"))
+    os.replace(p + ".tmp", p)
+    return kept
+
+
+def mark_done(place, g):
+    """The season in this place is over: a new game may have the place."""
+    for nm in (place, "autosave", "slot1"):                # and Continue doesn't offer it as a game that still runs
+        d = read(slot_path(nm))[0]
+        if d is not None and gid(d) == g and not done(d):
+            t = os.path.getmtime(slot_path(nm))
+            d.setdefault("extra", {})["done"] = True
+            put(nm, d)
+            os.utime(slot_path(nm), (t, t))
 
 
 def keep_old(version):

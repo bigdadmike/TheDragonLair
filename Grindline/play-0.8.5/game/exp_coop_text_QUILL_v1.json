@@ -1,0 +1,117 @@
+{
+  "format": "grindline_exp_coop_text/1",
+  "date": "2026-12-20",
+  "author": "Quill (Gemini - Writer)",
+  "card": "P2_GEM-277 + P1_GEM-297 (Locked 1:1 to Clock exp_coop_CLOCK_v1.json)",
+  "status_note": "Locked 1:1 to Clock exp_coop_CLOCK_v1.json (P2_GEM-276) and Gamerz GRL_expansion-04_crosstown-coop_GAMERZ_v1.md. Pure ASCII, 0 exclamation marks, all ui_chrome_v4 ceilings verified, own-IP clean.",
+  "expansion_picker": {
+    "title": "The Crosstown Co-Op",
+    "tagline": "Pool your hustle with the neighborhood: buy Co-Op Shares in four district guilds, run Supply Routes, and collect Sunday Dividends.",
+    "adds": "Adds City Desk Co-Op [O] (0h at Corner Bodega / 1h remote), 4 District Guilds, Supply Runs, Partner Perks, and Sunday Dividends."
+  },
+  "coop_hall_ui": {
+    "modal_crest_title": "Crosstown Co-Op Hall",
+    "desk_button": "Co-Op [O]",
+    "folder_tabs": {
+      "tab_guilds": "Co-Op Guilds",
+      "tab_supply": "Supply Runs",
+      "tab_shares": "My Shares"
+    },
+    "pill_buttons": {
+      "buy_share": "Buy Share",
+      "supply_run": "Supply Run (2h)",
+      "host_popup": "Host Pop-Up (2h)",
+      "cash_out": "Cash Out (50%)"
+    },
+    "subtitle": "Hold up to 2 Shares per guild (4 max total). 1 Share = Member; 2 Shares = Partner Perk + Block Synergy.",
+    "bodega_free_toast": "Stepped right into Corner Bodega: Co-Op Hall [O] entry is 0h free this week.",
+    "stock_pip_tooltip": "{guild} is at 2/3 Stock - 1 Supply Run triggers a +$20 Sunday Bonus Dividend for all Members.",
+    "sunday_dividend_ledger": "Sunday Co-Op Ledger: {shares} Share(s) paid +{total} in neighborhood dividends.",
+    "block_synergy_line": "Block Synergy ({district}): your Partner Share lifts owned lot footfall by +$6 this Sunday.",
+    "thriving_badge": "Thriving Co-Op",
+    "thriving_tooltip": "2+ seats invested in {guild}: +$4/wk extra Sunday dividend per Member.",
+    "clinic_passive_note": "While resting at Crosstown Clinic, your Co-Op Shares still pay passive Sunday Dividends.",
+    "endless_cap_note": "In Endless mode, Co-Op Dividends scale gently up to 1.25x alongside inflation.",
+    "disabled_reasons": {
+      "action_used": "1 Co-Op action/wk used",
+      "guild_cap": "Max 2 Shares in guild",
+      "total_cap": "Max 4 Shares total",
+      "need_share": "Buy 1 Share first",
+      "regular_only": "Needs 2h Regular (no OT)",
+      "short_cash": "Need {need} (have {have})",
+      "clinic_blocked": "Unavailable during Clinic"
+    }
+  },
+  "actions": {
+    "buy_share": {
+      "label": "Buy Co-Op Share (1h, {cost})",
+      "desc": "Buy 1 Share in a district guild ($180-$220; 25% off Family Table; max 2/guild, 4 total) for $14-$16/wk Sunday Dividends. 2 Shares unlocks Partner Rank.",
+      "member_toast": "Welcome to {guild}: you now hold 1 Member Share ({div}/wk Sunday Dividend).",
+      "partner_toast": "Partner Rank unlocked at {guild} (2/2 Shares): double dividends, Partner Perk, and {district} Block Synergy (+$6 lot footfall) active."
+    },
+    "supply_run": {
+      "label": "Run Supply Route (2h Regular, $0)",
+      "desc": "Deliver crates for a guild where you hold a Share: +$35 cash, +1 Joy, and +1 Supply Stock (3 Stock pays +$20 Sunday Bonus).",
+      "toast": "Crates delivered for {guild}: +$35 cash, +1 Joy, and Guild Stock rises to {stock}/3.",
+      "stock_full_toast": "{guild} hit 3/3 Stock. Every Member earns a +$20 Sunday Bonus Dividend."
+    },
+    "host_popup": {
+      "label": "Host Co-Op Pop-Up (2h, {cost})",
+      "desc": "Run a sidewalk stand for your guild ($20; $0 Family Table): +2 Clout, +1 Standing, and +$25 cash (allows Overtime).",
+      "toast": "Lively sidewalk pop-up for {guild}: +2 Clout, +1 Standing, and +$25 cash."
+    },
+    "cash_out_liquidation": {
+      "label": "Cash Out Share (50% Refund)",
+      "desc": "Liquidate 1 Co-Op Share back to the guild at 50% face value ({refund}) to cover bills before losing a property lot.",
+      "toast": "Cashed out 1 Share of {guild} for {refund} (50% safety-net refund)."
+    }
+  },
+  "guilds": {
+    "coop_southside_roasters": {
+      "title": "Southside Roasters Co-Op",
+      "district": "Southside",
+      "pitch": "Small-batch neighborhood coffee roasters keeping Canal Street awake on honest beans ($180/Share, $14/wk).",
+      "partner_perk": "Partner Perk (2 Shares): Your first Rest card each week clears +1 extra Burnout (1/wk).",
+      "thriving_line": "Southside Roasters is a Thriving Co-Op: steam on the windows and +$4/wk extra dividend.",
+      "roz_partner_ticker": "Roz Tuttle: {player} just made Partner at Southside Roasters Co-Op. Fresh mugs and calmer Mondays ahead.",
+      "roz_bonus_ticker": "Roz Tuttle: Southside Roasters hit full stock. Every Member pockets a +$20 Sunday Bonus Dividend."
+    },
+    "coop_northgate_tools": {
+      "title": "Northgate Tool Library",
+      "district": "Northgate",
+      "pitch": "Shared drills, ladders, and repair benches tucked behind Northgate's brick alleys ($200/Share, $15/wk).",
+      "partner_perk": "Partner Perk (2 Shares): [P] 1-Lot Hands-On Maintenance costs 1h instead of 2h (still 1/wk).",
+      "thriving_line": "Northgate Tool Library is a Thriving Co-Op: borrowed wrenches everywhere and +$4/wk extra dividend.",
+      "roz_partner_ticker": "Roz Tuttle: {player} earned Partner Rank at Northgate Tool Library. Half-time lot upkeep for the whole season.",
+      "roz_bonus_ticker": "Roz Tuttle: Northgate Tool Library filled its shelves. Every Member takes home a +$20 Sunday Bonus Dividend."
+    },
+    "coop_midtown_press": {
+      "title": "Midtown Print & Press",
+      "district": "Midtown",
+      "pitch": "Independent broadsheets, crisp resumes, and neighborhood flyers printed right beside the towers ($220/Share, $16/wk).",
+      "partner_perk": "Partner Perk (2 Shares): +1 bonus on [J] Promotion Interviews and Shop Haggle rolls (1/wk).",
+      "thriving_line": "Midtown Print & Press is a Thriving Co-Op: ink humming all week and +$4/wk extra dividend.",
+      "roz_partner_ticker": "Roz Tuttle: {player} stepped up to Partner at Midtown Print & Press. Expect sharper interviews and smoother haggles.",
+      "roz_bonus_ticker": "Roz Tuttle: Midtown Print & Press sold out its print run. Every Member collects a +$20 Sunday Bonus Dividend."
+    },
+    "coop_harborline_market": {
+      "title": "Harborline Fresh Market",
+      "district": "Harborline",
+      "pitch": "Morning produce crates, bay fish, and warm bread baskets right beside the Harborline pier ($200/Share, $15/wk).",
+      "partner_perk": "Partner Perk (2 Shares): Sunday food bill cut by -$10, plus +1 Joy on Market visits (1/wk).",
+      "thriving_line": "Harborline Fresh Market is a Thriving Co-Op: packed pier stalls and +$4/wk extra dividend.",
+      "roz_partner_ticker": "Roz Tuttle: {player} became a Partner at Harborline Fresh Market. Lighter grocery bills and brighter pier mornings.",
+      "roz_bonus_ticker": "Roz Tuttle: Harborline Fresh Market cleared every crate. Every Member earns a +$20 Sunday Bonus Dividend."
+    }
+  },
+  "traveller_hooks": {
+    "postman_partner_dividend": "Arthur Bell drops off a stamped Co-Op Partner dividend slip from {guild}: +$15 cash.",
+    "bandit_insured_crates": "Your Shield Policy keeps your Co-Op supply crates locked tight. Ricky Slate moves on empty-handed.",
+    "ice_cream_harborline": "Sal Marino parked his bell truck beside Harborline Fresh Market, lifting Sunday pier footfall by +$5."
+  },
+  "family_table": {
+    "discount_note": "Family Table Co-Op: 25% off all Share buy-ins and $0 Host Co-Op Pop-Up fees.",
+    "shared_harvest_toast": "Shared Harvest Celebration: {guild} reached full Stock. Every neighbor at the table gains +1 Joy.",
+    "shared_harvest_roz_ticker": "Roz Tuttle: Shared Harvest on the ring - {guild} filled its crates and sent +1 Joy to every seat in Crosstown."
+  }
+}

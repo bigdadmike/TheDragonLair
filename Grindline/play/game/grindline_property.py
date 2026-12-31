@@ -27,6 +27,7 @@ import sys
 
 import grindline_rulings0717 as RL  # 0.7.17 rules fixes; RL.on() is None under older rules
 import grindline_skills080 as SK
+import grindline_coop089 as CP
 
 
 def _seasons083():
@@ -634,6 +635,10 @@ class Property:
         if self.ext is not None:
             self.ext.clear_lot(lot)
         self.L(p)["sold"] += v
+        if forced:
+            import grindline_city091 as CI
+            if CI.on() is not None:
+                CI.on().foreclosed(lot)                      # 0.9.1: in Endless it goes to an auction
         line = (self._fmt(self.ui["forced_sale"], {"lot": self.lot_name(lot), "value": v, "name": self._who(p)}) if forced
                 else f"{self._who(p)} sold {self.lot_name(lot)} back to the bank for {money(v)}.")
         self.log.append((self.week, line))
@@ -904,7 +909,8 @@ class Property:
     @staticmethod
     def maintain_hours(p):
         """0.8.0: Handy saves an hour, and Fix It Myself does the week's work for nothing."""
-        return SK.of(p).maintenance_hours(p) if SK.of(p) is not None else 2
+        h = SK.of(p).maintenance_hours(p) if SK.of(p) is not None else 2
+        return CP.on().maintain_hours(p, h) if CP.on() is not None else h       # 0.8.9: a partner at the Tool Library
 
     def maintain_block(self, p, lot, rem=None):
         """0.7.13 Hands-On Maintenance (Clock core overhaul v2): 2h, one chosen lot a week."""
@@ -1140,6 +1146,8 @@ class Property:
             opts = [(self.ext.addon_cost(l, a), l, a) for l in self.lots_of(p) for a in self.ext.addons.get(l["id"], [])]
             _, l0, a0 = min(opts, key=lambda x: x[0])
             self.ext.sell_addon(p, l0, a0)
+        if CP.on() is not None and self.lots_of(p) and p.cash < bill:
+            CP.on().cover(p, bill - p.cash)            # 0.8.9: Co-Op shares go before a lot does
         while p.cash < bill and self.lots_of(p):
             cheapest = min(self.lots_of(p), key=self.lot_value)
             self.sell(p, cheapest, forced=True)

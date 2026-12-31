@@ -1,0 +1,143 @@
+{
+ "_about": "GRINDLINE 0.8.0: the main story, Six O'Clock, against the feats. Nine feats, one in each scene from 1 to 9 except 5b, open a door that is not there without them. Goes on top of GRL_main-story_SHK_v1.2.json; nothing in that file changes. Shakespeare, 2026-12-22.",
+ "rules": [
+  "only_if_feat: the option shows only when the player has that feat. It stands last in the list.",
+  "The button carries a small tag with the feat's name, so the player sees why it is there.",
+  "None of these is the best choice by its numbers. Each gives about what the others in the scene give. It is a different door, not a better one.",
+  "No ending needs a feat, and none is closed by one.",
+  "With skills and feats off, or in an older season, nothing here shows."
+ ],
+ "tag": "{feat}",
+ "numbers": "Shakespeare's, signed by Gandor 2026-12-22 11:35 with two mends: Page Nine costs $60, and One Night in a Storm gives no Joy.",
+ "scenes": {
+  "ms_01_hundred_years": {
+   "only_if_feat": "friendly_face",
+   "label": "Ask the Newspaper Boy",
+   "effects": {
+    "clout": 2,
+    "joy": 1,
+    "flag": "ms_asked_paper"
+   },
+   "after": "He knows every front page back to before he was born. \"There's a gap,\" he says. \"One week it rings. Next week nobody mentions it.\" He gives you the paper for free."
+  },
+  "ms_02_two_more_hours": {
+   "only_if_feat": "paperwork_pro",
+   "label": "Ask to read all of it first",
+   "effects": {
+    "joy": 3,
+    "flag": [
+     "ms_not_yet",
+     "ms_read_it_all"
+    ]
+   },
+   "after": "It's twelve pages. Two of them are stuck together. \"That always happens,\" she says, and looks as if she had never wondered why."
+  },
+  "ms_03_face_on_the_bus": {
+   "only_if_feat": "corner_office_eye",
+   "label": "Say yes, if you choose the words",
+   "effects": {
+    "clout": 4,
+    "joy": 1,
+    "flag": "ms_on_the_bus"
+   },
+   "after": "They agree, because nobody ever asks. By Friday you are nine feet long, and it says ASK ME WHERE THE TIME GOES. They think it's an advertisement."
+  },
+  "ms_04_what_did_you_do_with_it": {
+   "only_if_feat": "homebody",
+   "label": "Pick up the towel",
+   "effects": {
+    "joy": 1,
+    "closeness": {
+     "partner": 1
+    },
+    "flag": "ms_dried_the_plates"
+   },
+   "after": "You dry and Sam puts away. It isn't an evening a week. It's this one. Neither of you turns the light on until you have to."
+  },
+  "ms_05_page_nine": {
+   "only_if_feat": "meal_prepper",
+   "label": "Bring her supper on Sundays",
+   "effects": {
+    "cash": -60,
+    "joy": 1,
+    "closeness": {
+     "parent": 1
+    },
+    "flag": "ms_sunday_supper"
+   },
+   "after": "Three days of it, in boxes with the dates on. She eats at a quarter past six. You ask her why, and she looks at the clock for a while and says she doesn't know."
+  },
+  "ms_06_the_bell_room": {
+   "only_if_feat": "street_whisperer",
+   "label": "Ask around the station",
+   "effects": {
+    "clout": 3,
+    "closeness": {
+     "mentor": 1
+    },
+    "flag": "ms_asked_around"
+   },
+   "after": "Four people tell you four different stories about the bell. All four stop talking when Mrs. Okafor walks by, and all four say good morning to her first."
+  },
+  "ms_07_one_night_in_a_storm": {
+   "only_if_feat": "calm_under_fire",
+   "label": "Stand next to her while she tells it",
+   "effects": {
+    "closeness": {
+     "mentor": 2
+    },
+    "flag": "ms_okafor_tells"
+   },
+   "after": "She tells it on the station steps, in her good coat. You stand there and say nothing. A voice goes up at the back, and comes down again. Then somebody says thank you."
+  },
+  "ms_08_the_vote": {
+   "only_if_feat": "good_references",
+   "label": "Ask Ruth to speak first",
+   "effects": {
+    "joy": 3,
+    "closeness": {
+     "parent": 1
+    },
+    "flag": "ms_end_six"
+   },
+   "after": "\"It rang at six,\" says Ruth, \"and we all sat down.\" She sits down. The clerk forgets to write anything. You were going to make a speech, and you don't need to."
+  },
+  "ms_09_six_oclock": {
+   "only_if_feat": "early_bird",
+   "label": "Come at five, before anyone",
+   "effects": {
+    "joy": 3,
+    "flag": "ms_key_you"
+   },
+   "after": "You have the station to yourself for an hour, and you learn what it sounds like when it doesn't ring. So you are the only one in Crosstown who hears both."
+  }
+ },
+ "extra_lines": [
+  {
+   "scene": "ms_05_page_nine",
+   "text_if": "ms_read_it_all",
+   "text": "Mom's Sunday bus is gone. You think of two pages stuck together, and go and get Marcus's copy, and a butter knife. Page nine: hours are not made. They are moved."
+  },
+  {
+   "scene": "ms_09_six_oclock",
+   "text_if": "ms_sunday_supper",
+   "text": "Everyone is at the station. Mom has a folding chair, and a box with today's date on it that she won't open yet. The hands come around to six, and you have the key."
+  },
+  {
+   "scene": "ms_08_the_vote",
+   "text_if": "ms_asked_paper",
+   "text": "City Hall, standing room only. The page with the gap in it goes from hand to hand. Sloane makes a good case for Dawnwick. Then the clerk reads out your name."
+  }
+ ],
+ "feats_used": [
+  "friendly_face",
+  "paperwork_pro",
+  "corner_office_eye",
+  "homebody",
+  "meal_prepper",
+  "street_whisperer",
+  "calm_under_fire",
+  "good_references",
+  "early_bird"
+ ]
+}

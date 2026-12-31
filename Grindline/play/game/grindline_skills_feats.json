@@ -34,6 +34,7 @@
   "food_floor": 15,
   "food_base": 60,
   "hours_cap_line": "You have the extra hour already.",
+    "hours_adds_nothing_line": "This would add nothing: you already have that hour.",
   "cash_cap_line": "You already save all that a week can save.",
   "caps_by_season": {
    "classic_24": {

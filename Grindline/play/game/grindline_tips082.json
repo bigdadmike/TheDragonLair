@@ -187,11 +187,11 @@
  "menu": {
   "title_screen:new": [
    "Start New Game",
-   "A new season. You make your character first. When it saves, it takes the place of your old season."
+   "A new season. You make your character first. It gets a place of its own, so other games stay."
   ],
   "title_screen:continue": [
    "Continue",
-   "Pick up your saved season where you left it."
+   "Go on with the game that was played last."
   ],
   "title_screen:guide": [
    "Field Guide",
@@ -849,9 +849,273 @@
    "Never mind",
    "You keep your cards, and can still pick a booth."
   ],
+  "market_hub:council": [
+   "City Hall",
+   "Gather Pull here, and vote on the city's next law."
+  ],
+  "council:1": [
+   "Knock on Doors",
+   "Talk to the neighbors. You get Pull, which is what you vote with."
+  ],
+  "council:2": [
+   "Give a Speech",
+   "Roll a die and add your Clout. A good speech gives the most Pull."
+  ],
+  "council:3": [
+   "Pay for New Benches",
+   "Costs money and little time, and gives as much Pull as knocking on doors."
+  ],
+  "council:i": [
+   "The laws",
+   "Read what each law gives and what it takes, before you gather Pull for one."
+  ],
+  "council:v": [
+   "Vote",
+   "Choose one of the two laws, and how much Pull you put on it."
+  ],
+  "council:": [
+   "Back to my week",
+   "Looking costs nothing. You can come back any time this week."
+  ],
+  "council_ballot:*": [
+   "Vote for this law",
+   "If it wins, it counts for everybody until the next vote. Next you say how much Pull."
+  ],
+  "council_ballot:": [
+   "Keep my Pull",
+   "Pull you don't use is still yours at the next vote."
+  ],
+  "council_pull:*": [
+   "Put this much Pull on it",
+   "The law with the most Pull wins. Who gave the most to the winner becomes the Chair."
+  ],
+  "council_laws:*": [
+   "Just to read",
+   "A law counts for everybody. You vote for one in the week of the vote."
+  ],
+  "council_laws:": [
+   "Back to City Hall",
+   "Reading costs nothing."
+  ],
+  "council_nudge:*": [
+   "Walk this far",
+   "One square more or fewer uses up your pass until the next vote."
+  ],
+  "council_nudge:": [
+   "Walk what I rolled",
+   "You keep the pass for another week."
+  ],
+  "market_hub:coop": [
+   "The Co-Op",
+   "Buy a share of a shop in town. It pays you every Sunday."
+  ],
+  "coop:1": [
+   "Buy a Share",
+   "You own a small part of a shop, and it pays you every Sunday. Next you choose the shop."
+  ],
+  "coop:2": [
+   "Carry Crates",
+   "Money and Joy for you, and one more crate on the shelf. The third crate pays every owner."
+  ],
+  "coop:3": [
+   "Run a Stand",
+   "Sell rolls and lemonade on the sidewalk for your shop. People get to know you."
+  ],
+  "coop:i": [
+   "The four shops",
+   "Read what each shop costs, what it pays, and what it does for its partners."
+  ],
+  "coop:s": [
+   "Sell a share back",
+   "The neighbors give you half of what it costs. Only worth it when you need the money."
+  ],
+  "coop:": [
+   "Back to my week",
+   "Looking costs nothing. You can come back any time this week."
+  ],
+  "coop_which:*": [
+   "This shop",
+   "The Sunday money and the favors come from the shop you choose."
+  ],
+  "coop_which:": [
+   "Not now",
+   "Nothing is spent. You go on with your week."
+  ],
+  "coop_shops:*": [
+   "Just to read",
+   "Buy a second share in the same shop, and its favor is yours."
+  ],
+  "coop_shops:": [
+   "Back to the Co-Op",
+   "Reading costs nothing."
+  ],
+  "coop_sell:*": [
+   "Sell one share",
+   "You get half its price now, and the shop pays you less every Sunday."
+  ],
+  "coop_sell:": [
+   "Keep them all",
+   "Your shares go on paying you every Sunday."
+  ],
+  "market_hub:rail": [
+   "The Express",
+   "A pass for the train, and a trip out of town once a week."
+  ],
+  "rail:1": [
+   "The passes",
+   "Three passes. Each one does what the one before does, and more."
+  ],
+  "rail:2": [
+   "Take a trip",
+   "Joy, money, study or a bargain mended. You see all four places first."
+  ],
+  "rail:3": [
+   "Take the whole table",
+   "It is free and takes no hours, and everybody gets the Joy. It is your one thing at the Express this week."
+  ],
+  "rail:": [
+   "Back to my week",
+   "Looking costs nothing. You can come back any time this week."
+  ],
+  "rail_passes:*": [
+   "This pass",
+   "You keep it until you trade it for a better one. Half its price comes off the next one."
+  ],
+  "rail_passes:": [
+   "Back to the Express",
+   "Nothing is spent."
+  ],
+  "rail_trips:*": [
+   "Go here",
+   "The whole trip is in the hours you see, there and back."
+  ],
+  "rail_trips:": [
+   "Back to the Express",
+   "Nothing is spent. You go on with your week."
+  ],
+  "rail_bench:*": [
+   "Mend this one",
+   "A bargain fails now and then. After this it never does."
+  ],
+  "rail_bench:h": [
+   "Look at the price tags",
+   "You add 1 when you haggle, in every shop, until Sunday."
+  ],
+  "rail_bench:": [
+   "Not now",
+   "You stay in town. Nothing is spent."
+  ],
+  "rail_nudge:*": [
+   "Walk one more",
+   "The extra step is used up for this week."
+  ],
+  "rail_nudge:0": [
+   "Walk what I rolled",
+   "You keep the extra step, but only until Sunday."
+  ],
   "market_hub:festival": [
    "The Fair",
    "What this season changes, and the fair in its last week."
+  ],
+  "market_hub:city": [
+   "The City",
+   "What this year is about, and four plaques you can earn."
+  ],
+  "city:": [
+   "Back to my week",
+   "Looking costs nothing. You can come back any time."
+  ],
+  "city_lot:*": [
+   "This lot",
+   "Its Sunday bill goes back to what it was in year 1, and stays there."
+  ],
+  "city_lot:": [
+   "Not now",
+   "Nothing is spent. The plaque waits for you."
+  ],
+  "block_showdown:1": [
+   "Make peace",
+   "Everybody here gets Joy, and no grudge is left between you."
+  ],
+  "block_showdown:2": [
+   "Go for it",
+   "Money and Clout for you. The other owner loses a little."
+  ],
+  "title_screen:load": [
+   "Load a Game",
+   "All the games on this computer, up to three. Pick the one that is yours."
+  ],
+  "title_load:*": [
+   "This game",
+   "Opens it where it was last saved."
+  ],
+  "title_load:back": [
+   "Back",
+   "To the front page."
+  ],
+  "title_room:*": [
+   "This one makes room",
+   "The new game takes its place. The old one is moved out of the list, not deleted."
+  ],
+  "title_room:back": [
+   "Back",
+   "Nothing changes. All three games stay."
+  ],
+  "city:1": [
+   "Neighborhood Pillar",
+   "For good neighbors. It brings Clout, and a street party with Joy for everybody."
+  ],
+  "city:2": [
+   "Master of Crafts",
+   "For a long career. It adds 1 to interviews, and to your roll in court and at HR."
+  ],
+  "city:3": [
+   "Crosstown Patron",
+   "You give the money, and pick one of your lots. Its Sunday bill goes back to year 1."
+  ],
+  "city:4": [
+   "Key to the Clock Tower",
+   "A Gold Star for your last front page. You can earn one every year."
+  ],
+  "market_hub:climb": [
+   "The Climb",
+   "What to do in this act, what is coming, and when the bell rings."
+  ],
+  "climb:*": [
+   "Part of this act",
+   "Things to do are done by themselves, on the Sunday you get there. Scenes come to you in their week."
+  ],
+  "climb:n": [
+   "The next act",
+   "A look ahead. You can prepare for it now."
+  ],
+  "climb:b": [
+   "The act before",
+   "What you did, and what you missed."
+  ],
+  "climb:": [
+   "Back to my week",
+   "Looking costs nothing. You can come back any time."
+  ],
+  "climb_scene:*": [
+   "Your choice",
+   "What it costs and what it brings is on the button. You can't take it back."
+  ],
+  "city:a": [
+   "The auction",
+   "One lot, one envelope from everybody. See it, and put your bid in."
+  ],
+  "city_auction:*": [
+   "This bid",
+   "The money goes into the envelope now. If you lose, it comes back on Sunday."
+  ],
+  "city_auction:x": [
+   "Take it back",
+   "Your money comes out of the envelope. You can still bid until Sunday."
+  ],
+  "city_auction:": [
+   "Leave it",
+   "Nothing changes. You can come back until Sunday."
   ]
  },
  "key": {
@@ -1030,6 +1294,22 @@
   "finish my season": [
    "Finish my season",
    "Somebody won, but you may play your last weeks."
+  ],
+  "play again": [
+   "Play Again",
+   "A new season in a new town. The welcome comes first, and you make your character."
+  ],
+  "same town again": [
+   "Same Town Again",
+   "A new season with the same news, prices and squares as this one."
+  ],
+  "end the year here": [
+   "End the Year Here",
+   "Stop now and see how your year came out."
+  ],
+  "same people again": [
+   "Same People Again",
+   "A new season for the same people at this table."
   ]
  },
  "starts": [

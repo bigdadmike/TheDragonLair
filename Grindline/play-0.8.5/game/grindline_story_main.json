@@ -1,0 +1,458 @@
+{
+ "_about": "v1.2: Gandor's numbers of 08:12 (GRL_0.7.18_counted-together_GAN_v1.md) and his two lines. v1.1. Only one change from v1.0: the short season's key is classic_24, as in grindline_modes.json. v1.0 said standard_24, which the game does not know, so a 24-week season would have had no story at all. GRINDLINE main story, 'Six O'Clock' (GEM-667), all nine scenes, the small scene 5b, and the three endings. Shakespeare, 2026-12-22. Numbers are Gandor's (GRL_six-oclock_numbers_GAN_v1.md). Replaces the three part files. The company is Dawnwick Hours.",
+ "keys": {
+  "weeks": "fixed week by season length",
+  "text_if / after_if": "another line when a flag is set",
+  "only_if": "the option shows only with this flag",
+  "only_if_any": "the scene plays only with one of these flags",
+  "effects_if": "extra effects when a flag is set",
+  "weeks_after": "plays this many weeks after another scene"
+ },
+ "rules": [
+  "The town votes the way the player speaks (Gandor).",
+  "Everybody's Hour needs three districts: ms_three_districts.",
+  "Endings take hours only from a player with ms_signed and not ms_gave_back.",
+  "Endless: play the story once, in the first 36 weeks, on the standard_36 weeks."
+ ],
+ "scenes": [
+  {
+   "id": "ms_01_hundred_years",
+   "name": "A Hundred Years",
+   "act": 1,
+   "weeks": {
+    "classic_24": 2,
+    "standard_36": 3,
+    "extended_48": 4
+   },
+   "text": "The Clock Tower is a hundred today, and there is cake at the station. Robin looks up at it for a while. \"It has a bell. Why doesn't it ring?\"",
+   "options": [
+    {
+     "label": "Ask Mom",
+     "effects": {
+      "closeness": {
+       "parent": 1
+      },
+      "flag": "ms_asked_ruth"
+     },
+     "after": "Ruth has to think. \"It rang at six. Supper was at a quarter past. The whole street, the same quarter past.\" She doesn't remember it stopping. That bothers her."
+    },
+    {
+     "label": "Say you'll find out",
+     "effects": {
+      "closeness": {
+       "kid": 1
+      },
+      "flag": "ms_promised_robin"
+     },
+     "after": "Robin writes it down, with the date. You have been given a deadline by a nine-year-old. It just doesn't say when."
+    }
+   ]
+  },
+  {
+   "id": "ms_02_two_more_hours",
+   "name": "Two More Hours",
+   "act": 1,
+   "weeks": {
+    "classic_24": 4,
+    "standard_36": 5,
+    "extended_48": 7
+   },
+   "text": "A table by the turnstiles, free pens, and a kind young woman from Dawnwick Hours. Sign here and you get two more hours every week. She has them too. She looks rested.",
+   "options": [
+    {
+     "label": "Sign",
+     "effects": {
+      "hours_weekly": 2,
+      "flag": "ms_signed"
+     },
+     "after": "The pen is yours to keep. On Monday there are two more hours in the week. You count them twice."
+    },
+    {
+     "label": "Not yet",
+     "effects": {
+      "joy": 3,
+      "flag": "ms_not_yet"
+     },
+     "after": "\"No rush,\" she says, and means it. You walk home the long way. It turns out you had time."
+    }
+   ]
+  },
+  {
+   "id": "ms_03_face_on_the_bus",
+   "name": "Your Face on the Bus",
+   "act": 1,
+   "weeks": {
+    "classic_24": 6,
+    "standard_36": 9,
+    "extended_48": 12
+   },
+   "text": "Dawnwick Hours would like a happy member for the side of the 14 bus. One photo, one bus, and they choose the words. Everyone in Crosstown will see it. Everyone.",
+   "text_if": [
+    {
+     "flag": "ms_not_yet",
+     "text": "Dawnwick Hours would like you for the side of the 14 bus, even though you never signed. \"STILL THINKING IT OVER,\" it would say, over your face. They find it charming."
+    }
+   ],
+   "options": [
+    {
+     "label": "Say yes",
+     "effects": {
+      "clout": 5,
+      "flag": "ms_on_the_bus"
+     },
+     "after": "By Friday you are nine feet long and stopping at every corner. Robin waves at you, then at the bus."
+    },
+    {
+     "label": "Stay off it",
+     "effects": {
+      "joy": 2,
+      "flag": "ms_off_the_bus"
+     },
+     "after": "They ask Tanner instead. He asks if they can do his left side."
+    }
+   ]
+  },
+  {
+   "id": "ms_04_what_did_you_do_with_it",
+   "name": "What Did You Do With It?",
+   "act": 2,
+   "weeks": {
+    "classic_24": 9,
+    "standard_36": 13,
+    "extended_48": 18
+   },
+   "text": "Sam is drying the last plate. \"You have extra hours now.\" It isn't a complaint. \"What did you do with them?\"",
+   "text_if": [
+    {
+     "flag": "ms_not_yet",
+     "text": "Sam is drying the last plate. \"Everyone at my work signed up. You didn't.\" It isn't a complaint. \"So what do you do with your evenings?\""
+    }
+   ],
+   "options": [
+    {
+     "label": "Give Sam one evening a week",
+     "effects": {
+      "hours_weekly": -1,
+      "closeness": {
+       "partner": 2
+      },
+      "flag": "ms_sam_evening"
+     },
+     "after": "Tuesdays. No plan, just Tuesdays. By the third one, neither of you would move it for anything."
+    },
+    {
+     "label": "Say work",
+     "effects": {
+      "closeness": {
+       "partner": -1
+      },
+      "flag": "ms_said_work"
+     },
+     "after": "Sam nods and puts the plate away. It goes in the right place. Everything does."
+    }
+   ]
+  },
+  {
+   "id": "ms_05_page_nine",
+   "name": "Page Nine",
+   "act": 2,
+   "weeks": {
+    "classic_24": 12,
+    "standard_36": 18,
+    "extended_48": 24
+   },
+   "text": "Mom's Sunday bus is gone. You call Dawnwick Hours, and they are very kind about it. It's on page nine, they say. Hours aren't made. They're moved.",
+   "text_if": [
+    {
+     "flag": "ms_not_yet",
+     "text": "Mom's Sunday bus is gone. Marcus signed up in the spring, so you read his copy. Page nine: hours are not made. They are moved."
+    }
+   ],
+   "options": [
+    {
+     "label": "Give your hours back",
+     "only_if": "ms_signed",
+     "effects": {
+      "hours_weekly": -2,
+      "closeness": {
+       "parent": 2
+      },
+      "flag": "ms_gave_back"
+     },
+     "after": "The form to leave is one line long. On Monday the week is its old size. On Sunday the bus comes."
+    },
+    {
+     "label": "Drive her yourself",
+     "only_if": "ms_not_yet",
+     "effects": {
+      "hours_weekly": -1,
+      "closeness": {
+       "parent": 2
+      },
+      "flag": "ms_drove_ruth"
+     },
+     "after": "Ruth knows every street, and who used to live on it. You take the long way. She lets you think it was your idea."
+    },
+    {
+     "label": "Pay for her cab",
+     "effects": {
+      "cash": -240,
+      "closeness": {
+       "parent": 1
+      },
+      "flag": "ms_paid_cab"
+     },
+     "after": "The cab comes every Sunday at four. The driver has a Dawnwick pen on the dash. He looks tired.",
+     "effects_if": [
+      {
+       "flag": "ms_not_yet",
+       "effects": {
+        "flag": "ms_unsigned_cab"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Say nothing",
+     "effects": {
+      "closeness": {
+       "parent": -1
+      },
+      "flag": "ms_said_nothing"
+     },
+     "after": "\"I'll manage,\" Ruth says. She always says that. This time you know what it costs."
+    }
+   ]
+  },
+  {
+   "id": "ms_05b_whose_hour",
+   "name": "Whose Hour It Was",
+   "act": 2,
+   "weeks_after": {
+    "scene": "ms_05_page_nine",
+    "weeks": 1
+   },
+   "only_if_any": [
+    "ms_gave_back",
+    "ms_drove_ruth",
+    "ms_unsigned_cab"
+   ],
+   "text": "The night clerk from the corner store is on your step with your groceries. \"You asked whose hour it was,\" he says. \"It was mine. I've got it back. Have some of it.\"",
+   "text_if": [
+    {
+     "flag": "ms_not_yet",
+     "text": "Ruth's neighbor is on your step with your laundry, folded. \"You asked about her bus,\" she says. \"Nobody else asked.\" She'll be by every week, and won't discuss it."
+    }
+   ],
+   "options": [
+    {
+     "label": "Say thank you",
+     "effects": {
+      "hours_weekly": 1,
+      "flag": "ms_own_hour"
+     },
+     "after": "One hour. Nobody sold it to you, and it's yours.",
+     "effects_if": [
+      {
+       "flag": "ms_drove_ruth",
+       "effects": {
+        "hours_weekly": 1
+       }
+      }
+     ],
+     "after_if": [
+      {
+       "flag": "ms_drove_ruth",
+       "text": "Two hours. Nobody sold them to you, and they're yours."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ms_06_the_bell_room",
+   "name": "The Bell Room",
+   "act": 3,
+   "weeks": {
+    "classic_24": 14,
+    "standard_36": 21,
+    "extended_48": 28
+   },
+   "text": "Marcus knows a man with a ladder. At the top of the Clock Tower: dust, a hundred years of initials, and the bell. You look for what broke. Nothing is broken.",
+   "options": [
+    {
+     "label": "Tell the Herald",
+     "effects": {
+      "clout": 6,
+      "flag": "ms_told_herald"
+     },
+     "after": "CLOCK TOWER BELL FOUND IN PERFECT HEALTH. By supper, every stoop in Crosstown is asking the same thing. Then who stopped it?"
+    },
+    {
+     "label": "Ask Mrs. Okafor first",
+     "effects": {
+      "closeness": {
+       "mentor": 2
+      },
+      "flag": "ms_asked_okafor"
+     },
+     "after": "Mrs. Okafor puts down her cup. \"Who else have you told?\" It isn't an answer. It is, though."
+    }
+   ]
+  },
+  {
+   "id": "ms_07_one_night_in_a_storm",
+   "name": "One Night in a Storm",
+   "act": 3,
+   "weeks": {
+    "classic_24": 17,
+    "standard_36": 25,
+    "extended_48": 34
+   },
+   "text": "\"It was one night,\" says Mrs. Okafor. A storm, a crew that needed the pay. She held the bell. \"Nobody asked for it back.\" She puts a key by your cup.",
+   "options": [
+    {
+     "label": "Keep her secret",
+     "effects": {
+      "closeness": {
+       "mentor": 2
+      },
+      "flag": "ms_kept_secret"
+     },
+     "after": "She nods, once. The key is heavier than it looks. So, you think, was not saying anything for all those years."
+    },
+    {
+     "label": "Ask her to tell the town",
+     "effects": {
+      "closeness": {
+       "mentor": 1
+      },
+      "joy": 2,
+      "flag": "ms_okafor_tells"
+     },
+     "after": "She tells it on the station steps, in her good coat. It is quiet. Then a man at the back says, \"I was on that crew.\" He says thank you."
+    }
+   ]
+  },
+  {
+   "id": "ms_08_the_vote",
+   "name": "The Vote",
+   "act": 4,
+   "weeks": {
+    "classic_24": 20,
+    "standard_36": 30,
+    "extended_48": 40
+   },
+   "text": "City Hall, standing room only. Sloane makes the case for Dawnwick, and it's a good one. Devon asks if anyone asked the bakers. Then the clerk reads out your name.",
+   "options": [
+    {
+     "label": "Let Dawnwick have the bell",
+     "effects": {
+      "clout": 4,
+      "flag": "ms_end_long"
+     },
+     "after": "You say people here know what an hour is worth. Sloane shakes your hand. She looks relieved, and a little tired."
+    },
+    {
+     "label": "Ring it at six",
+     "effects": {
+      "joy": 4,
+      "flag": "ms_end_six"
+     },
+     "after": "You say it used to ring at six, and supper was at a quarter past. That's the whole speech. In the third row, Ruth sits up very straight."
+    },
+    {
+     "label": "Give everybody a turn",
+     "only_if": "ms_three_districts",
+     "effects": {
+      "clout": 2,
+      "joy": 2,
+      "flag": "ms_end_every"
+     },
+     "after": "You say four districts, four turns. Three of them stand up before you finish. The fourth wants to know who goes first."
+    }
+   ]
+  },
+  {
+   "id": "ms_09_six_oclock",
+   "name": "Six O'Clock",
+   "act": 4,
+   "weeks": {
+    "classic_24": 23,
+    "standard_36": 35,
+    "extended_48": 47
+   },
+   "text": "Everyone is at the station. Mom has a folding chair. Marcus has the ladder, just in case. The hands come around to six, and you have the key.",
+   "options": [
+    {
+     "label": "Turn it yourself",
+     "effects": {
+      "joy": 3,
+      "flag": "ms_key_you"
+     },
+     "after": "It sticks. Then it doesn't. You feel the first note in your shoes before you hear it."
+    },
+    {
+     "label": "Hand it to Mrs. Okafor",
+     "effects": {
+      "closeness": {
+       "mentor": 2
+      },
+      "flag": "ms_key_okafor"
+     },
+     "after": "\"I'm out of practice,\" she says, and turns it like she did it yesterday. She keeps her hand on the wall until the last note stops."
+    },
+    {
+     "label": "Give it to Robin",
+     "effects": {
+      "closeness": {
+       "kid": 2
+      },
+      "flag": "ms_key_robin"
+     },
+     "after": "It takes both hands. The bell rings, and Robin laughs out loud and can't hear it.",
+     "after_if": [
+      {
+       "flag": "ms_promised_robin",
+       "text": "It takes both hands. The bell rings. Robin finds the page with the date on it, and writes: \"Found out.\""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "endings": {
+  "ms_end_long": {
+   "name": "The Long Hour",
+   "last_page": "The bell rings for the shifts now, all day and all night. The windows in Crosstown stay lit. When you call, people say they'll call back, and they mean it.",
+   "last_page_if": [
+    {
+     "flag": "ms_gave_back",
+     "text": "The bell rings for the shifts now, all day and all night. You gave your hours back, so at six you are home. It is quiet. You leave the porch light on for the others."
+    }
+   ]
+  },
+  "ms_end_six": {
+   "name": "Six O'Clock",
+   "last_page": "At six the bell rings, and the lights come on in the houses, one street after another. Even Tanner looks up. Supper is at a quarter past.",
+   "effects_if_still_signed": {
+    "hours_weekly": -2
+   }
+  },
+  "ms_end_every": {
+   "name": "Everybody's Hour",
+   "last_page": "Southside rings it at six. Midtown likes noon. Northgate rings it for births, and Harborline when the boats are in. Nobody is ever quite sure what time it is. Everybody knows whose turn it is.",
+   "effects_if_still_signed": {
+    "hours_weekly": -1
+   }
+  }
+ },
+ "rivals": {
+  "rule": "From scene ms_02, every rival has +1 hour a week, whatever the player chose. It ends at the vote if the town chooses ms_end_six or ms_end_every.",
+  "herald_scene_2": "TANNER VANCE, SLOANE MERCER AND DEVON CHO SIGN WITH DAWNWICK. Each has one more hour a week. Asked where the hours come from, a spokesperson said, \"Page nine.\"",
+  "herald_after_vote": {
+   "ms_end_six": "THREE HOURS HANDED BACK. Vance, Mercer and Cho return one each. Mr. Cho asked for a receipt.",
+   "ms_end_every": "THREE HOURS HANDED BACK. Vance, Mercer and Cho return one each. Three districts have already asked for them."
+  }
+ }
+}

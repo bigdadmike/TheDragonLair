@@ -154,6 +154,11 @@ class Story:
             bits.append(self.gp._dilemma_effect_summary(rest))
         for cid, v in (eff.get("closeness") or {}).items():
             bits.append(f"{h.nm(cid).split(' (')[0]} {v:+d}")
+        ks = self.r.get("keepsakes")
+        if ks is not None and h is not None and h.me is not None:
+            import grindline_rulings0717 as _RL
+            if ks.has_overflow(h.me, eff, _RL.on()):
+                return ks.rewrite_effect_text(", ".join(bits))
         return ", ".join(bits)
 
     def _play(self, s):
@@ -197,7 +202,7 @@ class Story:
         clear = -min(0, eff.get("burnout", 0))
         if gp.RL.on() is not None:
             gp.RL.on().take_over()                                 # the window after a scene speaks of this scene only
-        h.apply({k: v for k, v in eff.items() if k != "flags" and not (k == "burnout" and v < 0)}, why=s["id"])
+        h.apply({k: v for k, v in eff.items() if k != "flags" and not (k == "burnout" and v < 0)}, why=s["id"], story_choice=True, title=h._names_in(s["name"]))
         for f in eff.get("flags") or []:
             h.flag(f)
         self._clear_burnout(h.me, clear)

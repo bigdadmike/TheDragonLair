@@ -75,5 +75,10 @@
  "property": {
   "shop_visitor_buys_a_ticket": 1,
   "_note": "Every other number is in grindline_property_improvements.json."
+ },
+ "gm094": {
+  "_note": "Gandor, P1_GEM-824 (0.9.4): tunable 0.9.4 numbers live here so they can be counted and changed without a code change.",
+  "dream_or_rent_under_months_rent": 2,
+  "retire_deck_floor": 12
  }
 }

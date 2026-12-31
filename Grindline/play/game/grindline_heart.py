@@ -236,8 +236,10 @@ class Heart:
         c = self.ctx
         return self.me.meters(c["data"], c["prices"], c["deeds_by_id"])
 
-    def apply(self, eff, why="", who=None):
+    def apply(self, eff, why="", who=None, story_choice=False, title=""):
         """Apply an effects dict to the human seat (Gandor's keys + the engine's own fields)."""
+        if story_choice:
+            self._last_ks = None
         me = self.me
         if not eff:
             return
@@ -245,8 +247,34 @@ class Heart:
             eff = dict(eff, closeness={who: eff["closeness"]} if who else {})
         half = (self.diff == "story")
         rl = RL.on()
-        if rl is not None and rl.pays_when_full():          # points that do not fit on a full meter are paid out
-            rl.spill(me, {k: eff.get(k, 0) for k in ("joy", "clout", "cred")})
+        _r17 = getattr(_gp(), "R17", None) if _gp() is not None else None
+        _ks = _r17.get("keepsakes") if _r17 is not None else None
+        _ks_hit = bool(story_choice and _ks is not None and _ks.has_overflow(me, eff, rl))
+        if rl is not None and rl.pays_when_full():  # points that do not fit on a full meter are paid out
+            if _ks_hit:
+                if eff.get("cred"):
+                    rl.spill(me, {"cred": eff.get("cred", 0)})
+            else:
+                rl.spill(me, {k: eff.get(k, 0) for k in ("joy", "clout", "cred")})
+        if _ks_hit:
+            _over_ks = {}
+            for _mk, _cap, _cur in (("joy", 25, int(getattr(me, "bonus_joy", 0) or 0)), ("clout", 30, int(getattr(me, "standing", 0) or 0))):
+                _mv = int(eff.get(_mk, 0) or 0)
+                if _mv > 0:
+                    _rm = max(0, int(rl.room(me, _mk))) if (rl is not None and hasattr(rl, "room")) else max(0, _cap - _cur)
+                    if _mv > _rm:
+                        _over_ks[_mk] = (_mv, _rm, _mv - _rm)
+            _cat = "promise" if str(why).startswith("pr_") or who else (
+                "heart_dilemma" if str(why).startswith("dl_") else (
+                    "six_oclock" if str(why).startswith("ms_") else (
+                        "dawnwick" if str(why).startswith("ss_") else "evening_scene"
+                    )
+                )
+            )
+            _sid_ks = str(why or who or _cat)
+            _ks_added = _ks.grant_story_overflow(me, _sid_ks, category=_cat, week=self.week, title=title)
+            _ks_info = _ks_added or _ks.resolve_keepsake(_sid_ks, category=_cat, title=title)
+            self._last_ks = {"over": _over_ks, "added": _ks_added, "name": str((_ks_info or {}).get("name") or "")}
         if eff.get("joy"):
             me.bonus_joy = max(-10, min(25, me.bonus_joy + eff["joy"]))
         if eff.get("cash"):
@@ -392,8 +420,19 @@ class Heart:
         r060 = (ctx or {}).get("data", {}).get("meta", {}).get("rules_060") if isinstance(ctx, dict) else None
         max_weeks = (ctx or {}).get("data", {}).get("meta", {}).get("max_weeks", 24) if isinstance(ctx, dict) else 24
         for dl in list(self.dilemmas.get(week, [])):
-            if dl["id"] == "dl_dream_or_rent" and (self.milestone >= 3 or self.lock):
-                continue                 # GEM-09 (Tally, seed 7319): the dream is done or locked; nothing left to fund
+            if dl["id"] == "dl_dream_or_rent":
+                if self.milestone >= 3 or self.lock:
+                    continue                 # GEM-09 (Tally, seed 7319): the dream is done or locked; nothing left to fund
+                _rl94 = RL.on()
+                if _rl94 is not None and hasattr(_rl94, "mends_094") and _rl94.mends_094() and me is not None:
+                    _m94 = float((_rl94.gm094 or {}).get("dream_or_rent_under_months_rent", dl.get("only_under_months_rent", 2)))
+                    _d94 = (ctx or {}).get("data") if isinstance(ctx, dict) else None
+                    _sold94 = sum(1 for q in ((ctx or {}).get("players") or []) if getattr(q, "loft_owned", False)) if isinstance(ctx, dict) else 0
+                    _rent94 = float(me.monthly_rent(_d94, _sold94)) if (_d94 and hasattr(me, "monthly_rent")) else 600.0
+                    if float(me.cash) >= _m94 * _rent94:
+                        if week < max_weeks and dl["id"] not in self.done_dl and all(x.get("id") != dl["id"] for x in self.dilemmas.get(week + 1, [])):
+                            self.dilemmas.setdefault(week + 1, []).append(dl)
+                        continue
             if dl["id"] == "dl_promotion_move":
                 if me.tier >= 6:
                     continue
@@ -538,6 +577,8 @@ class Heart:
             wt = (gp.window_text_061() if gp and hasattr(gp, "window_text_061") else {}).get("dilemmas", {})
             wt_dl = wt.get(dl["id"], {})
             wt_opts = {wo.get("label"): wo.get("button_label", "") for wo in wt_dl.get("options", [])}
+            _r17_dl = getattr(gp, "R17", None) if gp is not None else None
+            _ks_dl = _r17_dl.get("keepsakes") if _r17_dl is not None else None
             menu_opts = []
             for i, o in enumerate(opts, 1):
                 lbl = self._names_in(o["label"])
@@ -545,10 +586,15 @@ class Heart:
                 for _cid in (o.get("effects") or {}).get("closeness") or {}:      # hand play: "Kid -1, Partner -1" for Robin and Sam
                     eff_s = eff_s.replace(f"{_cid.title()} ", f"{self.nm(_cid)} ")
                 eff_s = eff_s.replace("h/wk", " hours a week")
+                _ks_dl_over = bool(_ks_dl is not None and self.me is not None and _ks_dl.has_overflow(self.me, o.get("effects") or {}, RL.on()))
+                if _ks_dl_over:
+                    eff_s = _ks_dl.rewrite_effect_text(eff_s)
                 _lt80 = SK.of(self.me).later(self.me, o, dl["id"]) if SK.of(self.me) is not None else ""      # People Reading
                 if _lt80:
                     eff_s = f"{eff_s}. {_lt80}" if eff_s else _lt80
                 blbl = self._names_in(wt_opts.get(o["label"]) or "") or (f"{lbl} · {eff_s}" if eff_s else lbl)
+                if _ks_dl_over and ("(full: $" in blbl or "fit, and $" in blbl):
+                    blbl = _ks_dl.rewrite_effect_text(blbl)
                 if _deed and (o.get("effects") or {}).get("deed_half_price"):
                     _dd = self.ctx["deeds_by_id"][_deed[0]].get("name", "lot")
                     eff_s = f"${_deed[2]:,.0f}, half price, {int(o['effects'].get('joy', 0)):+d} Joy"
@@ -584,7 +630,7 @@ class Heart:
         if dl["id"] == "dl_found_wallet" and pick["label"] == "Return it":
             self.flag("returned_wallet")
         _tier16 = int(getattr(self.me, "tier", 0) or 0)
-        self.apply(eff, why=dl["id"])
+        self.apply(eff, why=dl["id"], story_choice=True, title=self._names_in(dl["name"]))
         if not self.auto and int(getattr(self.me, "tier", 0) or 0) > _tier16:
             if _gp() is not None and hasattr(_gp(), "tell_promotion"):
                 _gp().tell_promotion(self.me, _tier16)
@@ -820,7 +866,9 @@ class Heart:
         rl = RL.on()
         if rl is not None:
             rl.take_over()                       # this window speaks of this promise only
-        self.apply(pc.get("keep"), who=pc["who"])
+        self._last_ks = None
+        self.apply(pc.get("keep"), why=pc.get("_base") or pc.get("id", ""), who=pc["who"], story_choice=True, title=self._names_in(pc.get("name") or ""))
+        _ks_kept = getattr(self, "_last_ks", None)
         _sk80, _help80, _more80 = SK.of(self.me), [], {}
         if _sk80 is not None:
             _n80 = len(_sk80.of(self.me)["helped"])
@@ -832,7 +880,7 @@ class Heart:
             line = self._kept_line(pc, self.vl("promise_kept", pc["who"], name=self.nm(pc["who"])))
             if line:
                 self.say(f"      {line}")
-            self._show16(f"Promise kept: {pc['name']}", [line or f"{self.nm(pc['who'])} will remember it."] + self._gain80(pc.get("keep"), _more80, _help80, _sk80))
+            self._show16(f"Promise kept: {pc['name']}", [line or f"{self.nm(pc['who'])} will remember it."] + self._gain80(pc.get("keep"), _more80, _help80, _sk80, ks_kept=_ks_kept))
 
     def _kept_line(self, pc, line):
         """0.8.0 (Shakespeare: "Robin waved 'mid-song' at a volcano"): the line that belongs to this promise, or the plain one."""
@@ -849,13 +897,47 @@ class Heart:
         k[pc["_base"]] = k.get(pc["_base"], -1) + 1            # the same promise twice: the next line
         return self._names_in(mine[k[pc["_base"]] % len(mine)])
 
-    def _gain80(self, keep, more, helped, sk=None):
+    def _ks_keep_words(self, ks_kept, rl):
+        ks_over = (ks_kept or {}).get("over") or {}
+        if not ks_over:
+            return ""
+        mnames = {"joy": "Joy", "clout": "Clout"}
+        parts = []
+        for k in ("joy", "clout"):
+            if k not in ks_over:
+                continue
+            offered, fitted, _unfit = ks_over[k]
+            prefix = RL.full_words(self.me, k) if (rl is not None and self.me is not None) else f"Your {mnames[k]} is full"
+            if fitted <= 0:
+                parts.append(f"{prefix}, so no more {mnames[k]} fit.")
+            else:
+                parts.append(f"{prefix}, so {fitted} of {offered} {mnames[k]} fit.")
+        ks_name = str((ks_kept or {}).get("name") or "").strip()
+        if ks_name:
+            if (ks_kept or {}).get("added") is not None:
+                parts.append(f"On your shelf: {ks_name}.")
+            else:
+                parts.append(f"{ks_name} is already on your shelf.")
+        return " ".join(parts)
+
+    def _gain80(self, keep, more, helped, sk=None, ks_kept=None):
         """0.8.0 (Oracle): everything you really got, who helped, and what did not fit. It said +2 Clout when it was +6."""
         rl, eff = RL.on(), dict(keep or {})
         each, words = rl.take_over() if rl is not None else ({}, "")
+        ks_over = (ks_kept or {}).get("over") or {}
+        ks_words = self._ks_keep_words(ks_kept, rl) if ks_over else ""
+        if ks_words:
+            words = f"{ks_words} {words}".strip() if words else ks_words
         if rl is None or not rl.new080:
+            if ks_over:
+                for k, (_off, _fit, unfit_n) in ks_over.items():
+                    eff[k] = max(0, (eff.get(k) or 0) - unfit_n)
+                return [self._gain16(eff), words]
             return [self._gain16(keep)]
         names, own = (("joy", "Joy"), ("clout", "Clout"), ("cred", "Credentials")), dict(eff)
+        for k, (_off, _fit, unfit_n) in ks_over.items():
+            own[k] = max(0, (own.get(k) or 0) - unfit_n)
+            eff[k] = max(0, (eff.get(k) or 0) - unfit_n)
         for k, n in (more or {}).items():
             eff[k] = (eff.get(k) or 0) + n
         for k, n in each.items():
@@ -1031,7 +1113,16 @@ class Heart:
             r = getattr(_gpl, "R17", None)
             for ln in (r.get("story").last_page() if r is not None and r.get("story") is not None else []):
                 say(" " + ln)
+            _ks_end = r.get("keepsakes") if r is not None else None
+            if _ks_end is not None and self.me is not None:
+                for ln in _ks_end.ending_page_lines(self.me):
+                    say(" " + ln)
+            wall = r.get("city").last_page(r.gp.PLAY.get("me")) if r is not None and r.get("city") is not None else ""      # 0.9.1: the plaques
             two = r.get("finish").last_page(ms >= 3) if r is not None and r.get("finish") is not None else None
+            climb = r.get("climb").last_page(r.gp.PLAY.get("me")) if r is not None and r.get("climb") is not None else ""      # 0.9.1: the bells
+            for ln in (wall, climb):
+                if ln:
+                    say(""); say(" " + ln)
             if two:
                 say(""); say(f" {two['headline']}. {two['under']}")
         except Exception:

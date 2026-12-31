@@ -144,7 +144,23 @@ def race(p, data, prices, deeds_by_id, week, market_swing=6, rules=None, chase=N
     gate = ((rules.get("paths") or {}).get("market_singularity") or {}).get("boom_gate") or {}
     if not boom:
         msp = min(msp, float(gate.get("cap_when_not_boom", 95)))
-    out["market_singularity"] = {"pct": msp, "badge": gate.get("badge_when_boom", "BOOM LIVE") if boom
+    boom_badge = gate.get("badge_when_boom", "BOOM LIVE")
+    if boom:
+        _rl94 = RL.on()
+        if _rl94 is not None and hasattr(_rl94, "mends_094") and _rl94.mends_094():
+            _mode94 = ((data.get("meta") or {}).get("mode_id")) or getattr(_rl94, "mode", "standard_36")
+            if _mode94 != "endless" and not (data.get("meta") or {}).get("endless"):
+                _gp94 = sys.modules.get("grindline_play")
+                _g94 = getattr(_gp94, "G076", None) if _gp94 is not None else None
+                _mww = int((getattr(_g94, "min_win_week", None) or {}).get(_mode94) or 0)
+                if not _mww and _rl94.is_on("win_hold"):
+                    _wh = _rl94.m["win_hold"]
+                    _mww = int(_rl94.by_mode(_wh[_wh.get("use") or "first_week_a_win_counts"]))
+                _rwait = int(_rl94.rival_must_wait(p, week) or 0) if hasattr(_rl94, "rival_must_wait") else 0
+                _first_wk = max(_mww, _rwait)
+                if _first_wk and int(week) < _first_wk:
+                    boom_badge = f"{boom_badge} (counts from week {_first_wk})"
+    out["market_singularity"] = {"pct": msp, "badge": boom_badge if boom
                                  else gate.get("badge_when_not_boom", "WAIT: BOOM"), "closed": False}
     for v in out.values():
         v["pct"] = int(round(max(0.0, min(100.0, v["pct"]))))
@@ -247,7 +263,8 @@ class Grudges:
         self.log.append((week, "takes", _short(t), _short(src)))
 
     def week_open(self, week):
-        dur = int(self.r.get("duration_weeks", 4))
+        import grindline_city091 as CI
+        dur = int(self.r.get("duration_weeks", 4)) - (CI.on().grudge_weeks() if CI.on() is not None else 0)      # 0.9.1: the Year of the Arts & Press
         for rid, h in list(self.hold.items()):
             if week - h["since"] >= dur:
                 riv = next((q for q in (self.g.players or []) if id(q) == rid), None)

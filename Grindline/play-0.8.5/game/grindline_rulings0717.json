@@ -1,0 +1,79 @@
+{
+ "about": "GRINDLINE 0.7.17 rules fixes. The numbers are the rules owner's rulings on the 0.7.15 r4 review; the ones marked 'by' builder need a ruling. Read by grindline_rulings0717.py, only for seasons started in 0.7.17.",
+ "one_time_cards": ["r_angel", "u_sidegig"],
+ "plays_each": {"sig_ent_2": 3, "sig_ent_4": 3},
+ "no_repeat_within": 4,
+ "late_fee": 20,
+ "measured": {
+  "copied_shift_half": {"on": true, "why": "Gandor, 12-22 19:31: a card that costs no hours should not pay what the longest shift pays. Half its money, rounded down; everything else copies whole."},
+  "bought_pays_nothing": {"on": true, "why": "Gandor, 12-22 20:15: Joy over the limit from a card or an event pays $10 a point; from a skill, feat, ability, shop or square it pays nothing, and a line says so."},
+  "mom_once": {"on": true, "why": "Oracle, 12-22 week 5 by hand: Mom moves house once a season."},
+  "_note": "Each has its own switch. on = it hit its target in tools/bots_0717.py (table in the build notes).",
+  "win_hold": {"on": true, "first_week_a_win_counts": {"standard_36": 28, "extended_48": 37, "classic_24": 20}, "two_week_hold": {"standard_36": 30, "extended_48": 39, "classic_24": 21}, "use": "first_week_a_win_counts"},
+  "story_rivals_wait": {"on": true, "first_week_a_rival_can_win": {"standard_36": 32, "extended_48": 41, "classic_24": 23}},
+  "master_squeeze": {"on": false, "rent_mult": 1.2, "food_mult": 1.2, "missed_rents_that_break_you": 1},
+  "shares_cover_rent": {"on": true, "tax_collector_counts_shares": true},
+  "spread_climb": {"on": true, "tier_open_week": {"standard_36": {"3": 7, "4": 13}, "extended_48": {"3": 9, "4": 17}, "classic_24": {"3": 5, "4": 9}, "endless": {"3": 7, "4": 13}}},
+  "full_meter_pays": {"on": true, "dollars_a_point": 10},
+  "full_money": {"on": true, "dollars": {"classic_24": 23500, "standard_36": 52000, "extended_48": 67000}, "_note": "What a full Bankroll meter costs. Gandor, counted together for 0.7.18. r2 had 23,000, 49,000 and 63,000."},
+  "study_once": {"on": true, "_note": "A course gives its Credentials once. Two layers each gave them."},
+  "first_on_the_brink_wins_ties": {"on": true, "_note": "Then money, the four meters, and you."},
+  "offer_pays": {"on": true, "_note": "Prestige Track pays what its button says: a full meter pays dollars there too (Dexter)."},
+  "brink_holds_on_the_last_sunday": {"on": true, "_note": "Builder, from hand play: Gandor's rules 3 and 5 (3 points of slip, and Corner Office may finish the week after it closes) also count on the last Sunday."},
+  "boom_week": {"on": true, "week": {"classic_24": 22, "standard_36": 32, "extended_48": 43}},
+  "class_pays": {"on": true, "_note": "0.7.18 (Oracle, NetRunner): a class card gives the Clout and Joy it prints, not only the Credentials, and a network card that prints no Clout gives none."},
+  "raise_now": {"on": true, "_note": "0.7.18 (Oracle): a promotion from a card raises the pay on your shift cards the same week."},
+  "one_joy_ceiling": {"on": true, "_note": "0.7.18 (Oracle): events and travellers stop at the ceiling too, and pay out what does not fit, as the cards do."},
+  "polymath": {"on": false, "min_bankroll": 75},
+  "another_event": {"on": true, "_note": "0.8.0 (Gandor 12-22 11:35): a rival event with nobody to face brings you another event."},
+  "family_stop_asks": {"on": true, "_note": "0.8.0 (Oracle, week 6): the family stop asks first, and Joy that doesn't fit is paid out."},
+  "polymath_marks": {"on": true, "at_most": [40, 60, 80, 100], "_note": "0.8.0 (Gandor): how far the Polymath bar may show with 0, 1, 2 and 3 study tracks done."},
+  "coffee_pays_out": {"on": true, "_note": "0.8.0 (Oracle, week 6): a rival's coffee and the like pay out the points that don't fit."},
+  "deal_sheet_rests": {"on": true, "times": 2, "weeks": 6, "_note": "0.8.0 (Oracle, week 8): a card you turned down twice is not offered again for a while."},
+  "jackpots": {"on": true, "_note": "0.8.0 step 3 (Gandor 11:53, 12:47): a jackpot is a treat, not a wage.", "cards": {
+   "r_lottery": {"cash_d20": {"20": 1500, "15": 100}, "text": "0 hours, -$5. d20: 20 = +$1,500; 15-19 = +$100; anything else, nothing."},
+   "r_flash_windfall": {"cash_d20": {"20": 1500, "15": 200}, "text": "0 hours, -$25. Roll d20: 20 = +$1,500; 15-19 = +$200."}}},
+  "offer_once": {"on": true, "_note": "0.8.0 step 3 (Gandor 12:47): Two Offers asks once at tier 3 and once at tier 5."},
+  "kept_word": {"on": true, "least": 2, "bonus": 2, "_note": "0.8.0 step 3 (Gandor 12:46): every promise that came due in an act kept, two at least: +2 on interviews in the next act."},
+  "weakest_plain": {"on": true, "_note": "0.8.0 step 3 (Oracle, week 6): Retire a Plain Card? offers the one that earns least an hour, and says what it earns."},
+  "one_insurance_desk": {"on": true, "_note": "0.8.0 step 3 (Oracle, week 8): FinePrint Mutual sells everything at its own desk."},
+  "buy_where_you_stand": {"on": true, "_note": "0.8.0 step 3 (Oracle, weeks 6 and 9): a lot for sale can be bought from the Property page while you stand on it."},
+  "start_by_detour": {"on": true, "_note": "0.8.0 step 3 (hand play, week 8): the rule says passed or landed on START. An event that takes you there did not count."},
+  "deed_named": {"on": true, "_note": "0.8.0 step 3 (hand play, week 15): the half-price deed says whose it is and what it costs, and is offered only when you can pay."},
+  "abilities_no_money": {"on": true, "_note": "Gandor, 12-22 16:14: anything that comes from You (skill, feat or ability) is not added when the meter is full."},
+  "windfall_pays": {"on": true, "dollars": 50, "_note": "Gandor, 12-22 17:59: Algorithmic Windfall pays $50 a point, $600 at most."},
+  "stand_in_rests": {"on": true, "_note": "Gandor, 12-22 17:59: the event that steps in for another is never one of the last four."},
+  "moved_told_first": {"on": true, "_note": "0.8.0 step 3 (Oracle, week 4): 'Your piece was moved' opens before the week's other windows."}
+ },
+ "before_0810": {"_note": "0.8.0 and older.", "copied_shift_half": {"on": false}, "mom_once": {"on": false}, "bought_pays_nothing": {"on": false}},
+ "before_0803": {"_note": "0.8.0 steps 1 and 2, and older.", "polymath_marks": {"on": false}, "coffee_pays_out": {"on": false}, "deal_sheet_rests": {"on": false}, "jackpots": {"on": false}, "offer_once": {"on": false}, "kept_word": {"on": false}, "weakest_plain": {"on": false}, "one_insurance_desk": {"on": false}, "buy_where_you_stand": {"on": false}, "start_by_detour": {"on": false}, "deed_named": {"on": false}, "abilities_no_money": {"on": false}, "windfall_pays": {"on": false}, "stand_in_rests": {"on": false}, "moved_told_first": {"on": false}},
+ "before_0800": {"_note": "0.7.18 and older.", "another_event": {"on": false}, "family_stop_asks": {"on": false}, "polymath_marks": {"on": false}, "coffee_pays_out": {"on": false}, "deal_sheet_rests": {"on": false}},
+ "before_0718": {
+  "_note": "0.7.17 r2 and the first 0.7.17.",
+  "class_pays": {"on": false}, "raise_now": {"on": false}, "one_joy_ceiling": {"on": false},
+  "full_money": {"dollars": {"classic_24": 23000, "standard_36": 49000, "extended_48": 63000}}
+ },
+ "before_r2": {
+  "_note": "The first 0.7.17. Only for a season that was saved in it.",
+  "win_hold": {"first_week_a_win_counts": {"standard_36": 31, "extended_48": 40, "classic_24": 22}},
+  "full_money": {"on": false}, "study_once": {"on": false}, "first_on_the_brink_wins_ties": {"on": false}, "boom_week": {"on": false}, "offer_pays": {"on": false}, "brink_holds_on_the_last_sunday": {"on": false}
+ },
+ "reply_all": {
+  "_note": "Gandor's ruling 2 of 12-22 01:42, Shakespeare's words.", "need": 14,
+  "line": "Your coworker has found the first draft of the plan. It has a date on it, and a name, and the name isn't yours. It has gone to everyone.",
+  "ask": "Roll a d20 and add {add} for your Clout. You need {need}.",
+  "note": "Make it and it blows over: -2 Clout. Miss it and it sticks: -8 Clout and 1 Burnout.",
+  "blows_over": {"title": "It Blew Over", "line": "You rolled {roll} and added {add}. By lunch somebody has jammed the printer, and that's the news now. Your coworker still takes the other elevator.", "amounts": "-2 Clout.", "ticker": "Somebody jammed the office printer. Nobody is talking about the plan any more.", "effects": {"clout": -2}},
+  "sticks": {"title": "It Stuck", "line": "You rolled {roll} and added {add}. Nobody says a word to you about it. You notice how many people aren't saying it.", "amounts": "-8 Clout and 1 Burnout.", "ticker": "Everyone at your office has read the Reply All.", "effects": {"clout": -8, "burnout": 1}}
+ },
+ "deeds": {"on_sale": false, "on_sale_why": "Four deeds take a careful player from 57 to about 80 wins in 100 (reports of 12-22). They wait for Gandor's ruling.", "most_you_can_hold": 4, "one_a_week": true, "first_week_for_sale": 1, "mortgage_pct": 0.5, "pay_back_pct": 0.55, "stop_fee": 25, "by": "Data and rival rules, except pay_back_pct, which is from the master design document."},
+ "home_life": {
+  "most_pets": 2, "pet_joy": 6, "pet_monthly": 50, "pet_clears_clutter_a_month": 1,
+  "fiber": {"from_tier": 4, "hours_a_week": 2, "by": "builder: the design says 'saves commute hours from Tier 4' and gives no number"},
+  "mealkit_no_hangry": true
+ },
+ "property": {
+  "shop_visitor_buys_a_ticket": 1,
+  "_note": "Every other number is in grindline_property_improvements.json."
+ }
+}

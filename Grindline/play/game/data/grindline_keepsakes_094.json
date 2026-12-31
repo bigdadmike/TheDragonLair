@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.1",
+  "card": "P1_GEM-824",
+  "step": "Step 2 v4 (Mementos word split + 22 real scenes + placeholder cleanup)",
+  "author": "Quill + Archimedes (Simulacrum Studios)",
+  "date": "2026-12-31",
+  "ui_strings": {
+    "button_overflow_tag": "(full: a memento)",
+    "you_page_header": "Mementos",
+    "you_page_empty": "No mementos on the shelf yet.",
+    "ending_page_header": "Mementos Along the Way",
+    "toast_template": "On your shelf: {name} - {line}"
+  },
+  "category_fallbacks": {
+    "heart_dilemma": {
+      "name": "A Folded Note on the Counter",
+      "line": "Some afternoons are worth more than what fits on a balance sheet."
+    },
+    "promise": {
+      "name": "A Kept Word",
+      "line": "You showed up when you said you would, and they remembered."
+    },
+    "six_oclock": {
+      "name": "The Quiet at Six",
+      "line": "The hands came round the Clock Tower, and you were there to see it."
+    },
+    "dawnwick": {
+      "name": "A Brass-Nibbed Pen",
+      "line": "Dawnwick Hours kept their word; you decided what your evenings were worth."
+    },
+    "evening_scene": {
+      "name": "A Crosstown Evening",
+      "line": "An hour the city did not charge you for."
+    }
+  },
+  "heart_promises": [
+    {
+      "id": "ks_promise_sam",
+      "cast": "Sam",
+      "name": "Two Warm Mugs",
+      "line": "Sam left the porch light on and the kettle full; you made it home before it cooled."
+    },
+    {
+      "id": "ks_promise_robin",
+      "cast": "Robin",
+      "name": "Folded Program Ticket",
+      "line": "Creased down the middle from sitting in your coat pocket through the whole applause."
+    },
+    {
+      "id": "ks_promise_marcus",
+      "cast": "Marcus",
+      "name": "Grease-Smudged Shop Rag",
+      "line": "Marcus tossed it across the hood and said your brakes are on the house."
+    },
+    {
+      "id": "ks_promise_mom",
+      "cast": "Mom (Ruth)",
+      "name": "Mom's Tin Recipe Card",
+      "line": "Written in blue ballpoint on the back of an old Canal Street envelope."
+    },
+    {
+      "id": "ks_promise_okafor",
+      "cast": "Mrs. Okafor",
+      "name": "Stamped Library Bookmark",
+      "line": "Mrs. Okafor underlined one sentence in pencil and did not need to say the rest."
+    }
+  ],
+  "heart_dilemmas": [
+    {
+      "scene_id": "act4_heart_02_robin_showcase",
+      "cast": "Robin",
+      "name": "Third-Row Stub",
+      "line": "Robin spotted you before the curtain rose and stood two inches taller."
+    },
+    {
+      "scene_id": "heart_dream_or_rent",
+      "cast": "Heart",
+      "name": "Unbroken Jar of Change",
+      "line": "You kept the dream alive without letting the rent slip."
+    },
+    {
+      "scene_id": "dl_found_wallet",
+      "cast": "Heart",
+      "name": "A Thank-You Note in Pencil",
+      "line": "Left at the lost-and-found desk with three kids' names signed along the bottom."
+    },
+    {
+      "scene_id": "dl_promotion_move",
+      "cast": "Heart",
+      "name": "Punched Harborline Ticket",
+      "line": "A Crosstown-to-Harborline fare stub with forty minutes of bridge water between work and home."
+    },
+    {
+      "scene_id": "dl_credit",
+      "cast": "Heart",
+      "name": "Marked-Up Plan Copy",
+      "line": "Two sets of handwriting in the margin, and you know whose name belonged on the cover."
+    },
+    {
+      "scene_id": "dl_rival_drowning",
+      "cast": "Heart",
+      "name": "A Handshake IOU",
+      "line": "Written on the back of a coffee receipt when a rival needed breathing room more than a lecture."
+    },
+    {
+      "scene_id": "dl_mom_fall",
+      "cast": "Mom (Ruth)",
+      "name": "Mom's Spare House Key",
+      "line": "Hanging on the hook by your door from the fortnight her slippers lived in your hallway."
+    },
+    {
+      "scene_id": "dl_layoff_list",
+      "cast": "Heart",
+      "name": "Folded Roster Sheet",
+      "line": "A list of names on office paper that weighed far more than a single sheet ought to."
+    },
+    {
+      "scene_id": "dl_sam_job",
+      "cast": "Sam",
+      "name": "Two-Way Highway Map",
+      "line": "Creased along the three-hour route out of town, with Sam's coffee ring on the corner."
+    },
+    {
+      "scene_id": "dl_honest_reference",
+      "cast": "Heart",
+      "name": "Plain-Spoken Letter Draft",
+      "line": "Three careful paragraphs that told the truth without shutting a young worker's door."
+    },
+    {
+      "scene_id": "dl_last_shift",
+      "cast": "Heart",
+      "name": "Turned-In Office Badge",
+      "line": "The lanyard clip you kept from the afternoon you chose your own dream over one more year."
+    },
+    {
+      "scene_id": "coach",
+      "cast": "Ambition",
+      "name": "Chalk-Dusted Whistle",
+      "line": "Scuffed plastic on a knotted cord from the evenings you spent running drills with the team."
+    }
+  ],
+  "six_oclock_and_dawnwick": [
+    {
+      "scene_id": "dawnwick_free_pen",
+      "name": "Dawnwick's Free Pen",
+      "line": "Balanced brass barrel that writes smooth and never lets you forget what an hour costs."
+    },
+    {
+      "scene_id": "clock_tower_the_vote",
+      "name": "Neighborhood Tally Slip",
+      "line": "A pencil-marked ballot from the night the block spoke up together."
+    },
+    {
+      "scene_id": "clock_tower_six_oclock",
+      "name": "Six O'Clock Silence",
+      "line": "Ten whole minutes on the platform when nobody looked at a screen."
+    },
+    {
+      "scene_id": "ms_01_hundred_years",
+      "name": "Centennial Paper Plate",
+      "line": "Crumbs of station cake and Robin's question about the silent bell still hanging in the air."
+    },
+    {
+      "scene_id": "ms_03_face_on_the_bus",
+      "name": "Number 14 Bus Transfer",
+      "line": "A creased paper transfer from the route where Dawnwick offered to put your smile ten feet tall."
+    },
+    {
+      "scene_id": "ms_04_what_did_you_do_with_it",
+      "name": "Linen Dish Towel",
+      "line": "Folded beside the sink where Sam dried the last plate and asked where the extra hours went."
+    },
+    {
+      "scene_id": "ms_05_page_nine",
+      "name": "Dog-Eared Page Nine",
+      "line": "A corner turned down in the Dawnwick booklet where a Sunday bus route quietly disappeared."
+    },
+    {
+      "scene_id": "ms_06_the_bell_room",
+      "name": "Page-Three Clipping",
+      "line": "A Herald clipping about a hundred-year-old bell that was never broken, folded twice in your pocket."
+    },
+    {
+      "scene_id": "ms_07_one_night_in_a_storm",
+      "name": "Mrs. Okafor's Bell Key",
+      "line": "Heavy brass left beside your teacup after she told you why the tower went quiet in a storm."
+    },
+    {
+      "scene_id": "ss_01_initials",
+      "name": "Brass Tag Rubbing",
+      "line": "Pencil on scrap paper matching the bell room's initials to Mr. Petros's stoop at 2B."
+    },
+    {
+      "scene_id": "ss_02_the_late_clerk",
+      "name": "QuickCup Punch Card",
+      "line": "Stamped by Ray past closing time, when his own break had gone into someone else's pool."
+    },
+    {
+      "scene_id": "ss_03_tanner_sits_down",
+      "name": "Three Free Pens",
+      "line": "Lined up beside Tanner's cold mug in the QuickCup booth, all bearing the same Dawnwick stamp."
+    },
+    {
+      "scene_id": "ss_04_sloanes_good_reasons",
+      "name": "Clinic Coffee Sleeve",
+      "line": "Warm cardboard from Sloane outside the clinic, proof that even a hard bargain has two sides."
+    },
+    {
+      "scene_id": "ss_05_the_recipe",
+      "name": "Paprika-Stained Supper Card",
+      "line": "Braised greens, rice, and skillet cornbread -- Ruth's reminder that six-fifteen supper takes two whole hours."
+    },
+    {
+      "scene_id": "ss_06_pottery_night",
+      "name": "Heavy-Handled Kiln Mug",
+      "line": "Glazed in Northgate on a quiet Thursday night, slightly uneven and built to hold real heat."
+    }
+  ]
+}

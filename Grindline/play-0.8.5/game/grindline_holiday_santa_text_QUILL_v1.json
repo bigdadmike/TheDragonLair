@@ -1,0 +1,169 @@
+{
+  "format": "grindline_holiday_santa_text/1",
+  "about": "GRINDLINE Holiday Event (P1_GEM-236, Quill): kawaii Santa traveller walk-on lines, gift reveal lines, 12 Gift cards, and 3 cheerful Holiday Herald headlines (no rule or balance changes). Own IP only, no film/book Santa specifics, pure ASCII, 0 exclamation marks.",
+  "santa_traveller": {
+    "name": "Crosstown Santa",
+    "title": "The Holiday Traveler",
+    "hello": "Warm mittens, red coat, and one ribbon-tied gift with your name on the tag.",
+    "walk_on_lines": [
+      "Sleigh bells chime softly by the town Clock as Crosstown Santa steps onto the avenue with a bright canvas sack.",
+      "A rosy-cheeked Santa in a cozy red coat waves from the crosswalk, checking a tidy ribbon list.",
+      "Pine scent and warm cocoa drift down the block as Crosstown Santa strolls in to hand out holiday cheer."
+    ],
+    "roz_district_lines": [
+      "Roz Tuttle: Hear those bells? Crosstown Santa just strolled into {district} with a sack full of gifts.",
+      "Roz Tuttle: Holiday cheer on the ring - Crosstown Santa is handing out wrapped parcels in {district}."
+    ],
+    "gift_reveal_lines": [
+      "Crosstown Santa reaches into the canvas sack, pulls out a parcel wrapped in cream paper, and hands it over: {gift}.",
+      "A neat red bow unties in one pull. Inside the box sits {gift}.",
+      "Crosstown Santa winks, checks your name off the nice list, and slides {gift} across the counter.",
+      "Warm tissue paper rustles open to reveal {gift}, straight from the Holiday Tree at the Clock."
+    ],
+    "gift_cards": [
+      {
+        "id": "gift_cash_envelope",
+        "name": "Red-Ribbon Cash Envelope",
+        "kind": "cash",
+        "headline": "A Crisp Holiday Envelope",
+        "desc": "Tucked inside a heavy cream card signed 'Happy Holidays from Crosstown': +{cash} cash.",
+        "flavor": "Smells faintly of pine needles and a much easier Sunday rent bill."
+      },
+      {
+        "id": "gift_warm_cocoa",
+        "name": "Spiced Cocoa & Marshmallows",
+        "kind": "joy",
+        "headline": "Steaming Mug by the Clock",
+        "desc": "A tall pastel mug topped with toasted marshmallows melts the winter chill: +{joy} Joy.",
+        "flavor": "Guaranteed to thaw cold fingers from Southside all the way to the pier."
+      },
+      {
+        "id": "gift_lottery_ticket",
+        "name": "Golden Weekly Draw Ticket",
+        "kind": "lottery_ticket",
+        "headline": "A Free Ticket for Monday's Drum",
+        "desc": "One complimentary ticket (#{ticket_no}) dropped straight into Monday's Crosstown Weekly Draw.",
+        "flavor": "Stamped with a tiny silver snowflake right beside the serial number."
+      },
+      {
+        "id": "gift_shop_parcel",
+        "name": "Wrapped Corner-Shop Parcel",
+        "kind": "shop_item",
+        "headline": "A Surprise From the Local Shelf",
+        "desc": "Crosstown Santa picked up {item} from the neighborhood shop and tied a ribbon around it for you.",
+        "flavor": "No receipt needed, and the Bodega cat approved the wrapping paper."
+      },
+      {
+        "id": "gift_knit_scarf",
+        "name": "Hand-Knit Pastel Scarf",
+        "kind": "cozy_rest",
+        "headline": "Cozy Winter Reset",
+        "desc": "Soft wool stripes wrap around your collar and shake off the week's rush: +{joy} Joy and clear 1 Burnout.",
+        "flavor": "Knitted with just enough extra length to tuck over your nose on the morning tram."
+      },
+      {
+        "id": "gift_cookie_tin",
+        "name": "Tin of Gingerbread Stars",
+        "kind": "cozy_social",
+        "headline": "Shared Around the Breakroom",
+        "desc": "You pass a warm tin of iced gingerbread stars around the floor: +{joy} Joy and +{clout} Clout.",
+        "flavor": "Even Midtown's busiest managers pause for a second star."
+      },
+      {
+        "id": "gift_snow_day_pass",
+        "name": "Quiet Snow-Day Voucher",
+        "kind": "cozy_hours",
+        "headline": "An Extra Unhurried Afternoon",
+        "desc": "A golden holiday pass clears your errands early: +{hours} bonus hours this week.",
+        "flavor": "Spend them working, studying, or watching snow drift past the Clock."
+      },
+      {
+        "id": "gift_study_almanac",
+        "name": "Winter Study Almanac",
+        "kind": "credentials",
+        "headline": "Sharp Notes by the Fireside",
+        "desc": "A ribbon-bound guide packed with clean Crosstown tips: +{cred} Credentials.",
+        "flavor": "Zero pop quizzes, plenty of margins, and a brass bookmark included."
+      },
+      {
+        "id": "gift_fresh_hand",
+        "name": "Bundle of Holiday Postcards",
+        "kind": "draw",
+        "headline": "Fresh Ideas in the Mail",
+        "desc": "Warm notes from friends across the ring bring fresh energy to your week: draw +{draw} cards.",
+        "flavor": "Every stamp is crooked and every message ends with a real invitation."
+      },
+      {
+        "id": "gift_bodega_basket",
+        "name": "Canal Street Pantry Basket",
+        "kind": "cash",
+        "headline": "Groceries Covered for the Week",
+        "desc": "A wicker basket of warm bread, soup jars, and fruit trims your weekly tab: +{cash}.",
+        "flavor": "Tied with twine and heavy enough to make Sunday feel easy."
+      },
+      {
+        "id": "gift_caroler_encore",
+        "name": "Lantern Caroler Encore",
+        "kind": "joy",
+        "headline": "Harmony Under the Streetlamps",
+        "desc": "Neighborhood carolers stop beneath your window and sing your favorite verse: +{joy} Joy.",
+        "flavor": "The brass horn is slightly flat and somehow makes the whole evening sweeter."
+      },
+      {
+        "id": "gift_peace_wreath",
+        "name": "Cedar Doorway Wreath",
+        "kind": "cozy_rest",
+        "headline": "Fresh Pine on Your Front Door",
+        "desc": "A fragrant cedar wreath brightens your hallway and clears 1 clutter card from your deck.",
+        "flavor": "Every neighbor who walks past smiles before they even reach the stairs."
+      }
+    ]
+  },
+  "holiday_herald_headlines": [
+    {
+      "id": "news_hol_clock_tree_lit",
+      "category": "gossip",
+      "min_act": 1,
+      "weight": 2,
+      "duration": 1,
+      "scope": "everyone",
+      "icon": "holiday_tree",
+      "headline": "CROSSTOWN LIGHTS THE HOLIDAY TREE AT THE CLOCK",
+      "dek": "Warm pastel bulbs glow across all four districts as commuters pause for cocoa and carols by the town square.",
+      "roz_ticker_line": "The Holiday Tree at the Clock is lit. Even Midtown slowed down for three whole minutes to look.",
+      "tooltip": "Holiday cheer across Crosstown (decorative holiday edition; no rule changes).",
+      "effect": {},
+      "counter_ids": []
+    },
+    {
+      "id": "news_hol_cocoa_cart_record",
+      "category": "weather_city",
+      "min_act": 1,
+      "weight": 2,
+      "duration": 1,
+      "scope": "everyone",
+      "icon": "cocoa_mug",
+      "headline": "HOT-COCOA CART SETS DECEMBER MARSHMALLOW RECORD",
+      "dek": "From Southside stoops to Harborline piers, mittens are out and every bench smells like cinnamon and toasted sugar.",
+      "roz_ticker_line": "The hot-cocoa cart by the plaza ran out of tiny marshmallows twice before noon. Happy holidays, Crosstown.",
+      "tooltip": "Cozy holiday weather across the ring (decorative holiday edition; no rule changes).",
+      "effect": {},
+      "counter_ids": []
+    },
+    {
+      "id": "news_hol_north_pole_mailbox",
+      "category": "gossip",
+      "min_act": 1,
+      "weight": 2,
+      "duration": 1,
+      "scope": "everyone",
+      "icon": "holiday_mailbox",
+      "headline": "NORTH POLE MAILBOX OVERFLOWS WITH POLITE WISH LISTS",
+      "dek": "Kids, baristas, and three suspiciously neat Midtown analysts dropped ribbon-tied letters into the festive box by the Clock.",
+      "roz_ticker_line": "Someone dropped a wish list asking for a quiet Monday and a warm radiator. Honestly, fair.",
+      "tooltip": "Festive Crosstown edition (decorative holiday edition; no rule changes).",
+      "effect": {},
+      "counter_ids": []
+    }
+  ]
+}

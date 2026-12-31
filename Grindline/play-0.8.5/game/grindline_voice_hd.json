@@ -1,0 +1,296 @@
+{
+ "_about": "GRL-06/07 voice, Shakespeare, v0.1 2026-12-16 19:30. The spoken layer for Gandor's heart (GRL_heart_GAN_v0.1.json) and deck system (GRL_deck-system_GAN_v0.1.json). Keyed by Gandor's ids. Placeholders: {name} = the cast member's name as the player set it, {you} = 'you', {from}/{to} = a player ('You' or a rival's first name), {weeks} = weeks left. Roz Tuttle (GRL_voice_SHK_v0.2) reads the Ticker lines. The people are never the joke.",
+ "promise_ask": {
+  "pr_sam_dinner": "Sam: \"Dinner. Just us. No phones on the table. I'll even let you pick the place.\"",
+  "pr_sam_show": "Sam: \"The pottery show's Friday. Mine are the lopsided ones. Come anyway.\"",
+  "pr_sam_weekend": "Sam: \"A weekend away. Two nights. I found a place with a terrible painting of a horse.\"",
+  "pr_sam_talk": "Sam: \"Can we talk? Not now. Properly. This week.\"",
+  "pr_kid_recital": "Robin: \"The recital's Thursday at six. I'm the third tree from the left. You'll know it's me.\"",
+  "pr_kid_project": "Robin: \"The volcano is due Monday and it has to actually erupt.\"",
+  "pr_kid_saturday": "Robin: \"Saturday, just us? You pick. No, I pick. Pancakes.\"",
+  "pr_kid_career": "Robin: \"It's Career Day. Everybody's parent is coming. Can you explain your job in five minutes?\"",
+  "pr_friend_game": "Marcus: \"Game night. The good board game, the bad snacks. Like old times.\"",
+  "pr_friend_move": "Marcus: \"I'm moving. I have a sofa, three flights of stairs and a pizza budget.\"",
+  "pr_friend_pitch": "Marcus: \"Hear my pitch. Ten minutes. Be honest. Not too honest.\"",
+  "pr_friend_toast": "Marcus: \"I'm getting married. I need you up there with me. And I need a speech.\"",
+  "pr_parent_call": "Ruth: \"Call me Sunday. I'll tell you about the neighbors.\"",
+  "pr_parent_move": "Ruth: \"I'm moving to the smaller place. I've labeled the boxes. Mostly.\"",
+  "pr_parent_doctor": "Ruth: \"It's only a specialist. I'd just rather not drive myself.\"",
+  "pr_parent_recipes": "Ruth: \"Come and write down my recipes. I don't measure, so you'll have to watch.\"",
+  "pr_mentor_coffee": "Mrs. Okafor: \"Coffee. Seven a.m. Bring questions, not complaints.\"",
+  "pr_mentor_report": "Mrs. Okafor: \"I need my report covered Tuesday. I wouldn't ask just anyone.\"",
+  "pr_mentor_truth": "Mrs. Okafor: \"Tell me what you've heard about the merger. The real version.\"",
+  "pr_mentor_party": "Mrs. Okafor: \"They're throwing me a retirement party. I'd like at least one person there I chose.\""
+ },
+ "promise_due": {
+  "generic": [
+   "A promise is due this week: {promise}. It's in your hand.",
+   "Reminder: {name} is counting on {promise}. One week left.",
+   "{promise} is this week. You said you would."
+  ],
+  "partner": "Sam hasn't mentioned it. Sam is very carefully not mentioning it.",
+  "kid": "Robin has drawn a calendar with the day circled. Twice.",
+  "friend": "Marcus texts a thumbs-up. Then: 'still on?'",
+  "parent": "Ruth says she understands if you're busy. She'd still like to hear from you.",
+  "mentor": "Mrs. Okafor's calendar has you in it, in ink."
+ },
+ "promise_kept": {
+  "partner": [
+   "Sam laughed so hard at dinner the waiter brought extra napkins.",
+   "Sam held your hand across the table, like it was a habit worth keeping."
+  ],
+  "kid": [
+   "Robin found you in the crowd and waved, mid-song, which was not in the choreography.",
+   "Robin talked about it all the way home. And at breakfast. And at dinner."
+  ],
+  "friend": [
+   "Marcus said 'like old times', and for an evening it was.",
+   "You and Marcus stayed up too late. Worth it."
+  ],
+  "parent": [
+   "Ruth sent you home with leftovers for a week.",
+   "Ruth said 'thank you, sweetheart', and meant the whole year."
+  ],
+  "mentor": [
+   "Mrs. Okafor nodded once. From her, that's a standing ovation.",
+   "Mrs. Okafor told someone else about you. You heard it secondhand. That's how she likes it."
+  ]
+ },
+ "promise_broken": {
+  "partner": [
+   "Sam ate dinner alone and said it was fine. It was the kind of fine with a full stop.",
+   "Sam stopped asking. That was worse than asking."
+  ],
+  "kid": [
+   "Robin looked for you in the crowd. Someone recorded it for you.",
+   "Robin said 'it's okay'. Robin is nine. Robin is getting good at saying that."
+  ],
+  "friend": [
+   "Marcus said 'no worries, next time'. He said it a little faster than usual.",
+   "Marcus went anyway. He sent you a photo. You're not in it."
+  ],
+  "parent": [
+   "Ruth told her friends you're very busy. She said it proudly. You know what it means.",
+   "Ruth managed. She always manages. That's the point."
+  ],
+  "mentor": [
+   "Mrs. Okafor didn't mention it. She didn't need to.",
+   "Mrs. Okafor found someone else. She always has someone else."
+  ]
+ },
+ "life_without_you": {
+  "partner_pottery": "Ticker: tickets for a pottery show at the Media Studio sold out in an hour. One of the potters is named {name}.",
+  "partner_dinner_out": "{name} is eating dinner at a friend's these days. The friend is a very good cook. That's all it is.",
+  "kid_grows": "Robin grew an inch this Act. The doorframe has the pencil mark. Someone else held the pencil.",
+  "kid_ten": "Robin turned ten. Ten is when they start asking what you actually do all day.",
+  "kid_stops_asking": "Robin doesn't ask about your day anymore. Robin tells the dog instead.",
+  "friend_startup_up": "Ticker: a small Crosstown startup just raised its first round. Its founder, {name}, cried in the parking lot.",
+  "friend_startup_down": "Ticker: another startup folded this week. The founder, {name}, is 'taking some time'. He'll need someone to call.",
+  "parent_fall_close": "Ruth had a fall. She called you first.",
+  "parent_fall_far": "Ruth had a fall. You heard about it from a neighbor, two days later.",
+  "mentor_retires_there": "Mrs. Okafor retired on Friday. She left you her plant and a note: 'Water it. Then think.'",
+  "mentor_retires_absent": "Mrs. Okafor retired on Friday. The cake was lemon. You heard it was very good."
+ },
+ "ambition_milestone": {
+  "amb_truck": [
+   "The health permit came through. It's laminated.",
+   "You own a truck. It smells of old fryer and new hope.",
+   "Opening night. The line went round the block, then round it again."
+  ],
+  "amb_house": [
+   "You sat down with her statements. She made tea and pretended not to watch.",
+   "Half of it's paid. She rang three people to tell them.",
+   "The deed is in her hands. She held it like a baby bird."
+  ],
+  "amb_band": [
+   "You found the drummer. He brought his own sticks and a lot of feelings.",
+   "Rehearsal week. The neighbors have started requesting songs.",
+   "The Boardwalk gig. Eighty people. Two sang along. One of them was a gull."
+  ],
+  "amb_degree": [
+   "Re-enrolled. Your student ID photo is worse than your passport.",
+   "The hard semester. You've learned to love the library's worst chair.",
+   "You walked at commencement. Someone yelled your full name, all of it."
+  ],
+  "amb_marathon": [
+   "First 10K done. You're wearing the shirt to the store.",
+   "Long runs on Sundays. You know every water fountain in Crosstown.",
+   "Race day. Mile 23 was terrible. You finished anyway."
+  ],
+  "amb_cabin": [
+   "You've looked at listings. You've started saying 'the lake' like you live there.",
+   "Down payment made. You own two hours of driving and a dock.",
+   "First weekend at the cabin. No signal. Nobody missed you for a moment. You missed nobody."
+  ],
+  "amb_novel": [
+   "Chapter four exists. It's the best one so far.",
+   "A whole draft. It has a title and a coffee stain.",
+   "You sent it out. Whatever comes back, you wrote a book."
+  ],
+  "amb_coach": [
+   "Coaching certificate in hand. The whistle is surprisingly loud.",
+   "The season's underway. Orange slices at halftime are your responsibility now.",
+   "The last game. They lost 4-3 and cheered like they'd won."
+  ],
+  "amb_garden": [
+   "The petition has 214 signatures. Some are even legible.",
+   "You hold the lease on an empty lot. It's the best dirt in Crosstown.",
+   "First harvest: tomatoes behind the Bodega. The cat has claimed the mint."
+  ],
+  "amb_lights": [
+   "Passport renewed. The photo looks like you've been told a secret.",
+   "The jar labeled NORTH is full.",
+   "You went. The sky moved. You weren't alone."
+  ]
+ },
+ "rival_ambition_hint": {
+  "Tanner Vance": "Ticker: Tanner Vance was seen at the softball diamond at four on a weekday. He was cheering.",
+  "Sloane Mercer": "Ticker: Sloane Mercer's office lights were on all weekend. Somebody should check on her.",
+  "Devon Cho": "Ticker: Devon Cho seen at the marina again, looking at a sailboat like it was a person."
+ },
+ "rival_heart": {
+  "tanner_softball": "Tanner left at four today. Softball. He looked a little embarrassed, and very happy.",
+  "tanner_covered": "You covered Tanner's shift. He didn't say thank you. He brought you a coffee every morning for a week.",
+  "sloane_burnout": "Ticker: Sloane Mercer has taken leave. Her assistant has been told to say 'strategic pause'.",
+  "devon_sells_boat": "Ticker: Devon Cho sold the sailboat this week. Somebody else will name it now."
+ },
+ "dilemma_after": {
+  "dl_overtime_recital": {
+   "Take the shift": "You made $340 on Thursday. Someone filmed the recital for you.",
+   "Go to the recital": "You missed the double pay. Robin was the third tree from the left, and the best one."
+  },
+  "dl_found_wallet": {
+   "Return it": "The wallet's owner sent a card. It's from the three kids. They drew you a cape.",
+   "Keep the cash, mail the license": "The license went back in an envelope. The cash went on rent."
+  },
+  "dl_promotion_move": {
+   "Take it": "Harborline. A better title, a longer train, and a window that faces the right way.",
+   "Stay": "You stayed. The commute is short. So are the conversations about why."
+  },
+  "dl_cosign": {
+   "Sign": "You signed under Marcus's name. He framed a copy of the loan agreement, which is a strange thing to frame.",
+   "Say no, kindly": "You said no, kindly. Marcus said he understood. He did, mostly."
+  },
+  "dl_credit": {
+   "Take the credit": "The boss shook your hand. Your coworker looked at the floor.",
+   "Correct the boss": "You said 'it was theirs'. The boss blinked. Your coworker bought lunch for a week."
+  },
+  "dl_dream_or_rent": {
+   "Pay the rent": "The rent is paid. The dream jar is empty again.",
+   "Move somewhere cheaper": "Smaller apartment, louder neighbors, dream still funded.",
+   "Spend it on the dream": "You spent it on the dream. The landlord sent a stern letter. You framed it."
+  },
+  "dl_rival_drowning": {
+   "Buy it": "You bought their deed at half price. Business is business. It didn't feel like business.",
+   "Lend them the money": "You lent them the money. They paid it back with interest and a look you'll remember.",
+   "Stay out of it": "You stayed out of it. Somebody else bought the deed."
+  },
+  "dl_mom_fall": {
+   "Move her in with you": "Mom moved in for two weeks and reorganized your kitchen. Everything is better and you can't find anything.",
+   "Pay for a nurse": "The nurse was lovely. Ruth said so on every phone call.",
+   "Your sibling can handle it": "Your sibling handled it. They mentioned that at Christmas."
+  },
+  "dl_layoff_list": {
+   "Rank them": "You ranked them. You kept your job. You remember the order.",
+   "Refuse": "You refused. The list was made anyway, without your name on top of it.",
+   "Put yourself on it": "You put yourself on the list. They took you off it. Nobody has looked at you the same since, in a good way."
+  },
+  "dl_sam_job": {
+   "Tell Sam to take it; you'll make it work": "Sam took the job. You make it work on weekends and long phone calls.",
+   "Ask Sam to stay": "Sam stayed. Sam doesn't talk about the other job. You do, sometimes, in your head.",
+   "Go with Sam": "You went with Sam. Crosstown got smaller in the rearview mirror, and you didn't mind."
+  },
+  "dl_honest_reference": {
+   "Write a glowing one": "You wrote a glowing reference. The kid got the job. Their new manager has your number.",
+   "Write an honest one": "You wrote an honest one. The kid didn't get the job, then got a better one."
+  },
+  "dl_last_shift": {
+   "Stay one more year": "You signed for one more year. The bonus is good. The dream waits by the door with its coat on.",
+   "Walk out and finish the dream": "You walked out on a Tuesday at two. The sun was very bright."
+  }
+ },
+ "aimed": {
+  "i_take_credit": "{from} took the credit for {to}'s slide. The slide was very good.",
+  "i_client": "{from} borrowed {to}'s stapler. And, somehow, {to}'s client.",
+  "i_pastry": "{from} ate the last pastry. It had {to}'s name on a sticky note.",
+  "i_regular": "{from} poached {to}'s regular. The regular says it's nothing personal. It's a little personal.",
+  "i_shift_swap": "{from} and {to} swapped a shift. Only one of them knew what was in it.",
+  "i_split": "{from} and {to} split the check. Everyone agreed it was very civilized.",
+  "i_referral": "{from} paid {to} a referral fee. {to} now calls {from} 'a connector'.",
+  "i_toll": "{from} raised the toll on Crosstown's busiest corner. It's legal. It's not nice.",
+  "i_group_gift": "It was {from}'s birthday at work. Everyone chipped in. The card said 'Best!'",
+  "i_hire_kid": "{from} hired {to}'s kid as an intern. The kid is excellent. {to} owes a favor.",
+  "i_replyall": "{from} hit Reply All on {to}'s thread. Forty people now know about the fridge.",
+  "i_459": "{from} booked {to} into a 4:59 meeting. 'Quick sync.' It was not quick.",
+  "i_ticket": "{to} found a parking ticket. It looked very official. It wasn't.",
+  "i_monitor": "Somebody unplugged {to}'s monitor. Everyone looked at {from}. {from} looked at the ceiling.",
+  "i_spreadsheet": "The salary spreadsheet leaked. Everyone knows it was {from}. Nobody can prove it.",
+  "i_review": "{from} wrote {to}'s performance review. 'Just being honest.' It was very honest.",
+  "i_con": "{from} sold {to} a sure thing. Sure things rarely are.",
+  "i_con_caught": "{to} saw straight through {from}'s sure thing, and told everyone at lunch.",
+  "i_not_today": "{to} said 'not today'. It worked.",
+  "i_bounce": "{to} hit Reply All Back. It landed on {from}'s desk instead.",
+  "i_hr": "HR was copied in. {from} is being invited to a short chat.",
+  "i_ooo": "{to} is out of office. The auto-reply is smug, and it's working."
+ },
+ "salesman": {
+  "rename": "Proposed: Barnaby Quill, Purveyor. 'Vance' is already Tanner Vance's surname, and two Vances on one board will confuse every Ticker line.",
+  "where_is_he": [
+   "Ticker: a man with a good coat and a better hat was seen near {space}. He had a suitcase.",
+   "Ticker: the Purveyor is on {space} this week. Hold onto your wallet, or don't.",
+   "Ticker: someone sold a watch on {space} that ticked so loudly it woke a dog. The Purveyor denies everything.",
+   "Ticker: a man with a suitcase was seen near {space}, selling a lamp to someone who already owns that lamp.",
+   "Ticker: the Purveyor is near {space}. He says he's 'between engagements'. He's always between engagements.",
+   "Ticker: somebody on {space} bought a 'genuine' umbrella. It rained. It held. Nobody is more surprised than the Purveyor."
+  ],
+  "greeting": [
+   "\"Friend! You look like someone who appreciates quality.\"",
+   "\"Ah. I've been expecting you. I say that to everyone. With you I mean it.\"",
+   "\"Step closer. Not too close; the suitcase is shy.\"",
+   "\"You again! My favorite customer. Don't tell the others.\"",
+   "\"I have just the thing. I haven't decided what it is yet.\""
+  ],
+  "sm_genuine": "\"The genuine article. Certificate of authenticity included. I wrote it myself, so you know it's honest.\"",
+  "sm_toogood": "\"Sealed, of course. Rare, absolutely. Every time. Without fail. Almost.\"",
+  "sm_toogood_knockoff": "You open it. It's a watch. It ticks very loudly, and in the wrong order.",
+  "sm_toogood_real": "You open it. It's real. He looks as surprised as you do, for half a second.",
+  "sm_tradein": "\"Hm.\" He looks at your card the way you'd look at a damp sock, and takes it anyway.",
+  "sm_buyback": "\"I'll take it off your hands. A favor, really. To you.\"",
+  "sm_tip": "He leans in. \"Free of charge, and true.\" Then he tells you, and walks off whistling.",
+  "farewell": [
+   "\"Pleasure doing business. It always is.\"",
+   "He tips the better hat and is gone before you finish blinking.",
+   "\"Same time next week. Different place.\""
+  ],
+  "sm_toogood_uncommon": "You open it. Not a rare, not a fake. He calls that a win, and tips the hat."
+ },
+ "voice_pass": {
+  "_how": "Suggested word changes to Gandor's files, keyed by id. Everything else there reads well and stays as is.",
+  "salesman.name": {
+   "old": "Vance Halloway, Purveyor",
+   "new": "Barnaby Quill, Purveyor",
+   "why": "Tanner Vance."
+  },
+  "i_con.text": {
+   "old": "Vance would be proud.",
+   "new": "Quill would be proud.",
+   "why": "Follows the rename."
+  },
+  "pr_friend_toast.name": {
+   "old": "Be My Best Man / Best Person",
+   "new": "Stand Up With Me",
+   "why": "Fits every player and reads warmer than a slash."
+  },
+  "ending.shapes.Almost.line": {
+   "old": "It's always going to be one step away, unless.",
+   "new": "It's always going to be one step away. Unless.",
+   "why": "The full stop lets the last word land."
+  },
+  "ending.money_bands.rich": {
+   "old": "You have a guy for your money, and he has a guy.",
+   "new": "You have someone for your money, and they have someone.",
+   "why": "Same joke, every reader."
+  }
+ },
+ "_v": "v0.2 2026-12-17: fixes from Shakespeare's hand-play of 0.5.2 (seed 1217)."
+}

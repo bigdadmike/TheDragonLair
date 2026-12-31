@@ -1,0 +1,257 @@
+{
+  "format": "grindline_balance_078/1",
+  "card": "P1_GEM-238",
+  "about": "GRINDLINE 0.7.13 Core Overhaul v2 balance file (Clock 2026-12-20 13:40 PT, incorporating Tally P1_GEM-237 catches). Legacy flags (--legacy-053, --legacy-061) untouched.",
+  "win_pacing": {
+    "hold_it_till_act_4": {
+      "enabled": true,
+      "applies_to_modes": [
+        "standard_36",
+        "extended_48"
+      ],
+      "min_win_week_by_mode": {
+        "classic_24": 13,
+        "standard_36": 28,
+        "extended_48": 37,
+        "endless": 19
+      },
+      "on_the_brink_rule": "Simultaneous wins at min_win_week+ break by: 1. Highest Net Worth, 2. Highest 4-Meter Sum, 3. Earliest Week Entered On the Brink, 4. Human wins exact ties.",
+      "simultaneous_win_tie_break": [
+        "highest_net_worth",
+        "highest_4_meter_sum",
+        "earliest_week_entered_on_the_brink",
+        "human_wins_exact_tie"
+      ],
+      "story_bot_floor_covered": true
+    }
+  },
+  "modes": {
+    "standard_36": {
+      "weeks": 36,
+      "act_len": 9,
+      "bankdiv": 420,
+      "loft_buyout": 18000,
+      "singularity_nw": 52000,
+      "corner_office_max_week": 35,
+      "tier_open_week": {
+        "5": 19,
+        "6": 28
+      }
+    },
+    "extended_48": {
+      "weeks": 48,
+      "act_len": 12,
+      "bankdiv": 560,
+      "loft_buyout": 24000,
+      "singularity_nw": 70000,
+      "corner_office_max_week": 47,
+      "tier_open_week": {
+        "5": 25,
+        "6": 37
+      }
+    },
+    "endless": {
+      "weeks": 0,
+      "act_len": 9,
+      "year_len": 36,
+      "bankdiv": 420,
+      "loft_buyout": 18000,
+      "singularity_nw": 52000,
+      "corner_office_max_week": 9999,
+      "tier_open_week": {
+        "5": 19,
+        "6": 28
+      },
+      "endless_wealth_tax": {
+        "mode": "marginal_per_bracket",
+        "approved_as_built": true,
+        "bracket_1_nw": 40000,
+        "bracket_1_weekly_pct": 0.015,
+        "bracket_2_nw": 100000,
+        "bracket_2_weekly_pct": 0.025
+      }
+    },
+    "classic_24": {
+      "weeks": 24,
+      "act_len": 6,
+      "bankdiv": 130,
+      "loft_buyout": 8000,
+      "singularity_nw": 19500,
+      "corner_office_max_week": 23,
+      "tier_open_week": {
+        "5": 13,
+        "6": 19
+      }
+    }
+  },
+  "win_conditions": {
+    "early_retirement": {
+      "bankroll": 100,
+      "joy": 95,
+      "max_debt": 0,
+      "requires_loft_owned": true,
+      "min_liquid_after_loft": 5000,
+      "min_liquid_after_loft_48w": 6500,
+      "villa_counts_as_loft": false
+    },
+    "polymath": {
+      "credentials": 100,
+      "min_tracks": 3,
+      "min_tier": 5,
+      "min_bankroll": 94,
+      "joy": 90,
+      "min_joy": 90,
+      "max_burnout_hangry": 0
+    },
+    "corner_office": {
+      "min_tier": 6,
+      "clout": 98,
+      "bankroll": 95,
+      "min_joy": 92,
+      "min_housing_idx": 2,
+      "clean_record": true
+    },
+    "market_singularity": {
+      "requires_boom": true,
+      "min_unique_tickers": 4
+    },
+    "four_meter": {
+      "standard_target": 100,
+      "clean_required": true,
+      "max_burnout_hangry": 0,
+      "max_debt": 0
+    }
+  },
+  "difficulty_modifiers": {
+    "story": {
+      "start_bonus": 400,
+      "rival_shift_mult": 0.92,
+      "human_interview_bonus": 1,
+      "weekly_food_cost_delta": 0,
+      "burnout_sunday_cap": 16,
+      "rival_rent_to_human_mult": 0.5
+    },
+    "thick": {
+      "start_bonus": 0,
+      "rival_shift_mult": 1.0,
+      "human_interview_bonus": 0,
+      "weekly_food_cost_delta": 0,
+      "burnout_sunday_cap": 14,
+      "rival_rent_to_human_mult": 1.0
+    },
+    "master": {
+      "start_bonus": -100,
+      "rival_shift_mult": 1.04,
+      "human_interview_bonus": 0,
+      "weekly_food_cost_delta": 10,
+      "burnout_sunday_cap": 12,
+      "rival_rent_to_human_mult": 1.0
+    }
+  },
+  "burnout_clinic": {
+    "monday_hand_clutter_trigger": 5,
+    "sunday_untreated_burnout_hangry_threshold": {
+      "story": 16,
+      "thick": 14,
+      "master": 12
+    },
+    "default_resolution": {
+      "mode": "clinic_stay",
+      "skip_weeks": 2,
+      "cash_loss_pct": 0.15,
+      "clout_delta": -5,
+      "shred_all_burnout_hangry": true,
+      "heart_cast_visit_scene": true
+    },
+    "family_table_resolution": {
+      "mode": "mandatory_sabbatical",
+      "skip_weeks": 1,
+      "cash_loss_pct": 0.0,
+      "clout_delta": 0,
+      "shred_all_burnout_hangry": true
+    },
+    "iron_grind_master_opt_in": {
+      "enabled_by_default": false,
+      "mode": "hard_loss_elimination"
+    }
+  },
+  "paths": {
+    "trades": {
+      "shift_hours": [
+        8,
+        8,
+        8,
+        8,
+        9,
+        9
+      ],
+      "shift_pay": [
+        135,
+        215,
+        300,
+        415,
+        550,
+        700
+      ]
+    },
+    "creator": {
+      "shift_pay": [
+        105,
+        180,
+        280,
+        395,
+        530,
+        680
+      ]
+    },
+    "corporate": {
+      "shift_hours": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "shift_pay": [
+        155,
+        240,
+        355,
+        495,
+        660,
+        850
+      ]
+    },
+    "tech": {
+      "shift_pay": [
+        145,
+        230,
+        345,
+        480,
+        635,
+        805
+      ]
+    }
+  },
+  "rivals": {
+    "tanner_vance": {
+      "property_buy_buffer_weeks": 1,
+      "shift_efficiency_mult": 0.96
+    }
+  },
+  "role_card_rulings": {
+    "fin_r11": {
+      "name": "Downside Collar Hedge",
+      "cap_cash": 600,
+      "approved_as_built": true
+    },
+    "ent_r07": {
+      "name": "Own Your Own Badge",
+      "approved_as_built": true
+    },
+    "hlth_r13": {
+      "name": "Chief of Triage Calm",
+      "approved_as_built": true
+    }
+  }
+}

@@ -44,7 +44,22 @@ SELL_FEE_MIN = 5
 def sell_fee(p, total):
     if total <= 0 or getattr(p, "path_id", "") == "finance":
         return 0
-    return int(max(SELL_FEE_MIN, round(total * SELL_FEE_PCT)))
+    return int(max(SELL_FEE_MIN, round(total * (SELL_FEE_PCT + _law_fee()))))
+
+
+def _law():
+    """0.8.8: the Crosstown Council, when it is ticked for this season; else None."""
+    g = _gp()
+    return g.council_on() if g is not None and hasattr(g, "council_on") else None
+
+
+def _law_fee():
+    return _law().sell_fee() if _law() is not None else 0.0
+
+
+def fee_pct():
+    """"2%", or "3%" while the Small-Holder Tax Cap is the law."""
+    return f"{round((SELL_FEE_PCT + _law_fee()) * 100)}%"
 
 
 def desk_pick(kind):
@@ -113,6 +128,8 @@ class Desk:
         """1 hour for the weekly errand, 0 once it has been run this week."""
         s = self._S(p)
         wk = self._week(ctx)
+        if _law() is not None and _law().errand_free(p):
+            return 0                    # 0.8.8: the Chair's sash
         return 0 if (wk and s.get("shop_errand_week") == wk) else 1
 
     def shop_cost(self, p, ctx):
@@ -121,7 +138,7 @@ class Desk:
             return 0, None
         s = self._S(p)
         wk = self._week(ctx)
-        if s.get("shop_errand_week") == wk and wk:
+        if (s.get("shop_errand_week") == wk and wk) or self.errand_cost(p, ctx) == 0:
             return 0, None          # errand already run this week: the window reopens free
         rem = int((ctx or {}).get("rem", 99))
         if rem < 1:
@@ -211,7 +228,7 @@ class Desk:
                      "category": "leave"})
         menu = {"id": "desk_shop", "title": "Crosstown Shops",
                 "subtitle": (f"You're standing at {here}, so it's free. " if here else
-                             ("Running errands costs 1 hour, once a week. " if cost else "Your errand is paid for this week. "))
+                             ("Running errands costs 1 hour, once a week. " if cost else ("The Chair's sash: your errand is free. " if _law() is not None and _law().errand_free(p) else "Your errand is paid for this week. ")))
                             + f"Cash: {money(p.cash)}",
                 "input_mode": "buttons", "options": opts}
         self.say(" SHOPS  Pick a store, or Gear & Big Buys.")
@@ -535,7 +552,7 @@ class Desk:
                              "disabled": bool(dis), "disabled_reason": dis, "category": "buy", "ticker": tk})
                 opts.append({"key": f"s{i}", "label": f"Sell {tk}", "cost": money(pr),
                              "effect": (f"You own {own}, worth {money(own * pr)}." if own else "You own none."),
-                             "button_label": f"Sell {tk} · {money(pr)} each · you own {own} (worth {money(own * pr)}) · 2% fee, $5 min",
+                             "button_label": f"Sell {tk} · {money(pr)} each · you own {own} (worth {money(own * pr)}) · {fee_pct()} fee, $5 min",
                              "disabled": own <= 0, "disabled_reason": None if own > 0 else "You own none",
                              "category": "sell", "ticker": tk})
             auto = bool(self._S(p).get("auto_invest"))
@@ -548,7 +565,7 @@ class Desk:
             menu = {"id": "desk_stocks", "title": "Crosstown Stock Exchange",
                     "subtitle": f"This week on the exchange: {_gpm.market_mood() if _gpm is not None else 'prices below'}. "
                                 f"Your shares are worth {money(hold)}. Prices change every Monday. "
-                                "Dividends pay every 4th Sunday; selling costs 2% (at least $5, free on the Finance path).",
+                                f"Dividends pay every 4th Sunday; selling costs {fee_pct()} (at least $5, free on the Finance path).",
                     "input_mode": "buttons", "options": opts}
             a = self._ask(menu, " Trade? ")
             if not a:
@@ -589,7 +606,7 @@ class Desk:
         """0.7.17: 8 companies, 4 funds and Auto-Invest. The menu comes from grindline_market0717, the trades are booked here."""
         free = sell_fee(p, 1000) <= 0
         while True:
-            menu = mk.exchange_menu(p, prices, "Selling is free for you." if free else "Selling costs 2%, at least $5.")
+            menu = mk.exchange_menu(p, prices, "Selling is free for you." if free else f"Selling costs {fee_pct()}, at least $5.")
             if cost:                                                     # 0.8.0 (Oracle): 25 hours were 24, and the page kept quiet
                 menu["took"] = f"Coming in took {cost} hour{'' if cost == 1 else 's'}, once a week."
                 menu["subtitle"] += " " + menu["took"]
@@ -638,7 +655,7 @@ class Desk:
                      "disabled": False, "disabled_reason": None, "category": "qty", "qty": most})
         opts.append({"key": "", "label": "Back", "button_label": "Back", "disabled": False, "disabled_reason": None,
                      "category": "leave"})
-        menu = {"id": "desk_qty", "title": title, "subtitle": f"{money(price)} a share." + ("" if buying or sell_fee(p, 1000) <= 0 else " Selling costs 2%, at least $5.") + f" Cash: {money(p.cash)}",
+        menu = {"id": "desk_qty", "title": title, "subtitle": f"{money(price)} a share." + ("" if buying or sell_fee(p, 1000) <= 0 else f" Selling costs {fee_pct()}, at least $5.") + f" Cash: {money(p.cash)}",
                 "input_mode": "buttons", "options": opts}
         a = self._ask(menu, " How many? ")
         hit = next((o for o in opts if o["key"] == a and o.get("qty")), None)
@@ -727,10 +744,12 @@ class Desk:
             why = None if can_p else (f"Opens in week {open_wk}" if not is_open else 'Already applied this week' if getattr(p, 'promo_attempt_week', 0) == wk else (f"Need {nt['cred_floor']} Credentials" if p.credentials < nt['cred_floor'] else 'Need 4h'))
             _m80 = min(2, RL.on().room(p, 'clout')) if RL.on() is not None and RL.on().new080 else 2        # 0.8.0: a full meter gets none
             opts.append({'key': '1', 'label': f'Apply for Promotion (4h) · {pct}% odds', 'cost': '4h', 'effect': f"Next job: {p.path['titles'][p.tier]}. If you miss: +2 Clout and +1 on the next try", 'button_label': f'Apply for Promotion · 4 hours, {pct}% chance.' + (f' A miss still gives +{_m80} Clout' if _m80 else ' A miss still gives +1 on the next try'), 'disabled': not can_p, 'disabled_reason': why})
+        _x88 = _law().extra_shift() if _law() is not None else 1.0          # 0.8.8: what the city's law changes here
+        _ns88 = _law().night_study(25) if _law() is not None else 25
         can_es = rem >= 4 and getattr(p, 'extra_shift_week', 0) != wk
-        opts.append({'key': '2', 'label': 'Pick Up Extra Shift (4h)', 'cost': '4h', 'effect': 'Half a shift of pay, +1 Experience', 'button_label': f"Extra Shift · 4 hours. +{money(int(round(p.path['shift_pay'][p.tier - 1] * 0.5)))}, +1 Experience", 'disabled': not can_es, 'disabled_reason': None if can_es else ('done this week' if rem >= 4 else 'needs 4 hours')})
-        can_ns = rem >= 3 and p.cash >= 25 and getattr(p, 'night_study_week', 0) != wk
-        opts.append({'key': '3', 'label': 'Night Study Session (3h, $25)', 'cost': '3h, $25', 'effect': '+3 Credentials, +1 Experience', 'button_label': 'Night Study · 3 hours, $25. +3 Credentials, +1 Experience', 'disabled': not can_ns, 'disabled_reason': None if can_ns else ('done this week' if getattr(p, 'night_study_week', 0) == wk else 'needs 3 hours and $25')})
+        opts.append({'key': '2', 'label': 'Pick Up Extra Shift (4h)', 'cost': '4h', 'effect': 'Half a shift of pay, +1 Experience', 'button_label': f"Extra Shift · 4 hours. +{money(int(round(p.path['shift_pay'][p.tier - 1] * 0.5 * _x88)))}, +1 Experience", 'disabled': not can_es, 'disabled_reason': None if can_es else ('done this week' if rem >= 4 else 'needs 4 hours')})
+        can_ns = rem >= 3 and p.cash >= _ns88 and getattr(p, 'night_study_week', 0) != wk
+        opts.append({'key': '3', 'label': 'Night Study Session (3h' + (f', ${_ns88})' if _ns88 else ')'), 'cost': '3h' + (f', ${_ns88}' if _ns88 else ''), 'effect': '+3 Credentials, +1 Experience', 'button_label': 'Night Study · 3 hours' + (f', ${_ns88}' if _ns88 else ', free') + '. +3 Credentials, +1 Experience', 'disabled': not can_ns, 'disabled_reason': None if can_ns else ('done this week' if getattr(p, 'night_study_week', 0) == wk else 'needs 3 hours' + (f' and ${_ns88}' if _ns88 else ''))})
         act2 = next((int(a['weeks'][0]) for a in self.data['meta'].get('acts') or [] if a['act'] == 2), 10)
         can_pv = wk >= act2 and rem >= 4 and getattr(p, 'career_pivots_used', 0) < 1
         opts.append({'key': '4', 'label': 'Mid-Game Career Pivot (4h)', 'cost': '4h', 'effect': 'Once a season. You start up to 2 tiers lower and keep half your Experience', 'button_label': 'Career Pivot · 4 hours. Change to another career, up to 2 tiers lower', 'disabled': not can_pv, 'disabled_reason': None if can_pv else (f'opens in week {act2}' if wk < act2 else 'done this season' if getattr(p, 'career_pivots_used', 0) else 'needs 4 hours')})
@@ -738,6 +757,7 @@ class Desk:
         a = self._ask({'id': 'desk_career', 'title': 'Career Desk', 'subtitle': f"Your job: {rtitle}, Tier {p.tier}. You can use {rem} more hour{'' if rem == 1 else 's'} this week, overtime included." + (self._interview_line(h17, p) if p.tier < 6 else ''), 'input_mode': 'buttons', 'options': opts}, '  Career Desk? ')
         if a == '1' and p.tier < 6 and can_p:
             p.promo_attempt_week = wk
+            gpm.PLAY["desk_hours84"] = (wk, 4)                 # 0.8.4 (Oracle, week 6): the top bar said 9 hours left all through the interview
             if gpm.promotion_interview(p, self.sys.rng if self.sys else gpm.SC_RNG, self.data, nx):
                 p.promo_pity_bonus = 0
                 new_title = getattr(p, 'role_title', p.path['titles'][max(0, p.tier - 1)])
@@ -761,7 +781,7 @@ class Desk:
             return 4
         if a == '2' and can_es:
             p.extra_shift_week = wk
-            pay = int(round(p.path['shift_pay'][p.tier - 1] * 0.5))
+            pay = int(round(p.path['shift_pay'][p.tier - 1] * 0.5 * _x88))
             p.cash += pay
             self._add_exp(p, 1)
             if getattr(gpm, 'R17', None) is not None:
@@ -772,7 +792,7 @@ class Desk:
             return 4
         if a == '3' and can_ns:
             p.night_study_week = wk
-            p.cash -= 25
+            p.cash -= _ns88
             if RL.on() is not None:
                 RL.on().spill(p, {"cred": 3})
             p.credentials = min(100, p.credentials + 3)

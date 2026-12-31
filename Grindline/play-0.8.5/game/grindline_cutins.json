@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "id": "GRL_cutin-quips_ARCHIMEDES_v1",
+    "card": "P1_GEM-23_QUILL-LIFT_grindline-3d-incoming-rival-and-barnaby-cutins",
+    "author": "Quill (Gemini)",
+    "date": "2026-12-17",
+    "target_build": "GRINDLINE 3D (Lift wires into grindline3d.py using Prism's GEM-16 frame kit; auto-dismiss in --bot mode)",
+    "ui_spec": {
+      "trigger": "Pop framed 2D kawaii cut-in panel whenever a rival aims a card at You OR when Barnaby Quill arrives on your stop.",
+      "counter_button": "If You hold a live Reaction counter (i_not_today, i_bounce, i_hr, i_ooo), highlight a glowing 'SLAM COUNTER CARD' button directly on the modal.",
+      "bot_mode": "Auto-dismiss immediately when --bot is active so automated parity/screenshots never stall."
+    },
+    "voice_pass": "Archimedes (Antigravity, Claude) — GEM-44, 2026-12-17"
+  },
+  "incoming_headers": {
+    "sabotage": "INCOMING: OFFICE SABOTAGE",
+    "steal": "INCOMING: RIVAL POACH",
+    "move": "INCOMING: COMMUTE DETOUR",
+    "con": "INCOMING: 'SURE THING' ALERT",
+    "barnaby": "PURVEYOR ON THE CORNER"
+  },
+  "rival_incoming_quips": {
+    "Tanner Vance": {
+      "generic": [
+        "Nothing personal—just keeping the lane honest.",
+        "I clocked in at five. Figure you can handle a little extra legwork.",
+        "Trades Hall rule: if a lane's open, somebody's going to take it."
+      ],
+      "sabotage": [
+        "Left a little paperwork on your desk. Builds character.",
+        "Called in a pothole on your block. Civic duty, pal."
+      ],
+      "steal": [
+        "Your regular wanted somebody who shows up in boots.",
+        "You weren't using that shift slot anyway."
+      ],
+      "move": [
+        "Detour ahead. Take the scenic route—good for your calves.",
+        "Swapped our stops. You'll like the view over there."
+      ]
+    },
+    "Sloane Mercer": {
+      "generic": [
+        "Don't take it personally. I never do.",
+        "Let's circle back on your week—say, never.",
+        "I saw your numbers. Consider this a complimentary alignment."
+      ],
+      "sabotage": [
+        "Put a quick 4:59 sync on your calendar. Do bring slides.",
+        "Copied HR on your thread—purely for visibility."
+      ],
+      "steal": [
+        "Lovely slide deck. The VP loved how I presented it.",
+        "Borrowed your stapler. And your client. Mostly the client."
+      ],
+      "move": [
+        "My assistant moved your appointment across town. You're welcome.",
+        "Wrong stop. Midtown's full today."
+      ]
+    },
+    "Devon Cho": {
+      "generic": [
+        "Trust me on this. Probably legal, definitely hilarious.",
+        "Risk is just somebody else's bad Tuesday.",
+        "Big move incoming. Don't blink or you'll miss the chart."
+      ],
+      "sabotage": [
+        "Oops—hit Reply All on the fridge spreadsheet. Wild, right?",
+        "Your monitor looked tired, so I gave it a nap."
+      ],
+      "steal": [
+        "Ate the cinnamon pastry. Your sticky note fell off—allegedly.",
+        "Got a 'sure thing' with your name on it. Barnaby would be proud."
+      ],
+      "move": [
+        "Rerouted your train. Consider it portfolio diversification.",
+        "Swapped desks—needed better lighting for my CrossCoin ticker."
+      ]
+    }
+  },
+  "barnaby_arrival_cutins": [
+    "Friend! Step closer—not too close, the suitcase is shy.",
+    "Ah, my favorite customer. Don't tell Tanner. Or Sloane. Especially Sloane.",
+    "Certificate of authenticity included—written by my own hand, so you know it's honest.",
+    "Sealed, rare, and practically guaranteed. Almost. Shall we peek?"
+  ],
+  "counter_slam_lines": {
+    "i_not_today": {
+      "button_label": "SLAM: NOT TODAY",
+      "quip": "Not today. You shut the door cleanly before the nonsense even lands."
+    },
+    "i_bounce": {
+      "button_label": "SLAM: REPLY-ALL BACK",
+      "quip": "Reply-All Back. Straight onto {from}'s desk with a polite smiley face."
+    },
+    "i_hr": {
+      "button_label": "SLAM: HR WAS CC'D",
+      "quip": "HR was copied in. {from} is suddenly invited to a very quiet chat."
+    },
+    "i_ooo": {
+      "button_label": "SLAM: OUT OF OFFICE",
+      "quip": "Out of Office auto-reply engaged. Smug, serene, and completely untouchable."
+    }
+  }
+}

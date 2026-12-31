@@ -334,7 +334,7 @@ class Squares:
         if ctx.get("built_in") and not off_turn:
             lines.append(str(ctx.get("built_in")))      # 0.7.16 r2: what the square's built-in rule just did
         if live and RL.on() is not None:
-            _lost81 = RL.on().lost_words()              # 0.8.1: what the square gave past the limit
+            _lost81 = RL.on().take_over()[1]            # 0.8.1: what the square gave past the limit; 0.8.4 (Oracle): and what it paid instead
             if _lost81:
                 lines.append(_lost81)
         # choice

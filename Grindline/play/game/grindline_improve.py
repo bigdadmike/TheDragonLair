@@ -19,6 +19,8 @@ import os
 
 import grindline_rulings0717 as RL  # 0.7.17 rules fixes; RL.on() is None under older rules
 import grindline_seasons083 as SE
+import grindline_council088 as CO
+import grindline_city091 as CI
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FAMILY_ORDER = ("storefront", "green", "roof", "gate")
@@ -363,6 +365,12 @@ class Improvements:
             inc += sum(_se.addon_income(a, (self.add.get(a) or {}).get("income_add", 0)) for a in self.addons.get(lot["id"], []))
             if self.built.get(lot["id"]) == "bnb":
                 inc += _se.addon_income("bnb", 0)
+        if CO.on() is not None:                           # 0.8.8: Small Business Saturday
+            inc += sum(CO.on().footfall(a) for a in self.addons.get(lot["id"], [])) + (CO.on().footfall("bnb") if self.built.get(lot["id"]) == "bnb" else 0)
+        _ci = CI.on()
+        if _ci is not None:                               # 0.9.1: the year's theme in Endless, and Block Partners
+            inc += sum(float((self.add.get(a) or {}).get("income_add", 0)) * _ci.addon_mult(a) for a in self.addons.get(lot["id"], [])) \
+                * self.dmul(lot, "district_income_mult") + _ci.footfall(lot)
         # Community Garden aura: every owned lot in the district (anyone's) gets a little more, capped in stacks
         gardens = sum(1 for l in self.p.lots if l.get("district") == lot.get("district") and self.p.owner.get(l["id"])
                       and "community_garden" in self.addons.get(l["id"], []))
@@ -374,10 +382,11 @@ class Improvements:
     def upkeep_for(self, lot, base):
         s = self.sig.get(self.built.get(lot["id"]))
         up = float(s.get("upkeep", base)) if s else float(base)
-        up += sum(float((self.add.get(a) or {}).get("upkeep", 0)) for a in self.addons.get(lot["id"], []))
+        up += sum(CO.on().addon_upkeep(a, (self.add.get(a) or {}).get("upkeep", 0), str((self.add.get(a) or {}).get("family")) == "storefront") if CO.on() is not None
+                  else float((self.add.get(a) or {}).get("upkeep", 0)) for a in self.addons.get(lot["id"], []))
         if "solar_roof" in self.addons.get(lot["id"], []):
             up *= float(((self.add.get("solar_roof") or {}).get("effects") or {}).get("lot_upkeep_mult", 0.5))
-        return up * self.p.infl()
+        return up * (CI.on().lot_infl(lot, self.p.infl()) if CI.on() is not None else self.p.infl())
 
     def repair_mult(self, lot):
         m = 1.0
@@ -712,6 +721,8 @@ class Improvements:
                 eff = (self.add.get(a) or {}).get("effects") or {}
                 if eff.get("owner_joy_sunday"):
                     self._joy(seat, int(eff["owner_joy_sunday"]) + (SE.on().garden_joy() if a == "community_garden" and SE.on() is not None else 0))
+                if a == "security_gate" and CO.on() is not None and CO.on().gate_joy():
+                    self._joy(seat, CO.on().gate_joy())            # 0.8.8: the Neighborhood Watch Charter
                 if eff.get("owner_clout_every_n_sundays"):
                     mural_owned = True
             if self.built.get(l["id"]) == "bnb":
@@ -722,6 +733,7 @@ class Improvements:
                 n = min(n, int(gs.get("cap", 6)))
                 rate = float((sp.get("guest_rate") or {}).get(l.get("district"), 14))
                 rate *= float(((self.ties.get(getattr(seat, "path_id", "")) or {}).get("bnb") or {}).get("guest_rate_mult", 1.0))
+                rate *= CI.on().guest_mult() if CI.on() is not None else 1.0
                 pay = int(round(n * rate * self.p.infl()))
                 extra += pay
                 self.p.log.append((self.p.week, f"{n} guests stayed at {self.p.lot_name(l)} (+{money(pay)} from the bank)."))

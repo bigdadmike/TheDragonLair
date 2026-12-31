@@ -1,0 +1,179 @@
+{
+  "format": "grindline_projects_favors/1",
+  "date": "2026-12-20",
+  "card": "P2_GEM-250",
+  "author": "Clock (GM covering Gandor) - 1:1 synced to GRL_0715_weekend-projects-and-rival-favors_GAMERZ_v1.md",
+  "about": "GM-locked numbers for GRINDLINE 0.7.15 Weekend Projects & Rival Favors. Preserves 34.5-36.0w standard_36 pacing (<=2.5% Wk 28 unicorns), keeps Keepsakes non-stealable (kind: keepsake), and gates strictly OFF under --legacy-053 and --legacy-061.",
+  "gated_off_under": [
+    "--legacy-053",
+    "--legacy-061"
+  ],
+  "projects_rules": {
+    "unlock_weeks": [
+      3,
+      12,
+      21
+    ],
+    "unlock_weeks_48w": [
+      4,
+      16,
+      28
+    ],
+    "max_active": 1,
+    "max_completed_per_season": 2,
+    "steps_required": 3,
+    "step_hours": 2,
+    "regular_hours_only": true,
+    "max_steps_per_week": 1,
+    "step_cash_cost": 25,
+    "home_district_waives_cash": true,
+    "endless_inflation_applies_to_cash": true,
+    "keepsake_protected_from_bandit_and_clown": true
+  },
+  "projects": {
+    "proj_corner_truck": {
+      "title": "Restore the Corner Van",
+      "home_district": "Southside",
+      "icon": "proj_corner_truck.png",
+      "completion_bonus": {
+        "joy": 2
+      },
+      "keepsake": {
+        "id": "ks_tune_up_kit",
+        "name": "Tune-Up Kit",
+        "kind": "keepsake",
+        "hours": 1,
+        "effect": {
+          "hustle_cash": 45,
+          "or_repair_flawed_bargain_gear": 1
+        }
+      }
+    },
+    "proj_backyard_greenhouse": {
+      "title": "Backyard Greenhouse",
+      "home_district": "Northgate",
+      "icon": "proj_backyard_greenhouse.png",
+      "completion_bonus": {
+        "joy": 2
+      },
+      "keepsake": {
+        "id": "ks_fresh_basket",
+        "name": "Fresh Basket",
+        "kind": "keepsake",
+        "hours": 0,
+        "effect": {
+          "clear_burnout": 1,
+          "joy": 1,
+          "sunday_food_discount": 15
+        }
+      }
+    },
+    "proj_neighborhood_zine": {
+      "title": "Crosstown Zine Issue 1",
+      "home_district": "Midtown",
+      "icon": "proj_neighborhood_zine.png",
+      "completion_bonus": {
+        "joy": 1,
+        "clout": 1
+      },
+      "keepsake": {
+        "id": "ks_press_clippings",
+        "name": "Press Clippings",
+        "kind": "keepsake",
+        "hours": 1,
+        "effect": {
+          "clout": 2,
+          "next_interview_bonus": 1
+        }
+      }
+    },
+    "proj_harbor_lanterns": {
+      "title": "Harbor Lantern Festival",
+      "home_district": "Harborline",
+      "icon": "proj_harbor_lanterns.png",
+      "completion_bonus": {
+        "joy": 2
+      },
+      "keepsake": {
+        "id": "ks_festival_pass",
+        "name": "Festival Pass",
+        "kind": "keepsake",
+        "hours": 1,
+        "effect": {
+          "joy": 2,
+          "draw": 1,
+          "clear_grudge": 1
+        }
+      }
+    }
+  },
+  "rival_favors_rules": {
+    "max_per_act": 1,
+    "clears_grudge_on_accept": true,
+    "family_table_auto_friendly": true,
+    "endless_inflation_applies_to_cash": true
+  },
+  "rival_favors": {
+    "favor_tanner_swap": {
+      "rival": "Tanner Vance",
+      "title": "Tanner's Shift Swap",
+      "icon": "favor_tanner_swap.png",
+      "standard": {
+        "hours": 1,
+        "cash_cost": 0,
+        "human_cash": 60,
+        "rival_cash": 40,
+        "clear_grudge": true
+      },
+      "family_table": {
+        "hours": 1,
+        "cash_cost": 0,
+        "human_cash": 60,
+        "rival_cash": 40,
+        "human_joy": 1,
+        "clear_grudge": true
+      }
+    },
+    "favor_sloane_intro": {
+      "rival": "Sloane Mercer",
+      "title": "Sloane's Warm Intro",
+      "icon": "favor_sloane_intro.png",
+      "standard": {
+        "hours": 1,
+        "cash_cost": 45,
+        "next_interview_bonus": 2,
+        "standing": 1,
+        "rival_clout": 1,
+        "clear_grudge": true
+      },
+      "family_table": {
+        "hours": 1,
+        "cash_cost": 25,
+        "next_interview_bonus": 2,
+        "standing": 1,
+        "clear_grudge": true
+      }
+    },
+    "favor_devon_tip": {
+      "rival": "Devon Cho",
+      "title": "Devon's Block Tip",
+      "icon": "favor_devon_tip.png",
+      "standard": {
+        "hours": 1,
+        "cash_cost": 0,
+        "peek_next_herald_and_ctse": true,
+        "clear_burnout": 1,
+        "rival_joy": 1,
+        "clear_grudge": true
+      },
+      "family_table": {
+        "hours": 0,
+        "cash_cost": 0,
+        "peek_next_herald_and_ctse": true,
+        "clear_burnout": 1,
+        "human_joy": 1,
+        "clear_grudge": true
+      }
+    }
+  }
+}

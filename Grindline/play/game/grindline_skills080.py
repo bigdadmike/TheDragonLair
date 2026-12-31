@@ -378,11 +378,19 @@ class SkillsFeatsManager:
 
     def dispute(self, p):
         """People Reading, in court and at HR and on Reply All."""
+        return self._reading(p) + self._crafts(p)
+
+    def _reading(self, p):
         return self.rank(p, "people_reading") * self.sk["people_reading"]["effect"]["dispute_bonus_per_rank"]
 
+    def _crafts(self, p):
+        """0.9.1: the Master of Crafts plaque, in Endless."""
+        c = getattr(self.gp, "city_on", lambda: None)()
+        return c.crafts(p) if c is not None else 0
+
     def dispute_words(self, p):
-        n = self.dispute(p)
-        return f" People Reading adds {n}." if n else ""
+        n, c = self._reading(p), self._crafts(p)
+        return (f" People Reading adds {n}." if n else "") + (f" Your Master of Crafts plaque adds {c}." if c else "")
 
     def halved(self, p, n):
         """Calm Under Fire: court and HR take half."""
@@ -916,7 +924,7 @@ class SkillsFeatsManager:
             if f["id"] in feats:
                 continue
             if f.get("cap_group") == "hours" and have_h and self.cap_h <= 1:
-                out[f["id"]] = self.R["hours_cap_line"] + (" " + self.R["opens_a_door_line"] if f.get("opens_door") else "")
+                out[f["id"]] = self.R["hours_adds_nothing_line"] + (" " + self.R["opens_a_door_line"] if f.get("opens_door") else "")
             elif f.get("cap_group") == "money" and steady >= self.cap_c:
                 out[f["id"]] = self.R["cash_cap_line"] + (" " + self.R["opens_a_door_line"] if f.get("opens_door") else "")
             elif f["id"] == "fast_recovery" and family:

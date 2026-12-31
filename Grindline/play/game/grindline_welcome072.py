@@ -62,8 +62,39 @@ def _old_season(v):
     return f"This season was begun in {v or 'an older version'} and stays there. Start a new one here."      # Oracle, 12-22 20:25
 
 
-def title_menu(save_info=None):
-    if save_info and save_info.get("ok"):
+def _when(t):
+    """2026-12-28 16:05 -> Dec 28, 4:05 PM"""
+    import time
+    try:
+        x = time.strptime(str(t), "%Y-%m-%d %H:%M")
+        return f"{time.strftime('%b', x)} {x.tm_mday}, {x.tm_hour % 12 or 12}:{x.tm_min:02d} {'AM' if x.tm_hour < 12 else 'PM'}"
+    except ValueError:
+        return str(t)
+
+
+def load_menu(saves, room=False):
+    """0.9.1: Load a Game, or (room) which of three running games makes room for a new one."""
+    import re
+    opts = []
+    for s in saves:
+        bits = [b.strip() for b in str(s["doc"].get("label") or "").split("\u00b7")]
+        who, rest = bits[0] or "A saved game", [b for b in bits[1:] if b]
+        rest = [re.sub(r"\bWk (\d+)", r"Week \1", re.sub(r"\bWk (\d+)/(\d+)", r"Week \1 of \2", b)) for b in rest]
+        week = ", ".join(b for b in rest if b.lower().startswith(("week", "year")))
+        line = ", ".join(([week] if week else []) + [b for b in rest if not b.lower().startswith(("week", "year"))] + ([f"saved {_when(s['doc'].get('saved_at'))}"] if s["doc"].get("saved_at") else []))
+        over = bool((s["doc"].get("extra") or {}).get("done"))
+        opts.append(_opt(s["name"], who + (" (finished)" if over else ""), line, disabled=not room and not s["ok"], reason=None if s["ok"] else _old_season(s.get("from"))))
+    if room:
+        return {"id": "title_room", "title": "Three games are waiting", "input_mode": "buttons", "options": opts + [dict(_opt("back", "Back"), category="leave")],
+                "subtitle": "There is room for three. Which one should make room for the new game? It is kept in the saves folder, but it leaves this list."}
+    return {"id": "title_load", "title": "Load a Game", "subtitle": "Every game has its own place. Which one do you want to go on with?", "input_mode": "buttons",
+            "options": opts + [dict(_opt("back", "Back"), category="leave")]}
+
+
+def title_menu(save_info=None, saves=None):
+    if save_info and save_info.get("over"):                # 0.9.1: the last page was read, so the green button is a new game
+        cont = _opt("continue", "Continue", disabled=True, reason="Your last season is over: Load a Game opens it again.")
+    elif save_info and save_info.get("ok"):
         cont = _opt("continue", f"Continue · {save_info.get('label', 'saved game')}")
     elif save_info:
         cont = _opt("continue", "Continue", disabled=True, reason=_old_season(save_info.get("from")))
@@ -73,7 +104,7 @@ def title_menu(save_info=None):
         "id": "title_screen", "title": "GRINDLINE",
         "subtitle": "Climb the ladder, trade the market, and keep a life worth coming home to.",
         "input_mode": "buttons",
-        "options": [_opt("new", "Start New Game"), cont, _opt("guide", "Field Guide"), _opt("library", "Card Library"), _opt("help", "Help"), _opt("quit", "Quit to Desktop")],
+        "options": [_opt("new", "Start New Game"), cont] + ([_opt("load", "Load a Game")] if saves else []) + [_opt("guide", "Field Guide"), _opt("library", "Card Library"), _opt("help", "Help"), _opt("quit", "Quit to Desktop")],
     }
 
 
@@ -185,9 +216,25 @@ class WelcomeFlow:
         return {"id": "cc_receipt", "title": "Ready to Clock In?", "subtitle": sub, "input_mode": "buttons",
                 "options": [_opt("go", "Clock In"), _opt("redo", "Start Character Over")]}
 
-    def run_title(self, ask, save_info=None):
+    picked_save = None               # the game picked on Load a Game
+    room = None                      # the place a new game takes from another one
+
+    def run_title(self, ask, save_info=None, saves=None):
         while True:
-            a = str(ask(title_menu(save_info)) or "new").strip().lower()
+            a = str(ask(title_menu(save_info, saves)) or "new").strip().lower()
+            if a == "load":
+                b = str(ask(load_menu(saves or [])) or "back").strip().lower()
+                self.picked_save = next((s for s in saves or [] if s["name"] == b and s["ok"]), None)
+                if self.picked_save:
+                    return "load"
+                continue
+            if a == "new" and saves:
+                full = [s for s in saves if s["name"].startswith("game")]
+                if len(full) >= 3 and not any((s["doc"].get("extra") or {}).get("done") for s in full):
+                    b = str(ask(load_menu(full, room=True)) or "back").strip().lower()
+                    if b not in [s["name"] for s in full]:
+                        continue
+                    self.room = b
             if a == "guide":
                 ask(field_guide_menu())
                 continue

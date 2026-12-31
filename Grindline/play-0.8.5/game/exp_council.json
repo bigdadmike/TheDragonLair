@@ -1,0 +1,217 @@
+{
+  "format": "grindline_exp_council/1",
+  "date": "2026-12-20",
+  "card": "P2_GEM-255",
+  "author": "Clock (GM covering Gandor) - 1:1 synced to GRL_expansion-02_crosstown-council_GAMERZ_v1.md",
+  "about": "GM-locked numbers for GRINDLINE Expansion 2: Crosstown Council (toggleable New Game expansion, default OFF, strictly gated OFF under --legacy-053 and --legacy-061). Symmetrical city-wide Ordinances & modest Council Chair perk preserve 34.5-36.0w standard_36 pacing (<=2.5% Wk 28 unicorns).",
+  "meta": {
+    "id": "exp_council_v1",
+    "expansion_id": "council",
+    "n": 2,
+    "cli_flag": "--exp council",
+    "art_dir": "Drops/Art/GRINDLINE/exp_council/",
+    "isolated_rng_formula": "seed * 977 + 19"
+  },
+  "gated_off_under": [
+    "--legacy-053",
+    "--legacy-061"
+  ],
+  "entry_rule": {
+    "from_space_idx": 20,
+    "from_space_name": "City Hall / Courts",
+    "cost_hours_remote": 1,
+    "cost_hours_at_hall": 0,
+    "max_actions_per_week": 1,
+    "landing_on_city_hall_bonus_pull": 1,
+    "civic_pull_min": 0,
+    "civic_pull_max": 10,
+    "max_pull_per_ballot": 5,
+    "ballot_cast_hours": 0
+  },
+  "election_weeks_by_mode": {
+    "classic_24": [
+      5,
+      11,
+      17
+    ],
+    "standard_36": [
+      8,
+      17,
+      26
+    ],
+    "extended_48": [
+      11,
+      23,
+      35
+    ],
+    "endless_step": 12
+  },
+  "chair_perk": {
+    "free_remote_desk_errand_per_week": 1,
+    "sunday_clout_add": 1,
+    "tie_break_order": [
+      "highest_clout",
+      "human_seat"
+    ]
+  },
+  "family_table": {
+    "drop_ordinance_tradeoffs": true,
+    "coop_pull_goal": 6,
+    "coop_grant_cash": 40,
+    "coop_grant_joy": 2
+  },
+  "actions": {
+    "canvass_block": {
+      "hours": 2,
+      "cash_cost": 0,
+      "allow_overtime": true,
+      "civic_pull": 2,
+      "joy": 1
+    },
+    "town_hall_speech": {
+      "hours": 3,
+      "cash_cost": 0,
+      "min_clout": 25,
+      "roll_stat": "clout_div_10",
+      "dc": 12,
+      "on_pass": {
+        "civic_pull": 3,
+        "clout": 2
+      },
+      "on_fail": {
+        "civic_pull": 1,
+        "standing": 1
+      }
+    },
+    "sponsor_civic_grant": {
+      "hours": 1,
+      "cash_cost": 120,
+      "endless_inflation_applies": true,
+      "civic_pull": 2,
+      "joy": 1,
+      "weekly_draw_pot_add": 25
+    }
+  },
+  "ordinances": {
+    "ord_green_rebate": {
+      "title": "Green Roof Rebate",
+      "icon": "ord_green_rebate.png",
+      "benefit": {
+        "addon_upkeep_mult_by_id": {
+          "community_garden": 0.5,
+          "solar_roof": 0.5
+        },
+        "hands_on_maintenance_extra_joy": 1
+      },
+      "tradeoff": {
+        "storefront_upkeep_add": 2
+      }
+    },
+    "ord_small_biz": {
+      "title": "Small Business Saturday",
+      "icon": "ord_small_biz.png",
+      "benefit": {
+        "sunday_footfall_add_ids": [
+          "cafe",
+          "corner_shop",
+          "bnb"
+        ],
+        "sunday_footfall_amount": 8,
+        "shop_haggle_dc_delta": -1
+      },
+      "tradeoff": {
+        "extra_shift_pay_mult": 0.9
+      }
+    },
+    "ord_commuter_pass": {
+      "title": "Crosstown Transit Act",
+      "icon": "ord_commuter_pass.png",
+      "benefit": {
+        "station_shortcut_free": true,
+        "move_nudge_per_act": 1
+      },
+      "tradeoff": {
+        "tax_collector_step_delta": 1
+      }
+    },
+    "ord_work_life": {
+      "title": "Right to Unplug",
+      "icon": "ord_work_life.png",
+      "benefit": {
+        "first_overtime_card_zero_burnout": true,
+        "rest_card_joy_add": 1
+      },
+      "tradeoff": {
+        "overtime_hours_cap_override": 6
+      }
+    },
+    "ord_night_school": {
+      "title": "Open Campus Grant",
+      "icon": "ord_night_school.png",
+      "benefit": {
+        "night_study_cash_cost_override": 0,
+        "study_tuition_mult": 0.85
+      },
+      "tradeoff": {
+        "weekly_food_levy_add": 5
+      }
+    },
+    "ord_watch_charter": {
+      "title": "Neighborhood Watch Charter",
+      "icon": "ord_watch_charter.png",
+      "benefit": {
+        "bandit_citywide_block_uses_per_seat": 1,
+        "security_gate_sunday_joy": 1
+      },
+      "tradeoff": {
+        "clown_swap_radius_delta": 1
+      }
+    },
+    "ord_fair_tax": {
+      "title": "Small-Holder Tax Cap",
+      "icon": "ord_fair_tax.png",
+      "benefit": {
+        "tax_collector_cap_override": 300,
+        "weekly_draw_base_pot_add": 30
+      },
+      "tradeoff": {
+        "ctse_sell_fee_pct": 0.01,
+        "waived_for_paths": [
+          "finance"
+        ]
+      }
+    },
+    "ord_street_fair": {
+      "title": "Citywide Street Fair",
+      "icon": "ord_street_fair.png",
+      "benefit": {
+        "ice_cream_fee_override": 7,
+        "postman_cash_add": 30,
+        "crossover_event_joy_add": 1
+      },
+      "tradeoff": {
+        "act_end_sunday_upkeep_add": 15
+      }
+    }
+  },
+  "bot_voting_preferences": {
+    "Tanner Vance": [
+      "ord_small_biz",
+      "ord_work_life",
+      "ord_fair_tax",
+      "ord_street_fair"
+    ],
+    "Sloane Mercer": [
+      "ord_fair_tax",
+      "ord_night_school",
+      "ord_small_biz",
+      "ord_commuter_pass"
+    ],
+    "Devon Cho": [
+      "ord_green_rebate",
+      "ord_commuter_pass",
+      "ord_work_life",
+      "ord_watch_charter"
+    ]
+  }
+}

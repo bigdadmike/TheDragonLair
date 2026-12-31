@@ -143,9 +143,13 @@ def hands_on_maintenance_lot(player, lot_id, week, lot_name=None):
         return False, "Already did Hands-On Maintenance this week."
     player.maint_week = int(week)
     player.maint_lot_id = str(lot_id)
-    player.bonus_joy = min(25, int(getattr(player, "bonus_joy", 0)) + 1)
+    import grindline_council088 as CO
+    joy = 1 + (CO.on().maintenance_joy() if CO.on() is not None else 0)          # 0.8.8: the Green Roof Rebate
+    import grindline_city091 as CI
+    joy += CI.on().maintenance_joy() if CI.on() is not None else 0                # 0.9.1: the Year of Green Crosstown
+    player.bonus_joy = min(25, int(getattr(player, "bonus_joy", 0)) + joy)
     display = str(lot_name or lot_id)
-    return True, f"Hands-On Maintenance complete on {display}: 50% upkeep waived and repair roll prevented this Sunday (+1 Joy)."
+    return True, f"Hands-On Maintenance complete on {display}: 50% upkeep waived and repair roll prevented this Sunday (+{joy} Joy)."
 
 
 def simultaneous_win_tie_break(candidates, data, prices, deeds_by_id, brink_map=None, brink_first=False):

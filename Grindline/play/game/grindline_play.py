@@ -526,6 +526,9 @@ def _run_season(data, layers, rng):
         PLAY["snap"] = {id(p): snap(p, data, prices, deeds_by_id) for p in players}
         if PLAY["on"]:
             ticker_open(week, data)
+            # what the top bar counts this week's change from (PC-Ops 3). 0.9.1: before Monday's scenes pay, so it says the same as Sunday's paper
+            _me80 = PLAY.get("me")
+            PLAY["monday_cash"] = (week, float(_me80.cash)) if _me80 is not None else None
             if HEART and T81 is None:                  # at a table for more, everybody's own Monday comes with their own turn
                 HEART.week_open(week, PLAY["me"], {"data": data, "prices": prices, "deeds_by_id": deeds_by_id, "deed_owners": deed_owners, "players": players})
             if SHOP and T81 is None:
@@ -550,8 +553,6 @@ def _run_season(data, layers, rng):
             _gx_wk.week_open(EXPANSIONS, week, seated(players))
         if R17 is not None:
             R17.week_open(week, seated(players))
-        _me80 = PLAY.get("me")
-        PLAY["monday_cash"] = (week, float(_me80.cash)) if _me80 is not None else None     # what the top bar counts this week's change from (PC-Ops 3)
         market_swing = 6
         # 0.7.16 r2 (Michael: "stock market stuff is not updated"): keep last week's prices and this week's mood where
         # every screen can read them, so the ticker, the exchange and the stat sheet all show the same change.
@@ -745,6 +746,14 @@ def _run_season(data, layers, rng):
                 hours += R17.get("story").hours(p)   # 0.7.18: the rivals signed with Dawnwick Hours too
             if seasons_on() is not None:
                 hours += seasons_on().hours(p)       # 0.8.3: one rainy Monday in spring, and a rival's visit to the fair
+            if council_on() is not None:
+                hours += council_on().hours(p)       # 0.8.8: a rival that gathers Pull from door to door
+            if coop_on() is not None:
+                hours += coop_on().hours(p)          # 0.8.9: a rival that buys a share or carries crates
+            if rail_on() is not None:
+                hours += rail_on().hours(p)          # 0.9.0: a rival that gets a pass or takes a trip
+            if climb_on() is not None:
+                hours += climb_on().hours(p)         # 0.9.1: what a scene of the Climb took this week
             NX = NEWS.eff(p) if (NEWS and NEWS.enabled) else None
             if getattr(p, "human", False):
                 PLAY["nx_human"] = NX            # 0.7.16 r2: so a card can show this week's true study gain
@@ -948,6 +957,10 @@ def _run_season(data, layers, rng):
                 spin = _rolled80 = commute_roll(p, rng, data)
                 if _sk is not None:
                     spin = max(1, spin + _nb80) if _nb80 else _sk.nudge(p, spin, _GB.BOARD.step, [s["name"] for s in data["board_spaces"]])
+                if council_on() is not None and spin == _rolled80:
+                    spin = council_on().nudge(p, spin, _GB.BOARD.step, [s["name"] for s in data["board_spaces"]])       # 0.8.8: the Transit Act
+                if rail_on() is not None:
+                    spin = rail_on().nudge(p, spin, _GB.BOARD.step, [s["name"] for s in data["board_spaces"]])          # 0.9.0: the Express Pass
                 PLAY["last_roll"] = {"seat": p.name, "roll": spin, "from_sq": p.pos, "to_sq": _GB.BOARD.step(p.pos, spin)}
                 record_event(p, {
                     "type": "roll",
@@ -1063,7 +1076,9 @@ def _run_season(data, layers, rng):
             # LAYER 1: Survival & Rent Guardrail
             weeks_to_rent = (4 - (week % 4)) % 4
             m_fixed = p.monthly_fixed(data, loft_sold_count)
-            w_food = p.weekly_food(data) + (seasons_on().food(p) if seasons_on() is not None else 0)
+            w_food = p.weekly_food(data) + (seasons_on().food(p) if seasons_on() is not None else 0) + (council_on().food() if council_on() is not None else 0)
+            if coop_on() is not None:
+                w_food = coop_on().food(p, w_food)         # 0.8.9: a partner at Harborline Fresh Market
             if p.reckless:
                 protected_reserve = (m_fixed * 0.25 if weeks_to_rent <= 1 else 0.0) + w_food
             else:
@@ -1219,6 +1234,8 @@ def _run_season(data, layers, rng):
                 ot_cap = max(0, ot_cap + int(NX["ot_delta"]))
                 if NX["max_ot"] is not None:
                     ot_cap = min(ot_cap, int(NX["max_ot"]))
+            if council_on() is not None and council_on().overtime_cap() is not None:
+                ot_cap = min(ot_cap, int(council_on().overtime_cap()))         # 0.8.8: the Right to Unplug
             max_spendable = hours + ot_cap
             hours_spent = 0
 
@@ -1294,6 +1311,8 @@ def _run_season(data, layers, rng):
                                 tuition = round(tuition * NX["tuition_mult"])
                             if seasons_on() is not None:
                                 tuition = seasons_on().tuition(p, tuition)
+                            if council_on() is not None:
+                                tuition = council_on().tuition(tuition)
                             if rem >= c_h and (p.cash - tuition >= protected_reserve * 0.55 or (p.tier <= 2 and p.cash >= tuition + 60)):
                                 uncompleted = cred["track"] not in p.completed_tracks
                                 track_mult = 1.45 if uncompleted else 0.75
@@ -1376,7 +1395,10 @@ def _run_season(data, layers, rng):
                     break
                 candidates.sort(key=lambda x: x[0], reverse=True)
                 if getattr(p, "human", False) and not PLAY["auto"]:
-                    PLAY["overtime"] = {"cards": ot_cards, "free": ot_free, "off": no_ot_burnout_this_week}   # 0.7.17: for the signs
+                    _law88 = council_on().free_overtime_cards() if council_on() is not None else 0
+                    PLAY["overtime"] = {"cards": max(0, ot_cards - _law88), "free": ot_free, "off": no_ot_burnout_this_week}   # 0.7.17: for the signs
+                    if _law88 > ot_cards:
+                        PLAY["overtime"]["law"] = True               # 0.8.8: this one is covered by the Right to Unplug
                     set_menu(build_pick_menu(p, candidates, hours, hours_spent, max_spendable, data, prices, deeds_by_id, shift_pay, used_card_ids=used_card_ids, studied_this_week=studied_this_week))
                     try:
                         pick = human_pick(p, candidates, hours, hours_spent, max_spendable, data, prices, deeds_by_id, shift_pay)
@@ -1516,7 +1538,8 @@ def _run_season(data, layers, rng):
                     for _ in range(payload.get("burnout_cost", 1)):
                         p.add_clutter("burnout")
                 elif act == "rest":
-                    p.shred_clutter(payload.get("shred", 1) + (seasons_on().rest_clear(p) if seasons_on() is not None else 0))
+                    p.shred_clutter(payload.get("shred", 1) + (seasons_on().rest_clear(p) if seasons_on() is not None else 0)
+                                    + (coop_on().rest_clear(p) if coop_on() is not None else 0))
                     p.rest_streak = min(5, p.rest_streak + 1)
                     if NX and NX["rest_joy"]:
                         p.bonus_joy = min(25, p.bonus_joy + int(NX["rest_joy"]))
@@ -1605,7 +1628,7 @@ def _run_season(data, layers, rng):
             if not no_ot_burnout_this_week:
                 burnouts = ot_used // data["meta"]["burnout_per_ot_hours"]
                 if BRINK_ON:
-                    burnouts = ot_cards
+                    burnouts = max(0, ot_cards - (council_on().free_overtime_cards() if council_on() is not None else 0))
                 if NX and ot_used > 0:
                     burnouts += int(NX["extra_ot_burnout"])
                 if BRINK_ON:
@@ -1636,6 +1659,8 @@ def _run_season(data, layers, rng):
             _c16 = p.cash
             if R17 is not None:
                 R17.sunday(p, week, {"prices": prices, "data": data, "deeds_by_id": deeds_by_id})     # payday: the 401k
+                if climb_on() is not None:
+                    _bills16["your food cart"] = float(climb_on().cart(p))
             _c16 = p.cash
             if PROPERTY is not None:
                 PROPERTY.week_close(p, week, {"weekly_bills": p.monthly_fixed(data, loft_sold_count) / 4.0 + w_food})   # 0.7.5: tenants, upkeep, tax, repairs
@@ -1689,6 +1714,8 @@ def _run_season(data, layers, rng):
 
                 if RL.on() is not None and p.cash < total_due and "market" in layers:
                     RL.on().cover_rent(p, total_due - p.cash, prices)      # 0.7.17: shares are sold before a rent is missed
+                if coop_on() is not None and p.cash < total_due and coop_on().can_cover(p, total_due - p.cash):
+                    coop_on().cover(p, total_due - p.cash)                 # 0.8.9: and Co-Op shares, when that is enough
                 if p.cash < total_due and "deeds" in layers:
                     for did, meta in p.deeds.items():
                         if not meta["mortgaged"]:
@@ -2303,6 +2330,19 @@ def stat_sheet(seat):
     }
 
 
+def _full_before(kind, n):
+    """0.8.4 (Oracle, 12-23 00:10): a choice between two full meters was a choice between $50 and $20, and you learned it
+    after choosing. What the button adds when some of these points won't fit: " (full: $50 instead)"."""
+    rl, me = RL.on() if RL is not None else None, PLAY.get("me")
+    if rl is None or me is None or not n or n < 0 or not rl.pays_when_full():
+        return ""
+    room = max(0, int(rl.room(me, kind)))
+    if room >= n:
+        return ""
+    pay = money((n - room) * int(rl.m["full_meter_pays"]["dollars_a_point"]))
+    return f" (full: {pay} instead)" if room == 0 else f" ({room} fit, and {pay})"
+
+
 def _dilemma_effect_summary(eff):
     if not eff:
         return "No change"
@@ -2316,11 +2356,11 @@ def _dilemma_effect_summary(eff):
     if eff.get("debt"):
         bits.append(f"+${eff['debt']:,} debt")
     if eff.get("clout"):
-        bits.append(f"{eff['clout']:+d} Clout")
+        bits.append(f"{eff['clout']:+d} Clout" + _full_before("clout", eff["clout"]))
     if eff.get("joy"):
-        bits.append(f"{eff['joy']:+d} Joy")
+        bits.append(f"{eff['joy']:+d} Joy" + _full_before("joy", eff["joy"]))
     if eff.get("cred"):
-        bits.append(f"{eff['cred']:+d} Cred")
+        bits.append(f"{eff['cred']:+d} Cred" + _full_before("cred", eff["cred"]))
     if eff.get("burnout"):
         bits.append(f"+{eff['burnout']} Burnout")
     if eff.get("hours_weekly"):
@@ -2715,6 +2755,11 @@ def tell(p, title, lines, menu_id="notice_0716", button="Continue", own_lines=Fa
               "story_lines": lines if own_lines else None,         # r2: each line on its own, for a window that lists things
               "options": [{"key": "", "label": button, "cost": "", "effect": "", "button_label": button,
                            "disabled": False, "disabled_reason": None}]})
+    if PLAY.get("text_front"):                    # 0.8.9: the text edition asked for Enter and never said what had happened
+        say("")
+        say(f" {title.upper()}")
+        for l in lines:
+            say(f"  {l}")
     try:
         try:
             ask(" (Enter to go on) ")
@@ -3004,8 +3049,8 @@ def shortcut_after_landing(p, space, data):
     live = PLAY["on"] and getattr(p, "human", False) and not PLAY["auto"]
     if live:
         menu = {"id": "shortcut_choice", "title": label,
-                "subtitle": f"Ride straight to {dname}. You skip the squares in between and {dname} does not "
-                            f"run this turn.", "input_mode": "buttons",
+                "subtitle": f"Ride straight to {dname} for nothing. You skip the squares in between, and nothing happens at "
+                            f"{dname} this time.", "input_mode": "buttons",
                 "options": [{"key": "y", "label": f"Take it to {dname}", "button_label": f"Take it to {dname}",
                              "cost": "free", "effect": "Skip ahead; the square you arrive on waits until next time",
                              "disabled": False, "primary": True},
@@ -3159,6 +3204,16 @@ def ticker_open(week, data):
     if act and week == act["weeks"][0]:
         op = vline("acts", str(act["act"]), "open")
         if op:
+            if "{weeks_left}" in op:
+                _rl94 = RL.on()
+                if _rl94 is not None and hasattr(_rl94, "mends_094") and _rl94.mends_094():
+                    _n_left = max(1, int(act["weeks"][1]) - int(week) + 1)
+                    _w_names = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six",
+                                7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}
+                    _wl_str = _w_names.get(_n_left, str(_n_left))
+                    op = op.replace("{weeks_left} weeks left", "One week left" if _n_left == 1 else f"{_wl_str} weeks left")
+                else:
+                    op = op.replace("{weeks_left}", "Six")
             say(" Roz: " + op)
 
 def overtime_rule_words():
@@ -3266,6 +3321,31 @@ def seasons_on():
     return R17.get("seasons") if R17 is not None else None
 
 
+def council_on():
+    """0.8.8: the Crosstown Council part, when it is ticked for this season; else None."""
+    return R17.get("council") if R17 is not None else None
+
+
+def coop_on():
+    """0.8.9: the Crosstown Co-Op part, when it is ticked for this season; else None."""
+    return R17.get("coop") if R17 is not None else None
+
+
+def rail_on():
+    """0.9.0: the Crosstown Express part, when it is ticked for this season; else None."""
+    return R17.get("rail") if R17 is not None else None
+
+
+def climb_on():
+    """0.9.1: the Crosstown Climb, the campaign in four acts; None when it isn't ticked."""
+    return R17.get("climb") if R17 is not None else None
+
+
+def city_on():
+    """0.9.1: Living Crosstown (the city's years and plaques in Endless, and the four blocks); None in an older season."""
+    return R17.get("city") if R17 is not None else None
+
+
 def promotion_bonus(p, nx=None):
     """What a seat adds to its interview d20 (everything that is known before the roll)."""
     bonus = (p.credentials // 10) + (int(nx["interview"]) if nx else 0)
@@ -3279,6 +3359,10 @@ def promotion_bonus(p, nx=None):
         bonus += skills_of(p).interview(p)
     if seasons_on() is not None:
         bonus += seasons_on().interview(p)
+    if coop_on() is not None:
+        bonus += coop_on().interview(p)
+    if city_on() is not None:
+        bonus += city_on().crafts(p)
     # 0.7.17: next_interview_bonus is a promise from Press Clippings or Sloane's Warm Intro; it is spent on the next roll
     return bonus + int(getattr(p, "promo_pity_bonus", 0) or 0) + int(getattr(p, "next_interview_bonus", 0) or 0)
 
@@ -3305,6 +3389,10 @@ def interview_parts(p, nx=None):
         add(_n80, _v80)
     if seasons_on() is not None:
         add("Autumn", seasons_on().interview(p))
+    if coop_on() is not None:
+        add("Midtown Print & Press", coop_on().interview(p))
+    if city_on() is not None:
+        add("Master of Crafts", city_on().crafts(p))
     base = promotion_bonus(p, nx)
     add("A favor", getattr(p, "next_interview_bonus", 0))      # promotion_bonus counts it; promotion_interview spends it
     rest = base - sum(n for _, n in parts)
@@ -3651,7 +3739,8 @@ def _herald(result):
         nw = me.net_worth(PLAY["prices"], PLAY["deeds_by_id"]) if PLAY.get("prices") else me.cash
         HEART.ending(nw)
     w = PLAY.get("win")
-    cl = vline("herald", "closings_win" if won81 else ("closings_lose" if w else "closings")) or vline("herald", "closings")
+    _lose_or_none94 = bool(w) or (RL.on() is not None and hasattr(RL.on(), "mends_094") and RL.on().mends_094())
+    cl = vline("herald", "closings_win" if won81 else ("closings_lose" if _lose_or_none94 else "closings")) or vline("herald", "closings")
     if cl:
         say(" " + cl)
     say("=" * 66)

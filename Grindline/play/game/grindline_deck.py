@@ -6,12 +6,18 @@ the wandering salesman. Every player uses it; the human gets screens, the rivals
 (gandor_grl_deck_sim.py). Its own dice, so with the deck off (--classic-deck) a season plays as before.
 """
 import copy
+import os
 import random
 import re
 import grindline_board as _GB  # 0.7.5 board: size and road order come from grindline_squares.json
 import grindline_rulings0717 as RL  # 0.7.17 rules fixes; RL.on() is None under older rules
 import grindline_skills080 as SK
 import sys
+
+try:
+    import grindline_85_cards_engine as _G85
+except ImportError:
+    _G85 = None
 
 
 def _gp():
@@ -32,6 +38,7 @@ def _set_menu(menu):
 RARITY_N = {"starter": 1, "common": 1, "uncommon": 2, "rare": 4, "path": 2}
 PLAIN_IDS = ("st_standard", "st_split", "st_class", "shift_1", "shift_2", "shift_3", "shift_4", "shift_5", "study_1", "study_2")
 RETIRABLE = ("st_standard", "st_split", "shift_1", "shift_2", "shift_3", "shift_4", "shift_5")
+STARTER_PLAIN_094 = PLAIN_IDS + ("rest_1", "rest_2", "hustle_1", "network_1", "network_2", "reckless_1", "reckless_2")
 PAYDAYS = (5, 26)
 CLUTTER_NAMES = {"burnout": "Burnout", "hangry": "Hangry", "overdue_bill": "Overdue Bill", "chores": "Chores",
                  "couch_surfing": "Couch Surfing", "knockoff": "Counterfeit Watch, Loudly Ticking",
@@ -80,8 +87,9 @@ def _d6_words(pays):
 
 
 class Deck:
-    def __init__(self, ddata, data, seed, say=print, ask=input, auto=False, use_062=True):
+    def __init__(self, ddata, data, seed, say=print, ask=input, auto=False, use_062=True, use_85=None):
         self.use_062 = bool(use_062)
+        self.use_85 = use_85
         if not self.use_062:
             ddata = copy.deepcopy(ddata)
             for _bk in ("starter", "common", "uncommon", "rare", "interaction", "movement"):
@@ -106,6 +114,7 @@ class Deck:
         self.rivalp = {r: [self.norm(c) for c in ddata.get("interaction", []) if c["rarity"] == r] for r in ("common", "uncommon", "rare")}
         self.paths = [self.norm(c) for c in ddata.get("path", [])]
         self.cp = ddata.get("clutter_play", {})
+        self._load_gem821_cards()
         self.players = []
         self.week = 0
         self.ticker = []
@@ -117,6 +126,172 @@ class Deck:
         self.V = {}                    # Shakespeare's spoken layer (aimed, salesman), set by the play layer
         self.vrng = random.Random(seed * 59 + 13)   # voice picks never touch the game dice (Doc 12-17 12:40: 3D vs text drift)
         self.sname = ddata.get("salesman", {}).get("name", "Barnaby Quill, Purveyor").split(",")[0]
+
+    def _deck85_enabled(self):
+        """Bosun 15:55 PT save-safety flag: seasons saved before 0.9.3 keep their old deck."""
+        if self.use_85 is not None:
+            return bool(self.use_85)
+        gp = _gp()
+        play = getattr(gp, "PLAY", None) or {}
+        if "deck_85" in play:
+            return bool(play["deck_85"])
+        return True
+
+    def _act4_093_enabled(self):
+        """Keep Step 2-only 0.9.3 saves exact (8/8 match) when act4_093 is False."""
+        gp = _gp()
+        play = getattr(gp, "PLAY", None) or {}
+        if "act4_093" in play:
+            return bool(play["act4_093"])
+        if "deck_85" in play and not play["deck_85"]:
+            return False
+        return True
+
+    def _mends_094_enabled(self):
+        rl = RL.on()
+        return bool(rl is not None and hasattr(rl, "mends_094") and rl.mends_094())
+
+    def _load_gem821_cards(self):
+        """P0_GEM-823 Step 2 v2: load all 85 honest base expansion cards when use_062 and deck_85 are enabled."""
+        self.gem821_loaded = 0
+        if not self.use_062 or not self._deck85_enabled() or _G85 is None:
+            return
+        here = os.path.dirname(os.path.abspath(__file__))
+        cand = os.path.join(here, "data", "grindline_85_base_cards.json")
+        if not os.path.isfile(cand):
+            cand = os.path.join(here, "grindline_85_base_cards.json")
+        if not os.path.isfile(cand):
+            return
+        pack = _G85.load_85_cards(cand)
+        seen = {c.get("id") for r in ("common", "uncommon", "rare") for c in self.pool.get(r, [])}
+        for raw in pack.get("cards", []):
+            cid = raw.get("id")
+            if not cid or cid in seen:
+                continue
+            seen.add(cid)
+            rarity = raw.get("rarity", "common")
+            if rarity not in self.pool:
+                rarity = "common"
+            self.pool[rarity].append(self.norm(raw))
+            self.gem821_loaded += 1
+
+    def _pool_for_act(self, tier, act=None, pack_tiers=None, is_pack=False):
+        """Enforce Act gate only when the 85 cards are on; when off, match 0.9.2 exactly."""
+        a = self.act(max(1, self.week)) if act is None else int(act)
+        if not self._deck85_enabled():
+            if is_pack:
+                return ([c for c in self.pool[tier] if c["act"] <= a] if not pack_tiers else self.pool[tier]) or self.pool["common"]
+            return self.pool[tier]
+        cards = [c for c in self.pool.get(tier, []) if int(c.get("act", 1)) <= a]
+        if cards:
+            return cards
+        return [c for c in self.pool.get("common", []) if int(c.get("act", 1)) <= a] or self.pool.get(tier, [])
+
+    def _gem821_context(self, p, ctx):
+        """Build 100%-wired runtime hook context for grindline_85_cards_engine.resolve_card_hooks()."""
+        s = self.S(p)
+        played = list(s.get("played") or [])
+        tags = set(played)
+        if not played:
+            tags.add("first_this_week")
+        if len(played) >= 4:
+            tags.add("played_2_plus")
+        if len(played) >= 6:
+            tags.add("played_3_plus")
+        if len(played) >= 2:
+            tags.add("any_non_legacy")
+        acts_set = {played[i] for i in range(0, len(played), 2)}
+        if len(acts_set) >= 2:
+            tags.add("distinct_categories")
+        if "shift" in tags:
+            tags.add("work")
+        if "shift" in tags and "study" in tags:
+            tags.add("work_and_study")
+        if "shift" in tags and "study" in tags and "rest" in tags:
+            tags.add("work_study_rest")
+        if "rest" in tags or "network" in tags:
+            tags.add("rest_or_social")
+        board = (ctx.get("data") or self.data or {}).get("board_spaces") or []
+        cur_name = ""
+        if 0 <= getattr(p, "pos", -1) < len(board):
+            cur_name = str(board[p.pos].get("name") or "")
+        others = self._alive_others(p)
+        rflags = set()
+        if others:
+            rflags.add("rival_present")
+            max_cash = max(getattr(q, "cash", 0) for q in others)
+            max_cred = max(getattr(q, "credentials", 0) for q in others)
+            max_stand = max(getattr(q, "standing", 0) for q in others)
+            if getattr(p, "cash", 0) < max_cash or getattr(p, "credentials", 0) < max_cred:
+                rflags.add("trailing_rival")
+            if any(getattr(q, "pos", -1) == getattr(p, "pos", -2) for q in others):
+                rflags.add("rival_same_square")
+            if max_stand > getattr(p, "standing", 0):
+                rflags.add("rival_ahead_clout")
+        deeds_n = len(getattr(p, "deeds", {}) or {})
+        owned_counts = {
+            "owned_properties": deeds_n,
+            "passive_income": int(max(0, getattr(p, "passive_weekly", 0)) // 50),
+            "standing_tier": int(max(0, getattr(p, "standing", 0)) // 5),
+            "cash_reserves": int(max(0, getattr(p, "cash", 0)) // 1000),
+            "high_credentials": 1 if getattr(p, "credentials", 0) >= 60 else 0,
+            "high_joy": 1 if getattr(p, "bonus_joy", 0) >= 10 else 0,
+        }
+        if self._act4_093_enabled():
+            try:
+                import grindline_act4_093 as _A4
+                mw = int(((self.data or {}).get("meta") or {}).get("max_weeks") or 24)
+                active_boss = _A4.get_boss_id(self.week, mw) or ""
+            except ImportError:
+                active_boss = ""
+        else:
+            boss_map = {
+                15: "promotion_review", 18: "tax_ledger_audit", 20: "property_building_crisis",
+                22: "market_shock", 23: "rival_showdown", 26: "tax_ledger_audit",
+                30: "property_building_crisis", 32: "market_shock", 35: "rival_showdown",
+            }
+            active_boss = boss_map.get(self.week, "")
+        return {
+            "week": self.week,
+            "prev_tags": tags,
+            "current_square_name": cur_name,
+            "rival_present": bool(others),
+            "rival_flags": rflags,
+            "owned_counts": owned_counts,
+            "active_boss_week": active_boss,
+        }
+
+    def _apply_gem821_hooks(self, p, card, ctx):
+        """Apply triggered 5-hook bonuses: $10/pt overflow Clout, named cash book, and owner-guarded toast."""
+        if not card.get("gem821") or _G85 is None:
+            return 0
+        res = _G85.resolve_card_hooks(card, self._gem821_context(p, ctx))
+        n_hooks = int(res.get("hook_count", 0))
+        if n_hooks <= 0:
+            return 0
+        scale = max(1, int(res.get("asset_scale_value", 0)))
+        bonus_cash = 50 * n_hooks * min(scale, 3)
+        if not self._act4_093_enabled():
+            p.cash += bonus_cash
+            p.standing = min(30, p.standing + n_hooks)
+            return n_hooks
+        old_st = int(getattr(p, "standing", 0) or 0)
+        new_st = min(30, old_st + n_hooks)
+        paid_clout = new_st - old_st
+        overflow_clout = n_hooks - paid_clout
+        overflow_cash = overflow_clout * 10
+        total_cash = bonus_cash + overflow_cash
+        p.cash += total_cash
+        p.standing = new_st
+        if self.show(p):
+            who = "Your" if getattr(p, "human", False) else f"{p.name}'s"
+            parts = [f"+${total_cash}"]
+            if paid_clout > 0:
+                parts.append(f"+{paid_clout} Clout")
+            elif overflow_cash > 0:
+                parts.append(f"Clout cap +${overflow_cash}")
+            self.say(f"{who} bonus ({card.get('name', 'Card')}): {', '.join(parts)}.")
+        return n_hooks
 
     def vl(self, *keys, **kw):
         node = self.V
@@ -283,9 +458,55 @@ class Deck:
                 no[k] = (n + 1, self.week)
 
     def _plain_pay(self, p, c):
-        """What a plain shift earns and its hours, for the window that asks to retire one."""
-        pay, h = int(self.shift_pay(p, c, p.path["shift_pay"][p.tier - 1])), int(self.shift_hours(c, p.path["shift_hours"][p.tier - 1]))
-        return pay, max(1, h)
+        """What a plain card earns in direct cash and its hours, for the window that asks to retire one."""
+        if c.get("type") == "shift" or c.get("id") in RETIRABLE:
+            pay, h = int(self.shift_pay(p, c, p.path["shift_pay"][p.tier - 1])), int(self.shift_hours(c, p.path["shift_hours"][p.tier - 1]))
+            return pay, max(1, h)
+        if c.get("type") == "reckless":
+            return max(0, int(c.get("cash", 0) or 0)), max(1, int(c.get("hours", 4) or 4) + 4)
+        return max(0, int(c.get("cash", 0) or 0)), max(1, int(c.get("hours", 4) or 4))
+
+    def _card_meter_full(self, p, c):
+        """(True, label) when a non-clutter card's meter is already full (GEM-824 Addendum 1)."""
+        if not isinstance(c, dict) or c.get("type") == "clutter" or c.get("id") in CLUTTER_NAMES:
+            return False, ""
+        rl = RL.on()
+        t = c.get("type")
+        cred_room = int(rl.room(p, "cred")) if (rl is not None and hasattr(rl, "room")) else max(0, 100 - int(getattr(p, "credentials", 0) or 0))
+        clout_room = int(rl.room(p, "clout")) if (rl is not None and hasattr(rl, "room")) else max(0, 30 - int(getattr(p, "standing", 0) or 0))
+        joy_room = int(rl.room(p, "joy")) if (rl is not None and hasattr(rl, "room")) else max(0, 25 - int(getattr(p, "bonus_joy", 0) or 0))
+        has_cash = int(c.get("cash", 0) or 0) > 0 or float(c.get("pay_mult", 1.0) or 1.0) != 1.0
+        if t == "study" or (int(c.get("cred", 0) or 0) > 0 and not has_cash and not c.get("clout") and not c.get("joy")):
+            if cred_room <= 0:
+                return True, "Credentials full"
+        if t == "network" or (t != "shift" and int(c.get("clout", 0) or 0) > 0 and not has_cash and not c.get("cred") and not c.get("joy")):
+            if clout_room <= 0:
+                return True, "Clout full"
+        if t == "rest" or (t != "shift" and int(c.get("joy", 0) or 0) > 0 and not has_cash and not c.get("clout") and not c.get("cred")):
+            if joy_room <= 0:
+                return True, "Joy full"
+        return False, ""
+
+    def _is_retirable_plain_094(self, p, c):
+        """GEM-824 Addendum 1: any plain earner card (including starter Burnout cards) and cards whose meter is full."""
+        if not isinstance(c, dict) or c.get("type") == "clutter" or c.get("id") in CLUTTER_NAMES:
+            return False
+        if c.get("kind") == "keepsake" or str(c.get("id") or "").startswith("ks_"):
+            return False
+        if c.get("cc_rare") or c.get("rarity") in ("rare", "path", "role"):
+            return False
+        if self._card_meter_full(p, c)[0]:
+            return True
+        if c.get("id") in RETIRABLE:
+            return True
+        if (c.get("rarity") == "starter" or c.get("id") in STARTER_PLAIN_094) and (
+            c.get("type") in ("shift", "hustle", "reckless")
+            or int(c.get("cash", 0) or 0) > 0
+            or int(c.get("burnout_cost", 0) or 0) > 0
+            or c.get("clutter") == "burnout"
+        ):
+            return True
+        return False
 
     def _draw_opts(self, week, tiers=None, counter=False, p=None):
         act = self.act(week)
@@ -302,7 +523,7 @@ class Deck:
             else:
                 r = self.rng.random()
                 tier = "common" if r < 0.70 else ("uncommon" if r < 0.95 else "rare")
-            cands = ([c for c in self.pool[tier] if c["act"] <= act] if not tiers else self.pool[tier]) or self.pool["common"]
+            cands = self._pool_for_act(tier, act, pack_tiers=tiers, is_pack=True)
             if counter and i == 2:
                 cands = [c for r in ("common", "uncommon", "rare") for c in self.rivalp.get(r, []) if c.get("aim") == "counter"] or cands
             elif not tiers:
@@ -401,97 +622,203 @@ class Deck:
         _bill_words = {"overdue_bill": " It comes with an Overdue Bill: it costs you $20 every week until you play it and pay $120.",
                        "chores": " It comes with a Chores card: play it and spend 3 hours to clear it."}.get(bill, "")
         self.say(f" {title}  Reveal {_nw}, {_k}." + (f" It comes with a bill: {CLUTTER_NAMES[bill]} goes into your deck." if bill else ""))
+        _can_skip94 = bool(bill is not None and self._mends_094_enabled())
         for i, c in enumerate(opts, 1):
             self.say(f"   {i}. [{c['rarity']}] {c['name']}: {c.get('text', '')}")
+        if _can_skip94:
+            self.say("   0. Take none (the bill still comes).")
+        _pack_opts = [{
+            "key": str(i),
+            "label": f"{c['name']} ({c['rarity']})",
+            "cost": f"{c.get('hours', 0)}h" if c.get("hours") else "0h",
+            "effect": c.get("text", ""),
+            "button_label": f"{c['name']} [{c['rarity']}] · {c.get('text', '')}",
+            "disabled": False,
+            "disabled_reason": None,
+            "card_id": c.get("id", ""),
+        } for i, c in enumerate(opts, 1)]
+        if _can_skip94:
+            _pack_opts.append({
+                "key": "0",
+                "label": "Take none",
+                "cost": "",
+                "effect": "The bill still comes",
+                "button_label": "Take none (the bill still comes)",
+                "category": "leave",
+                "disabled": False,
+                "disabled_reason": None,
+            })
         _set_menu({
             "id": "deck_pack",
             "title": title,
             "subtitle": f"Reveal {_nw}, {_k}." + (_bill_words or (f" Comes with {CLUTTER_NAMES[bill]}." if bill else "")),
             "input_mode": "buttons",
-            "options": [{
-                "key": str(i),
-                "label": f"{c['name']} ({c['rarity']})",
-                "cost": f"{c.get('hours', 0)}h" if c.get("hours") else "0h",
-                "effect": c.get("text", ""),
-                "button_label": f"{c['name']} [{c['rarity']}] · {c.get('text', '')}",
-                "disabled": False,
-                "disabled_reason": None,
-                "card_id": c.get("id", ""),
-            } for i, c in enumerate(opts, 1)],
+            "options": _pack_opts,
         })
         pick = None
+        _took_none = False
         try:
-            while pick is None:
-                a = self.ask(f" Keep which (1-{len(opts)})? ").strip()
-                if a.isdigit() and 1 <= int(a) <= len(opts):
+            while pick is None and not _took_none:
+                _prompt94 = f" Keep which (1-{len(opts)}, or 0 for none)? " if _can_skip94 else f" Keep which (1-{len(opts)})? "
+                a = self.ask(_prompt94).strip()
+                if _can_skip94 and a.lower() in ("0", "n", "none"):
+                    _took_none = True
+                elif a.isdigit() and 1 <= int(a) <= len(opts):
                     pick = opts[int(a) - 1]
                 elif a == "":
                     pick = opts[0]
         finally:
             _set_menu(None)
-        p.add_card_to_deck(pick)
-        self.log.append((self.week, f"You kept {pick['name']} from the {title.split(' (')[0].title()}."))
-        self.say(f"   {pick['name']} goes into your deck.")
-        _kept80 = [pick]
-        if keep >= 2:                                   # 0.7.12: last place picks a second card from the rest
+        if _took_none:
+            _kept80 = []
+            self.log.append((self.week, f"You took none from the {title.split(' (')[0].title()}."))
+            self.say("   You take none of them.")
+        else:
+            p.add_card_to_deck(pick)
+            self.log.append((self.week, f"You kept {pick['name']} from the {title.split(' (')[0].title()}."))
+            self.say(f"   {pick['name']} goes into your deck.")
+            _kept80 = [pick]
+        if keep >= 2 and not _took_none:                # 0.7.12: last place picks a second card from the rest
             rest = [c for c in opts if c is not pick]
             if rest:
+                _pack_opts2 = [{"key": str(i), "label": f"{c['name']} ({c['rarity']})",
+                                "cost": f"{c.get('hours', 0)}h" if c.get("hours") else "0h", "effect": c.get("text", ""),
+                                "button_label": f"{c['name']} [{c['rarity']}] · {c.get('text', '')}", "disabled": False,
+                                "disabled_reason": None, "card_id": c.get("id", "")} for i, c in enumerate(rest, 1)]
+                if _can_skip94:
+                    _pack_opts2.append({"key": "0", "label": "Take none", "cost": "", "effect": "The bill still comes",
+                                        "button_label": "Take none", "category": "leave", "disabled": False, "disabled_reason": None})
                 _set_menu({
                     "id": "deck_pack", "title": title, "subtitle": "Last place keeps a second card. Pick one more.",
                     "input_mode": "buttons",
-                    "options": [{"key": str(i), "label": f"{c['name']} ({c['rarity']})",
-                                 "cost": f"{c.get('hours', 0)}h" if c.get("hours") else "0h", "effect": c.get("text", ""),
-                                 "button_label": f"{c['name']} [{c['rarity']}] · {c.get('text', '')}", "disabled": False,
-                                 "disabled_reason": None, "card_id": c.get("id", "")} for i, c in enumerate(rest, 1)],
+                    "options": _pack_opts2,
                 })
                 for i, c in enumerate(rest, 1):
                     self.say(f"   {i}. [{c['rarity']}] {c['name']}: {c.get('text', '')}")
+                if _can_skip94:
+                    self.say("   0. Take none.")
                 pick2 = None
+                _skip2 = False
                 try:
-                    while pick2 is None:
+                    while pick2 is None and not _skip2:
                         a = self.ask(f" Last place keeps a second card. Which (1-{len(rest)})? ").strip()
-                        if a.isdigit() and 1 <= int(a) <= len(rest):
+                        if _can_skip94 and a.lower() in ("0", "n", "none"):
+                            _skip2 = True
+                        elif a.isdigit() and 1 <= int(a) <= len(rest):
                             pick2 = rest[int(a) - 1]
                         elif a == "":
                             pick2 = rest[0]
                 finally:
                     _set_menu(None)
-                p.add_card_to_deck(pick2)
-                _kept80.append(pick2)
-                self.log.append((self.week, f"You kept {pick2['name']} too (last place keeps two)."))
-                self.say(f"   {pick2['name']} goes into your deck too.")
+                if pick2 is not None:
+                    p.add_card_to_deck(pick2)
+                    _kept80.append(pick2)
+                    self.log.append((self.week, f"You kept {pick2['name']} too (last place keeps two)."))
+                    self.say(f"   {pick2['name']} goes into your deck too.")
         self._said_no(p, opts, _kept80)
         if bill:
             p.add_clutter(bill)
-        if retire_plain and self._deck_size(p) > 12:
-            plain = [c for c in p.deck + p.discard if c.get("id") in RETIRABLE]
-            _earn80 = ""
-            if plain and RL.on() is not None and RL.on().is_on("weakest_plain"):
-                plain.sort(key=lambda c: self._plain_pay(p, c)[0] / self._plain_pay(p, c)[1])
-                _p80, _h80 = self._plain_pay(p, plain[0])
-                _earn80 = f"It earns ${_p80:,} for {_h80} hours, the least of your plain shifts. "
-            if plain:
-                _set_menu({
-                    "id": "deck_retire_plain",
-                    "title": "Retire a Plain Card?",
-                    "subtitle": (f"Remove one {plain[0]['name']} from your deck for good? {_earn80}"
-                                 "A smaller deck brings your best cards round more often."),     # r2: say why
-                    "input_mode": "buttons",
-                    "options": [
-                        {"key": "y", "label": f"Retire {plain[0]['name']}", "cost": "", "effect": "Trim deck", "button_label": f"Retire {plain[0]['name']}", "disabled": False, "disabled_reason": None},
-                        {"key": "n", "label": "Keep It", "cost": "", "effect": "", "button_label": "Keep It", "disabled": False, "disabled_reason": None},
-                    ],
-                })
-                try:
-                    a = self.ask(f" Retire a plain {plain[0]['name']} from your deck for good? (y/n) ").strip().lower()
-                finally:
-                    _set_menu(None)
-                if a.startswith("y"):
-                    for pile in (p.discard, p.deck):
-                        if plain[0] in pile:
-                            pile.remove(plain[0])
-                            break
-                    self.say("   Retired.")
+        _rl94 = RL.on()
+        _floor94 = int(((_rl94.gm094 or {}).get("retire_deck_floor") if (_rl94 is not None and self._mends_094_enabled()) else None) or 12)
+        if retire_plain and self._deck_size(p) > _floor94:
+            if self._mends_094_enabled():
+                plain = [c for c in p.deck + p.discard if self._is_retirable_plain_094(p, c)]
+                plain.sort(key=lambda c: (self._plain_pay(p, c)[0] / self._plain_pay(p, c)[1], self._plain_pay(p, c)[0], str(c.get("name", ""))))
+                seen_k = set()
+                choices = []
+                for c in plain:
+                    ck = (c.get("id"), c.get("name"))
+                    if ck not in seen_k:
+                        seen_k.add(ck)
+                        choices.append(c)
+                if choices:
+                    _p80, _h80 = self._plain_pay(p, choices[0])
+                    _earn80 = (f"Listed lowest pay per hour first ({choices[0]['name']}: "
+                               f"It earns ${_p80:,} for {_h80} hours, ${_p80 / _h80:,.0f}/h, lowest pay per hour). ")
+                    ret_opts = []
+                    for idx_c, c in enumerate(choices, 1):
+                        cpay, chrs = self._plain_pay(p, c)
+                        bcnt = int(c.get("burnout_cost", 0) or 0) + (1 if c.get("clutter") == "burnout" else 0)
+                        m_full, m_tag = self._card_meter_full(p, c)
+                        tags = [f"${cpay / chrs:,.0f}/h"]
+                        if idx_c == 1:
+                            tags.append("lowest pay per hour")
+                        if bcnt:
+                            tags.append(f"adds {bcnt} Burnout")
+                        if m_full and m_tag:
+                            tags.append(m_tag)
+                        eff_s = f"${cpay:,} for {chrs} hours ({', '.join(tags)})"
+                        ret_opts.append({
+                            "key": str(idx_c),
+                            "label": f"Retire {c['name']}",
+                            "cost": f"{chrs}h",
+                            "effect": eff_s,
+                            "button_label": f"Retire {c['name']} · {eff_s}",
+                            "disabled": False,
+                            "disabled_reason": None,
+                        })
+                    ret_opts.append({
+                        "key": "",
+                        "label": "Keep All",
+                        "cost": "",
+                        "effect": "",
+                        "button_label": "Keep All",
+                        "category": "leave",
+                        "disabled": False,
+                        "disabled_reason": None,
+                    })
+                    _set_menu({
+                        "id": "deck_retire_plain",
+                        "title": "Retire a Plain Card?",
+                        "subtitle": (f"Remove one plain card from your deck for good? {_earn80}"
+                                     "A smaller deck brings your best cards round more often."),
+                        "input_mode": "buttons",
+                        "options": ret_opts,
+                    })
+                    try:
+                        a = self.ask(f" Retire which plain card (1-{len(choices)}, or Enter/n to keep all)? ").strip().lower()
+                    finally:
+                        _set_menu(None)
+                    chosen_ret = None
+                    if a.isdigit() and 1 <= int(a) <= len(choices):
+                        chosen_ret = choices[int(a) - 1]
+                    elif a.startswith("y"):
+                        chosen_ret = choices[0]
+                    if chosen_ret is not None:
+                        for pile in (p.discard, p.deck):
+                            if chosen_ret in pile:
+                                pile.remove(chosen_ret)
+                                break
+                        self.say(f"   Retired {chosen_ret['name']}.")
+            else:
+                plain = [c for c in p.deck + p.discard if c.get("id") in RETIRABLE]
+                _earn80 = ""
+                if plain and RL.on() is not None and RL.on().is_on("weakest_plain"):
+                    plain.sort(key=lambda c: self._plain_pay(p, c)[0] / self._plain_pay(p, c)[1])
+                    _p80, _h80 = self._plain_pay(p, plain[0])
+                    _earn80 = f"It earns ${_p80:,} for {_h80} hours, the least of your plain shifts. "
+                if plain:
+                    _set_menu({
+                        "id": "deck_retire_plain",
+                        "title": "Retire a Plain Card?",
+                        "subtitle": (f"Remove one {plain[0]['name']} from your deck for good? {_earn80}"
+                                     "A smaller deck brings your best cards round more often."),     # r2: say why
+                        "input_mode": "buttons",
+                        "options": [
+                            {"key": "y", "label": f"Retire {plain[0]['name']}", "cost": "", "effect": "Trim deck", "button_label": f"Retire {plain[0]['name']}", "disabled": False, "disabled_reason": None},
+                            {"key": "n", "label": "Keep It", "cost": "", "effect": "", "button_label": "Keep It", "disabled": False, "disabled_reason": None},
+                        ],
+                    })
+                    try:
+                        a = self.ask(f" Retire a plain {plain[0]['name']} from your deck for good? (y/n) ").strip().lower()
+                    finally:
+                        _set_menu(None)
+                    if a.startswith("y"):
+                        for pile in (p.discard, p.deck):
+                            if plain[0] in pile:
+                                pile.remove(plain[0])
+                                break
+                        self.say("   Retired.")
 
     def _bot_pick_val(self, p, c):
         """GRL-09, Master only: the clout shark wants counters (1.6x with none held, 1.3x with one)."""
@@ -503,7 +830,24 @@ class Deck:
         return v
 
     def _retire_bot(self, p):
-        if self._deck_size(p) <= 12:
+        _rl94 = RL.on()
+        _floor94 = int(((_rl94.gm094 or {}).get("retire_deck_floor") if (_rl94 is not None and self._mends_094_enabled()) else None) or 12)
+        if self._deck_size(p) <= _floor94:
+            return
+        if self._mends_094_enabled():
+            cands = [
+                c for pile in (p.discard, p.deck) for c in pile
+                if (c.get("id") in RETIRABLE or (c.get("rarity") == "starter" and c.get("type") == "shift")
+                    or (self._is_retirable_plain_094(p, c) and self._card_meter_full(p, c)[0]))
+            ]
+            if not cands:
+                return
+            cands.sort(key=lambda c: (self._plain_pay(p, c)[0] / self._plain_pay(p, c)[1], self._plain_pay(p, c)[0]))
+            target = cands[0]
+            for pile in (p.discard, p.deck):
+                if target in pile:
+                    pile.remove(target)
+                    return
             return
         for pile in (p.discard, p.deck):
             for i, c in enumerate(pile):
@@ -829,6 +1173,7 @@ class Deck:
                 if card in _pl:
                     _pl.remove(card)
                     break
+        self._apply_gem821_hooks(p, card, ctx)
         s["played"] += [act, typ]
         card["_played_week"] = self.week
         return bh, cap
@@ -1529,7 +1874,8 @@ class Deck:
         gp = _gp()
         if not self.show(p):
             if p.cash > 1500 + 300 * act:
-                opts = self.rng.sample(self.pool["rare"], 2)
+                rp = self._pool_for_act("rare", act)
+                opts = self.rng.sample(rp, min(2, len(rp)))
                 cost = 300 * act
                 p.cash -= cost
                 chosen = copy.deepcopy(max(opts, key=self.val))
@@ -1553,7 +1899,7 @@ class Deck:
                             "caption": f"{gp._short_seat_name(p)} bought a sealed card (-$120).",
                         })
                 else:
-                    chosen = copy.deepcopy(self.rng.choice(self.pool["rare" if r == 6 else "uncommon"]))
+                    chosen = copy.deepcopy(self.rng.choice(self._pool_for_act("rare" if r == 6 else "uncommon", act)))
                     p.add_card_to_deck(chosen)
                     if gp and hasattr(gp, "record_event"):
                         gp.record_event(p, {
@@ -1620,7 +1966,8 @@ class Deck:
                         self.say(f"   That's ${price:,}.")
                         continue
                     if pair is None or RL.on() is None:
-                        pair = [copy.deepcopy(c) for c in self.rng.sample(self.pool["rare"], 2)]
+                        rp = self._pool_for_act("rare", act)
+                        pair = [copy.deepcopy(c) for c in self.rng.sample(rp, min(2, len(rp)))]
                     opts = pair
                     if self.vl("salesman", "sm_genuine"):
                         self.say("   " + self.vl("salesman", "sm_genuine"))
@@ -1673,7 +2020,7 @@ class Deck:
                                 "caption": "You bought a sealed card (-$120).",
                             })
                     else:
-                        c = copy.deepcopy(self.rng.choice(self.pool["rare" if r == 6 else "uncommon"]))
+                        c = copy.deepcopy(self.rng.choice(self._pool_for_act("rare" if r == 6 else "uncommon", act)))
                         p.add_card_to_deck(c)
                         key = "sm_toogood_uncommon" if c.get("rarity") == "uncommon" else "sm_toogood_real"
                         self.say("   " + (self.vl("salesman", key) or self.vl("salesman", "sm_toogood_real") or "It's real.") + f" {c['name']} ({c['rarity']}).")
@@ -1709,7 +2056,7 @@ class Deck:
                     c = cards[int(b) - 1]
                     p.hand.remove(c)
                     if a == "3":
-                        n = copy.deepcopy(self.rng.choice(self.pool["uncommon"]))
+                        n = copy.deepcopy(self.rng.choice(self._pool_for_act("uncommon", act)))
                         p.add_card_to_deck(n)
                         self.say("   " + (self.vl("salesman", "sm_tradein") or "He takes it.") + f" Your {c.get('name')} for {n['name']}.")
                         if gp and hasattr(gp, "record_event"):

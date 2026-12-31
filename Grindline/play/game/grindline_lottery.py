@@ -143,7 +143,8 @@ class Lottery:
         """0.8.3: the drum starts heavier in winter, with Seasons & Festivals ticked."""
         try:
             import grindline_seasons083 as SE
-            return SE.on().pot() if SE.on() is not None else 0
+            import grindline_council088 as CO
+            return (SE.on().pot() if SE.on() is not None else 0) + (CO.on().pot() if CO.on() is not None else 0)
         except ImportError:
             return 0
 

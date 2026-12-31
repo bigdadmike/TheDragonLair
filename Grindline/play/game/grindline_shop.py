@@ -189,6 +189,11 @@ class Shop:
     def _visit(self, p, name):
         s = self.shops[name]
         self._shopper = p
+        import grindline_coop089 as CP
+        import grindline_rail090 as RA
+        cp = CP.on()                          # 0.8.9: partners at Harborline Fresh Market and Midtown Print & Press
+        if cp is not None:
+            cp.shop_joy(p)
         haggled = spun = petted = False
         rl = RL.on()                          # 0.7.17: one haggle and one spin a week for each shop, however often you walk in
         if rl is not None:
@@ -274,8 +279,8 @@ class Shop:
                     if not h_why:
                         extras.append("h haggle")
                     menu_opts.append({
-                        "key": "h", "label": "Haggle", "cost": "Free", "effect": "25% off on 14+",
-                        "button_label": "Haggle · 25% off one item on 14+",
+                        "key": "h", "label": "Haggle", "cost": "Free", "effect": f"25% off on {self._haggle_dc()}+",
+                        "button_label": f"Haggle · 25% off one item on {self._haggle_dc()}+",
                         "disabled": bool(h_why), "disabled_reason": h_why,
                         "category": "action",
                     })
@@ -335,16 +340,19 @@ class Shop:
                     sk = SK.of(p)                                          # 0.8.0: Haggling, and Smart Shopper
                     hk = 2 * sk.rank(p, "haggling") if sk else 0
                     safe = bool(sk and sk.has(p, "smart_shopper"))
-                    add = m['clout'] // 10 + hk
+                    cb = cp.haggle(p, spend=True) if cp is not None else 0
+                    rb = RA.on().haggle(p) if RA.on() is not None else 0          # 0.9.0: price tags seen at Cedar Ridge
+                    add = m['clout'] // 10 + hk + cb + rb
+                    need = self._haggle_dc()
                     worse = "a bad roll changes nothing" if safe else "9 or less and every price goes up 10%"
                     roll = (gp.own_roll(p, self.rng, 20, "Haggle at Pawn & Refurb",
-                                        f"Roll your d20. You add +{m['clout'] // 10} for Clout" + (f" and +{hk} for Haggling" if hk else "") + f": 14 or more wins 25% off, {worse}.",
-                                        helps={"parts": ([(f"Clout {m['clout']}", m['clout'] // 10)] if m['clout'] >= 10 else []) + ([("Haggling", hk)] if hk else []), "target": 14, "die": 20,
-                                                      "passes": max(0, min(20, 7 + add)),
+                                        f"Roll your d20. You add +{m['clout'] // 10} for Clout" + (f" and +{hk} for Haggling" if hk else "") + (f" and +{cb} for your flyers" if cb else "") + (f" and +{rb} from Cedar Ridge" if rb else "") + f": {need} or more wins 25% off, {worse}.",
+                                        helps={"parts": ([(f"Clout {m['clout']}", m['clout'] // 10)] if m['clout'] >= 10 else []) + ([("Haggling", hk)] if hk else []) + ([("Midtown Print & Press", cb)] if cb else []) + ([("Cedar Ridge", rb)] if rb else []), "target": need, "die": 20,
+                                                      "passes": max(0, min(20, 21 - need + add)),
                                                       "note": "25% off one item. " + ("Smart Shopper: a bad roll never raises a price." if safe else "A total of 9 or less, and every price goes up 10%.")})
                             if gp and hasattr(gp, "own_roll") else self.rng.randint(1, 20))
                     tot = roll + add
-                    if tot >= 14:
+                    if tot >= need:
                         pick = self._choose_row(rows, " Haggle on which item? ", p)
                         if pick:
                             disc[pick] = 0.25
@@ -504,6 +512,12 @@ class Shop:
         return [r for r in rows if isinstance(r, str) and r in self.items
                 and not (self.items[r].get("kind") == "upgrade" and r in self.upgrades)
                 and int(self.items[r].get("buy_tier", 1) or 1) <= tier]
+
+    @staticmethod
+    def _haggle_dc():
+        """14, or 13 while Small Business Saturday is the city's law (0.8.8)."""
+        import grindline_council088 as CO
+        return 14 + (CO.on().haggle() if CO.on() is not None else 0)
 
     def _choose_row(self, rows, prompt, p=None):
         opts = []

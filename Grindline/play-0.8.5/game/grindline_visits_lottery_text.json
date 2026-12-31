@@ -1,0 +1,232 @@
+{
+  "format": "grindline_visits_lottery_text/1",
+  "about": "GRINDLINE Visit Events (Part A7) and Crosstown Weekly Draw Lottery (Part D) text (P1_GEM-225, Quill). Keyed to GRINDLINE_property_improvements_DRAFT.json 'visits' and 'lottery' blocks. Pure ASCII, 0 exclamation marks.",
+  "visits": {
+    "stop_in_ui": {
+      "title": "Stop In at {lot}",
+      "walk_past_prompt": "Stop in at {owner}'s {feature} on {lot}?",
+      "land_prompt": "You arrived at {owner}'s {lot}. Pick a stop-in event or just settle rent and head on.",
+      "own_lot_prompt": "Welcome back to your own {lot}. Enjoy any improvement here rent-free at half the hours.",
+      "wave_and_walk_on": "Wave and Walk On",
+      "disabled_no_hours": "Not enough hours left this week ({hours}h needed).",
+      "disabled_once_per_act": "Already visited this {feature} once this Act.",
+      "disabled_already_stopped": "You already made your one stop-in visit this week.",
+      "owner_visited_ticker": "Roz Tuttle: {visitor} stopped in at {owner}'s {lot} ({feature}). Crosstown pays {owner} +{bonus} bank bonus."
+    },
+    "events": {
+      "cafe": {
+        "button_label": "Sit-Down Coffee (-{hours}h, rent)",
+        "effect_line": "Spend {hours}h and pay rent for +{joy} Joy over a slow cup.",
+        "scene_lines": [
+          "You claim a sunny window stool at {owner}'s Corner Cafe and let the steam unknot your shoulders. +{joy} Joy.",
+          "A warm mug, a quiet corner, and zero spreadsheets for two hours at {lot}. +{joy} Joy.",
+          "The barista slides a fresh pastry across the counter at {owner}'s cafe. Worth every minute. +{joy} Joy."
+        ],
+        "ticker_lines": [
+          "Roz Tuttle: {visitor} took a slow coffee break at {owner}'s {lot} cafe.",
+          "Roz Tuttle: Spotted {visitor} unwinding by the window at {owner}'s Corner Cafe."
+        ]
+      },
+      "corner_shop": {
+        "button_label": "Browse Corner Shop (-{hours}h, rent, 20% off)",
+        "effect_line": "Spend {hours}h and pay rent to buy one Tier 1 shop or counter item at 20% off ({owner} gets 25%).",
+        "scene_lines": [
+          "The little bell chimes as you browse {owner}'s Corner Shop shelves for a 20% neighborhood discount.",
+          "You pick out a bargain counter under the striped awning at {lot} while {owner} rings up a fair cut.",
+          "Neat shelves, dry umbrellas, and a 20% neighbor deal at {owner}'s shop."
+        ],
+        "ticker_lines": [
+          "Roz Tuttle: {visitor} picked up a 20% bargain at {owner}'s {lot} Corner Shop.",
+          "Roz Tuttle: Ring the register - {visitor} just shopped local at {owner}'s Corner Shop."
+        ]
+      },
+      "community_garden": {
+        "button_label": "Garden Picnic (-{hours}h, rent)",
+        "effect_line": "Spend {hours}h and pay rent to clear {burnout} Burnout and gain +{joy} Joy.",
+        "scene_lines": [
+          "You sit among the cedar beds at {owner}'s Community Garden until the week's static fades. -{burnout} Burnout, +{joy} Joy.",
+          "Warm sun, fresh rosemary, and a quiet bench at {lot}. -{burnout} Burnout, +{joy} Joy.",
+          "You help water a row of tomatoes at {owner}'s garden and walk away feeling human again. -{burnout} Burnout, +{joy} Joy."
+        ],
+        "ticker_lines": [
+          "Roz Tuttle: {visitor} traded a Burnout card for sunshine at {owner}'s {lot} garden.",
+          "Roz Tuttle: Quiet picnic hour for {visitor} in {owner}'s Community Garden."
+        ]
+      },
+      "mural": {
+        "button_label": "Mural Photo Op (-{hours}h, rent, 1/Act)",
+        "effect_line": "Spend {hours}h and pay rent for +{clout} Clout (once per Mural per Act).",
+        "scene_lines": [
+          "You snap a crisp portrait in front of {owner}'s painted Mural at {lot}, and half of Crosstown shares it. +{clout} Clout.",
+          "Great light, bold colors, and an instant Midtown conversation starter at {lot}. +{clout} Clout.",
+          "A passing photographer catches you by {owner}'s Mural. Your name climbs the feed. +{clout} Clout."
+        ],
+        "ticker_lines": [
+          "Roz Tuttle: {visitor} posed by {owner}'s Mural at {lot} and caught Crosstown's eye.",
+          "Roz Tuttle: Fresh photo op for {visitor} at {owner}'s painted wall on {lot}."
+        ]
+      },
+      "solar_roof": {
+        "button_label": "Solar Charge-Up (-{hours}h, rent)",
+        "effect_line": "Spend {hours}h and pay rent to plug in and draw +{draw} card.",
+        "scene_lines": [
+          "You plug your laptop into the clean-grid bench beneath {owner}'s Solar Roof and pull a fresh idea. +{draw} card.",
+          "Full battery, clear desk, and a new option added to your hand at {lot}. +{draw} card.",
+          "Quiet power from {owner}'s solar array turns one spare hour into a crisp new card. +{draw} card."
+        ],
+        "ticker_lines": [
+          "Roz Tuttle: {visitor} topped up their battery and their hand under {owner}'s Solar Roof.",
+          "Roz Tuttle: Clean power and a fresh card for {visitor} at {owner}'s {lot}."
+        ]
+      },
+      "rooftop_deck": {
+        "button_label": "Sunset on the Deck (-{hours}h, rent)",
+        "effect_line": "Spend {hours}h and pay rent for +{joy} Joy; ends any grudge between you and {owner}.",
+        "scene_lines": [
+          "String lights flicker on over {lot} as the bay turns gold. +{joy} Joy.",
+          "You lean on {owner}'s cedar rail watching the ferries cross Crosstown Bay. +{joy} Joy.",
+          "Warm breeze, cold cider, and a skyline view that shrinks every Monday worry. +{joy} Joy."
+        ],
+        "grudge_ended_line": "Two chairs, one sunset, and an honest laugh on {lot}'s deck. The grudge between {visitor} and {owner} is over.",
+        "ticker_lines": [
+          "Roz Tuttle: {visitor} caught sunset on {owner}'s Rooftop Deck at {lot}.",
+          "Roz Tuttle: Peace on the skyline - {visitor} and {owner} buried the hatchet on {lot}'s deck."
+        ]
+      },
+      "villa": {
+        "button_label": "Villa Party Invitation (-{hours}h, rent, 1/Act)",
+        "effect_line": "Spend {hours}h and pay Villa rent for +{joy} Joy and +{clout} Clout (once per Villa per Act).",
+        "scene_lines": [
+          "Lanterns line the stone steps of {owner}'s Villa at {lot}. Half the town's decision-makers are on the terrace. +{joy} Joy, +{clout} Clout.",
+          "Sparkling cider, warm introductions, and an invitation people talk about all month. +{joy} Joy, +{clout} Clout.",
+          "You spend a glittering evening at {owner}'s Villa and leave with three new contacts and a lighter heart. +{joy} Joy, +{clout} Clout."
+        ],
+        "ticker_lines": [
+          "Roz Tuttle: {visitor} made the guest list at {owner}'s Villa on {lot}.",
+          "Roz Tuttle: Big night at {owner}'s Villa - {visitor} walked out glowing."
+        ]
+      },
+      "bnb": {
+        "button_label": "Stay the Night (${price}, 0h, rent)",
+        "effect_line": "Pay {owner} {price} (plus rent) for +{joy} Joy and clear {burnout} Burnout.",
+        "scene_lines": [
+          "Crisp sheets, quiet hallway, and fresh waffles at {owner}'s {lot} B&B. +{joy} Joy, -{burnout} Burnout.",
+          "You sleep through the morning sirens at {owner}'s guest house and wake up restored. +{joy} Joy, -{burnout} Burnout.",
+          "A warm mug on the porch at {owner}'s B&B clears the week's dust right off your deck. +{joy} Joy, -{burnout} Burnout."
+        ],
+        "ticker_lines": [
+          "Roz Tuttle: {visitor} checked into {owner}'s {lot} B&B for a well-earned reset.",
+          "Roz Tuttle: Best waffles on the ring - {visitor} stayed the night at {owner}'s B&B."
+        ]
+      },
+      "nice_place": {
+        "button_label": "Neighborly Tea (-{hours}h, rent)",
+        "effect_line": "Spend {hours}h and pay rent for +{joy} Joy over a friendly porch cup.",
+        "scene_lines": [
+          "You sit on the front steps of {owner}'s Nice Place at {lot} with a warm mug and good neighborhood talk. +{joy} Joy.",
+          "Ten minutes of porch tea turns into a calm hour at {lot}. +{joy} Joy.",
+          "Clean stoop, blooming window box, and a neighbor who always keeps the kettle ready. +{joy} Joy."
+        ],
+        "ticker_lines": [
+          "Roz Tuttle: {visitor} paused for neighborly tea on {owner}'s porch at {lot}.",
+          "Roz Tuttle: Friendly afternoon on the stoop at {owner}'s Nice Place."
+        ]
+      }
+    },
+    "security_gate": {
+      "buzzed_in_line": "You press the brass button at {lot}'s Security Gate. {owner} buzzes you right in with a polite click.",
+      "bandit_turned_away": "Ricky Slate tests the iron latch at {lot}'s Security Gate, scowls at the keypad, and trudges on down the block.",
+      "clown_turned_away": "Pippo Grin honks his horn at {lot}'s Security Gate, gets no buzz, and takes his swap trick elsewhere."
+    }
+  },
+  "lottery": {
+    "name": "The Crosstown Weekly Draw",
+    "voice_intro": "Every Monday before the Herald prints, Crosstown spins the brass drum and rolls the Draw Die.",
+    "double_banner": "DOUBLE SPECIAL DRAW",
+    "ticket_buying": {
+      "city_desk_shop": "Buy Weekly Draw Ticket ({price}, 0h) - {held}/{max} held for Monday's drum.",
+      "corner_bodega_landing": "Grab a Weekly Draw Ticket at the Bodega counter ({price}, 0h). The cat watches the pen.",
+      "corner_shop_add_on": "Pick up a Weekly Draw Ticket at {owner}'s Corner Shop ({price}, 0h; {owner} earns +{cut}).",
+      "ticket_bought_toast": "Ticket #{ticket_no} dropped into Monday's Crosstown Weekly Draw drum ({held}/{max}).",
+      "max_tickets_reached": "Weekly limit reached ({max}/{max} tickets in Monday's drum)."
+    },
+    "free_last_place_ticket": "Crosstown Community Fund slips 1 free Weekly Draw ticket (#{ticket_no}) into {player}'s pocket for holding the back of the pack.",
+    "roz_monday_lines": {
+      "seat_wins": [
+        "Roz Tuttle: Brass drum stops on #{ticket_no} - {winner} just took home {pot} in the Crosstown Weekly Draw.",
+        "Roz Tuttle: Lucky Monday for {winner}. Ticket #{ticket_no} pays out {pot} straight from the drum.",
+        "Roz Tuttle: Buy the next round, {winner}. Ticket #{ticket_no} wins {pot} in the Weekly Draw."
+      ],
+      "town_wins": [
+        "Roz Tuttle: Ticket #{ticket_no} goes to {town_winner} for {pot}. Better luck in next Monday's drum.",
+        "Roz Tuttle: The neighborhood takes the pot this week - {town_winner} wins {pot} on #{ticket_no}.",
+        "Roz Tuttle: Nobody at our table this time. {town_winner} cashed #{ticket_no} for {pot} and smiled all the way to the bank."
+      ],
+      "special_draw_intro": [
+        "Roz Tuttle: Draw Die lands on a 6 - DOUBLE SPECIAL DRAW. Tonight's pot is doubled to {pot}.",
+        "Roz Tuttle: Ring the bell, Crosstown. It is a DOUBLE Special Draw with {pot} sitting in the brass drum."
+      ],
+      "special_draw_seat_wins": [
+        "Roz Tuttle: DOUBLE SPECIAL DRAW jackpot. {winner} pulls #{ticket_no} and walks off with {pot}.",
+        "Roz Tuttle: Crosstown cheers as {winner} hits the DOUBLE Special Draw on #{ticket_no} for {pot}."
+      ],
+      "special_draw_town_wins": [
+        "Roz Tuttle: DOUBLE Special Draw goes to {town_winner} on #{ticket_no} for {pot}. The whole block is throwing a cookout.",
+        "Roz Tuttle: A double pot of {pot} lands in {town_winner}'s lap on #{ticket_no}. The drum resets for next Monday."
+      ]
+    },
+    "herald_box": {
+      "headline": "CROSSTOWN WEEKLY DRAW",
+      "double_tag": "DOUBLE SPECIAL DRAW",
+      "ticket_label": "Winning Ticket",
+      "winner_label": "Winner",
+      "pot_label": "Payout",
+      "town_winners": [
+        {
+          "name": "Mrs. Okafor of Laundry Line",
+          "blurb": "Mrs. Okafor of Laundry Line plans to buy a better mop and a new porch kettle."
+        },
+        {
+          "name": "Benny at the Southside Garage",
+          "blurb": "Benny at the Southside Garage says he is finally replacing the shop's squeaky stool."
+        },
+        {
+          "name": "Tomas the Northgate Baker",
+          "blurb": "Tomas the Northgate Baker promised free cinnamon rolls for the whole morning tram."
+        },
+        {
+          "name": "Linnea from the Harbor Ferry",
+          "blurb": "Linnea from the Harbor Ferry plans to repaint her skiff bright yellow before Friday."
+        },
+        {
+          "name": "Old Mr. Kowalski on Canal Street",
+          "blurb": "Old Mr. Kowalski on Canal Street bought three extra tins of tuna for the Bodega cat."
+        },
+        {
+          "name": "Priya at the Midtown Newsstand",
+          "blurb": "Priya at the Midtown Newsstand is taking Tuesday off for the first time in four years."
+        }
+      ]
+    },
+    "herald_headline_jackpot_fever": {
+      "id": "news_jackpot_fever",
+      "category": "gossip",
+      "min_act": 1,
+      "weight": 2,
+      "duration": 1,
+      "scope": "everyone",
+      "icon": "dividend_coin",
+      "headline": "JACKPOT FEVER: CROSSTOWN DOUBLES MONDAY'S DRAW",
+      "dek": "Ticket lines wrap around the Corner Bodega as the civic drum locks in a guaranteed Special Draw.",
+      "roz_ticker_line": "Jackpot Fever hit the avenue. Monday's Crosstown Weekly Draw is a guaranteed DOUBLE Special Draw.",
+      "tooltip": "Forces a DOUBLE Special Draw (2x payout) on the Crosstown Weekly Draw this week.",
+      "counter_ids": []
+    },
+    "postman_letter": {
+      "id": "letter_misdelivered_ticket",
+      "title": "Misdelivered Lottery Ticket",
+      "letter": "A lottery ticket someone mailed you by mistake. Arthur Bell checks the return address, shrugs, and hands it over with a wink.",
+      "effect_line": "Receive 1 free ticket (#{ticket_no}) in Monday's Crosstown Weekly Draw."
+    }
+  }
+}

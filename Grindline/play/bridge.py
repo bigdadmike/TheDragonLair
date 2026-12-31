@@ -114,8 +114,85 @@ def _table(gp):
             "last_roll": _clean(gp.PLAY.get("last_roll")), "win": _clean(gp.PLAY.get("win"))}
 
 
-def play(argv_json, answers_json):
-    """Play the season from the start with these answers. Returns a JSON snapshot of the next question."""
+def _faces(gp, menu):
+    """What each card in the hand says, in the PC game's own words (grindline_webwords is copied from the PC files at build time)."""
+    import grindline_webwords as W
+    me, data = gp.PLAY.get("me"), gp.PLAY.get("data") or {}
+    W.LATEST_STATE["week"] = gp.PLAY.get("week") or 1
+    first = {}
+    for o in menu.get("options") or []:
+        if o.get("candidate") is not None and o["hand_idx"] >= 0:
+            first.setdefault(o["hand_idx"], o)
+    out = []
+
+    def face(card, cand, o, h):
+        act = cand[2] if cand else str(card.get("type") or "")
+        ch = int((o or h).get("cost_hours") or 0)
+        pay = gp.PLAY.get("web_shift_pay", 0)
+        words = ""
+        try:
+            eff = W._describe_card_for_ui(me, card, act, cand[3] if cand else card, ch, cand[5] if cand else int(h.get("cost_cash") or 0), pay, bool(cand), "")[0]
+            words = W.effect_words(eff, act, card, ch)
+        except Exception as e:
+            words = str((o or h).get("effect") or "")
+        if act in ("shift",) and o:                       # the pay the rules will really give, already worked out for this button
+            words = str(o.get("effect") or words).split(",")[0]
+        state = "over" if o and o.get("overtime") else "play"
+        if not o:
+            state, words = W._why_words(h.get("disabled_reason"), ch)
+        cid = (o or h).get("card_id") or card.get("id") or ""
+        kind = act if act in ("promise", "milestone", "item", "clutter") else str(card.get("type") or act)
+        return {"id": cid, "art": [cid, str(card.get("_base") or ""), W.ALIAS.get(cid, "")], "name": (o or h).get("label") or h.get("name"), "kind": kind, "tint": W.TYPE.get(kind, W.TYPE["perk"]),
+                "hours": ch, "words": words, "state": state, "key": o["key"] if o else None, "cost": (o or h).get("cost"),
+                "line": (o or h).get("effect_line"), "flavor": (o or h).get("flavor"), "why": h.get("disabled_reason") if not o else None}
+
+    for h in menu.get("hand_cards") or []:
+        o = first.get(h["idx"])
+        out.append(face(me.hand[h["idx"]], o["candidate"] if o else None, o, h))
+    for o in menu.get("special_cards") or []:
+        pl = o["candidate"][3]
+        out.append(face(pl if isinstance(pl, dict) else {}, o["candidate"], o, o))
+    order = {"play": 0, "over": 0, "no": 1, "done": 2}
+    out.sort(key=lambda c: order.get(c["state"], 1))       # cards you can play stand first
+    return out
+
+
+def _more(gp):
+    """The rest of the table: closest finish, prices, headlines, what everybody did last, and your weekly ability."""
+    P = gp.PLAY
+    out = {"finish": "", "prices": [], "headlines": [], "moves": [], "ability": ""}
+    data, prices, deeds, me = P.get("data") or {}, P.get("prices") or {}, P.get("deeds_by_id") or {}, P.get("me")
+    try:
+        import grindline076 as G
+        text = (G._load(G.TEXT_FILE).get("race_strip") or {})
+        rows = G.race_rows(P.get("players") or [], data, prices, deeds, P.get("week") or 1, P.get("market_swing") or 6, text=text)
+        you = next((r for r in rows if r["is_you"]), None)
+        if you:
+            badge = {"LOFT + $0 DEBT": "needs the Loft, no debt", "BOOM LIVE": "boom week now", "WAIT: BOOM": "waits for a good week on the Exchange", "CLOSED": "too late now"}
+            b = badge.get(you.get("badge"), you.get("badge") or "")
+            out["finish"] = "Closest finish: %s %d%%" % (you["label"], you["pct"]) + (" (%s)" % b if b else "")
+    except Exception as e:
+        out["finish_error"] = repr(e)
+    prev = P.get("prices_prev") or {}
+    out["prices"] = [[k, round(float(v)), round(float(v) - float(prev.get(k, v)))] for k, v in prices.items()]
+    if me is not None:
+        try:
+            out["headlines"] = list((gp.stat_sheet(me).get("news_effect") or {}).get("headlines") or [])
+        except Exception:
+            pass
+        d = next((d for d in ((P.get("menu") or {}).get("desk") or []) if d.get("key") == "sheet"), None)
+        out["ability"] = d.get("note", "") if d else ""
+    for name, plays in (P.get("play_history") or {}).items():
+        for x in plays[-2:]:
+            if x.get("week") == P.get("week"):
+                out["moves"].append({"who": name, "text": x.get("caption", "")})
+    return out
+
+
+def play(argv_json, answers_json, live=None):
+    """Play the season from the start with these answers. Returns a JSON snapshot of the next question.
+    live: in a browser that can pause Python (JSPI) this takes a snapshot, waits, and gives the next answer, or None to stop.
+    The season then simply goes on, and nothing is played again."""
     argv = json.loads(argv_json)
     answers = list(json.loads(answers_json))
     _fresh_modules()
@@ -123,10 +200,12 @@ def play(argv_json, answers_json):
         sys.path.insert(0, GAME_DIR)
     out = io.StringIO()
     marks = []                       # length of the transcript when each answer was taken
-    state = {"i": 0, "prompt": None, "menu": None}
+    state = {"i": 0, "prompt": None, "menu": None, "more": None, "faces": None, "note": None, "stop": False}
     real_input = builtins.input
 
     def answer(prompt=""):
+        if state["stop"]:                        # already at the open question: nothing may be asked after it
+            raise _Ask()
         i = state["i"]
         if i < len(answers):
             out.write(str(prompt) + str(answers[i]) + "\n")
@@ -138,9 +217,32 @@ def play(argv_json, answers_json):
         try:
             menu = gpm.current_menu() if gpm is not None else None
             state["menu"] = _clean(menu) if menu else None
-        except Exception:
-            state["menu"] = None
+            state["more"] = _clean(_more(gpm)) if gpm is not None and gpm.PLAY.get("players") else None
+            state["faces"] = _clean(_faces(gpm, menu)) if menu and menu.get("id") == "human_pick" else None
+        except Exception as e:
+            state["note"] = repr(e)
+        if live is not None:
+            got = live(json.dumps(snapshot()))
+            if got is not None:
+                answers.append(str(got))
+                state.update(prompt=None, menu=None, more=None, faces=None, note=None)
+                return answer(prompt)
+        state["stop"] = True
         raise _Ask()
+
+    def snapshot():
+        text = out.getvalue()
+        used = state["i"]
+        new_lines = text[marks[used - 1] if used >= 1 else 0:].splitlines()
+        res = dict(result, answers_used=used, stale=used < len(answers), prompt=state["prompt"], lines=new_lines, choices=_choices(new_lines))
+        g = sys.modules.get("grindline_play")
+        if g is not None:
+            res.update({k: state[k] for k in ("menu", "more", "faces", "note")})
+            try:
+                res["table"] = _table(g)
+            except Exception as e:
+                res["table"], res["table_error"] = None, str(e)
+        return res
 
     builtins.input = answer
     old_argv = sys.argv
@@ -164,23 +266,4 @@ def play(argv_json, answers_json):
     finally:
         builtins.input = real_input
         sys.argv = old_argv
-    text = out.getvalue()
-    used = state["i"]
-    start = marks[used - 1] if used >= 1 else 0
-    new_lines = text[start:].splitlines()
-    result.update({
-        "answers_used": used,
-        "stale": used < len(answers),            # the season ended (or broke) before using every answer
-        "prompt": state["prompt"],
-        "lines": new_lines,
-        "transcript_tail": text.splitlines()[-400:],
-        "choices": _choices(new_lines),
-    })
-    if gp is not None:
-        result["menu"] = state["menu"]
-        try:
-            result["table"] = _table(gp)
-        except Exception as e:
-            result["table"] = None
-            result["table_error"] = str(e)
-    return json.dumps(result)
+    return json.dumps(snapshot())

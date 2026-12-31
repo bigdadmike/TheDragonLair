@@ -1,0 +1,33 @@
+{
+ "format": "grindline_market/2",
+ "about": "GRINDLINE 0.7.17, the parts of the market and the 401k that Gandor's signed file grindline_payday0718.json does not hold. Every price, percent and word of the market is in that file; change numbers there.",
+ "numbers_from": "grindline_payday0718.json",
+ "signed_by": "Gandor",
+ "signed_on": "2026-12-22 (v3)",
+ "rival_levels": {
+  "Tanner Vance": "balanced",
+  "Sloane Mercer": "careful",
+  "Devon Cho": "bold"
+ },
+ "rival_levels_from": "GRL_market-and-401k_GAN_v3.md, 'Rivals have one too'",
+ "boom_week": 22,
+ "clinic_events": [
+  "ev_dental",
+  "ev_flu"
+ ],
+ "temper": {
+  "TRAM": "Steady",
+  "BECO": "Steady",
+  "MDLP": "Steady",
+  "HBWS": "Bumpy",
+  "NBLF": "Bumpy",
+  "CLBX": "Quick",
+  "SCRN": "Wild",
+  "CRSC": "Wild",
+  "CTSB": "Safe",
+  "BCMX": "Steady",
+  "XTWN": "Bumpy",
+  "CTGR": "Quick"
+ },
+ "temper_from": "the Swing column of the signed table; for the funds, from what they are made of"
+}

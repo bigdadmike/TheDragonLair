@@ -1,0 +1,139 @@
+{
+  "format": "grindline_exp_coop/1",
+  "date": "2026-12-20",
+  "card": "P2_GEM-276",
+  "author": "Clock (GM covering Gandor) - 1:1 synced to GRL_expansion-04_crosstown-coop_GAMERZ_v1.md",
+  "about": "GM-locked numbers for GRINDLINE Expansion 4: The Crosstown Co-Op (toggleable New Game expansion, default OFF, strictly gated OFF under --legacy-053 and --legacy-061). Modest 13-14w payback Share dividends, B1 Supply Runs, Partner Perks, Block Synergy, and Family Table Shared Harvest preserve 34.5-36.0w standard_36 pacing (<=2.5% Wk 28 unicorns).",
+  "meta": {
+    "id": "exp_coop_v1",
+    "expansion_id": "coop",
+    "n": 4,
+    "cli_flag": "--exp coop",
+    "art_dir": "Drops/Art/GRINDLINE/exp_coop/",
+    "isolated_rng_formula": "seed * 1031 + 47"
+  },
+  "gated_off_under": [
+    "--legacy-053",
+    "--legacy-061"
+  ],
+  "entry_rule": {
+    "from_space_idx": 6,
+    "from_space_name": "Corner Bodega",
+    "cost_hours_remote": 1,
+    "cost_hours_at_bodega": 0,
+    "max_actions_per_week": 1
+  },
+  "share_rules": {
+    "max_shares_per_guild": 2,
+    "max_shares_total": 4,
+    "partner_rank_shares": 2,
+    "liquidation_refund_pct": 0.5,
+    "thriving_min_seats": 2,
+    "thriving_bonus_dividend": 4,
+    "max_thriving_bonuses_per_guild": 1,
+    "block_synergy_footfall_add": 6,
+    "respects_property_joy_cap": true,
+    "supply_stock_bonus_threshold": 3,
+    "supply_stock_bonus_dividend": 20,
+    "endless_dividend_mult_cap": 1.25,
+    "clinic_stay_passive_dividends": true,
+    "clinic_stay_blocks_actions": true
+  },
+  "family_table": {
+    "share_cost_mult": 0.75,
+    "popup_cash_cost": 0,
+    "shared_harvest_all_joy": 1
+  },
+  "traveller_interlocks": {
+    "postman_partner_bonus_cash": 15,
+    "ice_cream_harborline_footfall_add": 5,
+    "insured_crates_bandit_protected": true
+  },
+  "actions": {
+    "buy_share": {
+      "hours": 1,
+      "regular_hours_only": false,
+      "requires_member": false
+    },
+    "supply_run": {
+      "hours": 2,
+      "regular_hours_only": true,
+      "requires_member": true,
+      "cash_cost": 0,
+      "reward_cash": 35,
+      "reward_joy": 1,
+      "add_stock": 1
+    },
+    "host_popup": {
+      "hours": 2,
+      "regular_hours_only": false,
+      "allow_overtime": true,
+      "requires_member": true,
+      "cash_cost": 20,
+      "reward_clout": 2,
+      "reward_standing": 1,
+      "reward_cash": 25
+    }
+  },
+  "guilds": {
+    "coop_southside_roasters": {
+      "title": "Southside Roasters Co-Op",
+      "district": "Southside",
+      "icon": "coop_southside_roasters.png",
+      "share_cost": 180,
+      "sunday_dividend_per_share": 14,
+      "partner_perk": {
+        "first_rest_extra_burnout_clear": 1,
+        "max_per_week": 1
+      }
+    },
+    "coop_northgate_tools": {
+      "title": "Northgate Tool Library",
+      "district": "Northgate",
+      "icon": "coop_northgate_tools.png",
+      "share_cost": 200,
+      "sunday_dividend_per_share": 15,
+      "partner_perk": {
+        "hands_on_maintenance_hours_override": 1,
+        "max_per_week": 1
+      }
+    },
+    "coop_midtown_press": {
+      "title": "Midtown Print & Press",
+      "district": "Midtown",
+      "icon": "coop_midtown_press.png",
+      "share_cost": 220,
+      "sunday_dividend_per_share": 16,
+      "partner_perk": {
+        "interview_and_haggle_bonus": 1,
+        "max_per_week": 1
+      }
+    },
+    "coop_harborline_market": {
+      "title": "Harborline Fresh Market",
+      "district": "Harborline",
+      "icon": "coop_harborline_market.png",
+      "share_cost": 200,
+      "sunday_dividend_per_share": 15,
+      "partner_perk": {
+        "sunday_food_discount": 10,
+        "market_visit_joy_add": 1,
+        "max_per_week": 1
+      }
+    }
+  },
+  "bot_guild_preferences": {
+    "Tanner Vance": [
+      "coop_southside_roasters",
+      "coop_harborline_market"
+    ],
+    "Sloane Mercer": [
+      "coop_midtown_press",
+      "coop_northgate_tools"
+    ],
+    "Devon Cho": [
+      "coop_northgate_tools",
+      "coop_southside_roasters"
+    ]
+  }
+}

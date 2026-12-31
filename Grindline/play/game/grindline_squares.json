@@ -1650,12 +1650,12 @@
     {
      "from": 5,
      "to": 21,
-     "label": "Crosstown Express to Harborline Lofts (#21)"
+     "label": "Crosstown Express to Harborline Lofts"
     },
     {
      "from": 7,
      "to": 14,
-     "label": "Campus Shuttle to Midtown Towers (#14)"
+     "label": "Campus Shuttle to Midtown Towers"
     }
    ],
    "resolve_origin_square_first": true,

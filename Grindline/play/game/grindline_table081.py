@@ -324,9 +324,9 @@ class Table:
             self.pass_mouse(s, week)
         self.sit(p)
         self.turn_of = p
-        gp.PLAY["monday_cash"] = (week, float(p.cash))
         if self.on_turn is not None:
             self.on_turn(s, week, data)
+        gp.PLAY["monday_cash"] = (week, float(p.cash))
         mail, s.mail = s.mail, []
         if mail:
             gp.tell(p, "Since your last turn", [f"{t}: {' '.join(ls)}" if len(mail) > 1 else " ".join([t + "."] + ls) for t, ls in mail[-6:]],
@@ -337,6 +337,8 @@ class Table:
             gp.SHOP.week_open(week, p)
         if s.story is not None:
             s.story.week_open(week, ctx["players"])
+        if gp.climb_on() is not None:
+            gp.climb_on().turn(p)
 
     turn_of = None
 

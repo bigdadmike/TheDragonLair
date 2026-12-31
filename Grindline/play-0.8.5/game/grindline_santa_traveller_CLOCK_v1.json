@@ -1,0 +1,105 @@
+{
+  "version": "0.7.14-santa-clock-v1",
+  "card": "P1_GEM-236",
+  "about": "Holiday Event ONLY Santa traveller numbers (P1_GEM-236, Clock 2026-12-20). Drops into grindline_travellers.json when Holiday Event is ON (Dec 1 - Jan 6 or toggled ON); disappears cleanly when toggled OFF. Zero bad outcomes; gentle catch-up lean toward trailing seats; verified <0.3% of Bankroll so it never moves the 0.7.13 win mix.",
+  "holiday_only": true,
+  "active_when": "holiday_event_enabled",
+  "traveller": {
+    "id": "santa",
+    "name": "Santa Claus",
+    "kind": "holiday_gift",
+    "art": "standee_holiday_santa.png",
+    "start_square": 0,
+    "start_week": 2,
+    "move": {
+      "kind": "fixed",
+      "n": 4,
+      "dir": "lean_toward_trailing",
+      "lean_toward": "trailing_networth",
+      "lean_note": "Each week Santa chooses +4 or -4 along the track, whichever lands closer to the seat in last place by Net Worth (ties go forward)."
+    },
+    "one_gift_per_seat_per_week": true,
+    "trailing_cash_bonus_mult": 1.25,
+    "endless_inflation_applies_to_cash": true,
+    "bnb_lodging": {
+      "owner_joy": 2,
+      "guests_mult": 2,
+      "note": "If Santa stops on a Bed & Breakfast, every guest gets cocoa (+2 Joy and 2x guests that Sunday)."
+    },
+    "hello": "Ho, ho, ho. Santa checks his list twice and pulls a ribboned box from his sack.",
+    "lines": [
+      "No coal on Crosstown's streets this week, just warm cocoa and a wrapped box.",
+      "He tucks a spare mitten into your coat pocket and winks.",
+      "Sleigh bells jingle right past the town Clock."
+    ],
+    "ticker": "Santa's sleigh bells were heard strolling through {district}.",
+    "desc": "Holiday Event only: walks toward whoever trails the pack and hands out a free Gift card (Joy, Burnout clear, a draw, a free Weekly Draw ticket, or small holiday cash)."
+  },
+  "gift_deck": [
+    {
+      "id": "gift_cocoa",
+      "weight": 15,
+      "title": "Hot Cocoa Flask",
+      "text": "Steaming mug with mini marshmallows. +3 Joy, clear 1 Burnout.",
+      "joy": 3,
+      "clear_burnout": 1
+    },
+    {
+      "id": "gift_mittens",
+      "weight": 15,
+      "title": "Knit Crosstown Mittens",
+      "text": "Warm wool for the morning commute. +2 Joy, clear 1 Burnout.",
+      "joy": 2,
+      "clear_burnout": 1
+    },
+    {
+      "id": "gift_envelope",
+      "weight": 15,
+      "title": "Red Holiday Envelope",
+      "text": "A crisp holiday note tucked inside. +$55, +1 Joy.",
+      "cash": 55,
+      "joy": 1
+    },
+    {
+      "id": "gift_raffle",
+      "weight": 15,
+      "title": "Golden Draw Ticket",
+      "text": "One free entry in Monday's Crosstown Weekly Draw. +1 Joy.",
+      "free_lottery_ticket": 1,
+      "joy": 1
+    },
+    {
+      "id": "gift_book",
+      "weight": 12,
+      "title": "Wrapped Pocket Almanac",
+      "text": "Dog-eared notes on Crosstown trades and craft. +2 Cred, +1 Joy.",
+      "credentials": 2,
+      "joy": 1
+    },
+    {
+      "id": "gift_cookies",
+      "weight": 12,
+      "title": "Tin of Gingerbread",
+      "text": "Crisp stars to share at your desk. Draw 1 card, +2 Joy.",
+      "draw": 1,
+      "joy": 2
+    },
+    {
+      "id": "gift_carol_shout",
+      "weight": 8,
+      "title": "Herald Holiday Mention",
+      "text": "Roz prints your smiling photo beside the town tree. +2 Clout, +2 Joy.",
+      "clout": 2,
+      "joy": 2
+    },
+    {
+      "id": "gift_big_stocking",
+      "weight": 8,
+      "title": "Overflowing Stocking",
+      "text": "A cheerful surprise tucked by your door. +$85, +2 Joy, -1 Burnout.",
+      "cash": 85,
+      "joy": 2,
+      "clear_burnout": 1
+    }
+  ]
+}

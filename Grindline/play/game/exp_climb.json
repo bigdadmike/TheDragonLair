@@ -1,0 +1,248 @@
+{
+ "_about": "The Crosstown Climb, the four-act campaign (Coro's win-conditions-and-campaign spec, part 3). Numbers marked in 'draft' are Duet's or the spec's own from the 24-week game and wait for Gandor. Words are Duet's until Shakespeare reads them.",
+ "acts": [
+  {
+   "n": 1,
+   "name": "Minimum Wage, Maximum Rent",
+   "rival": "Tanner",
+   "open": "Tanner runs the early shift at QuickCup, and he likes your hours better than his own."
+  },
+  {
+   "n": 2,
+   "name": "The Cubicle Ladder",
+   "rival": "Sloane",
+   "open": "Sloane has a desk by the window, a very sharp pencil and her eye on your next job."
+  },
+  {
+   "n": 3,
+   "name": "The Squeeze",
+   "rival": "Devon",
+   "open": "Devon's uncle owns buildings. Devon would like to own yours."
+  },
+  {
+   "n": 4,
+   "name": "The Fast Lane",
+   "rival": "",
+   "open": "All three of them are right behind you now. This is the last stretch."
+  }
+ ],
+ "steps": {
+  "paycheck": {
+   "act": 1,
+   "kind": "goal",
+   "name": "First Paycheck",
+   "by": 2,
+   "do": "Work 3 shifts by the end of week {by}.",
+   "art": [
+    "scene",
+    "square_02"
+   ],
+   "prize": {
+    "joy": 5
+   }
+  },
+  "school": {
+   "act": 1,
+   "kind": "goal",
+   "name": "Night School",
+   "do": "Reach 15 Credentials and pay your first rent.",
+   "art": [
+    "scene",
+    "square_07"
+   ],
+   "prize": {
+    "clout": 3
+   }
+  },
+  "grab": {
+   "act": 1,
+   "kind": "scene",
+   "name": "Tanner's Shift Grab",
+   "at": 5,
+   "do": "Tanner is up to something.",
+   "art": [
+    "standee",
+    "standee_tanner"
+   ]
+  },
+  "share": {
+   "act": 2,
+   "kind": "goal",
+   "name": "First Share",
+   "do": "Own a share on the Exchange.",
+   "art": [
+    "scene",
+    "square_12"
+   ],
+   "prize": {
+    "cash": 50
+   }
+  },
+  "upgrade": {
+   "act": 2,
+   "kind": "goal",
+   "name": "Something Nice",
+   "do": "Buy an upgrade, or move to a better home.",
+   "art": [
+    "scene",
+    "square_23"
+   ],
+   "prize": {
+    "joy": 3
+   }
+  },
+  "trap": {
+   "act": 2,
+   "kind": "scene",
+   "name": "Sloane's Reply-All",
+   "at": 5,
+   "do": "Sloane is writing an e-mail.",
+   "art": [
+    "standee",
+    "standee_sloane"
+   ]
+  },
+  "hike": {
+   "act": 3,
+   "kind": "scene",
+   "name": "The Rent Notice",
+   "at": 2,
+   "do": "A letter from the landlord is on its way.",
+   "art": [
+    "scene",
+    "square_00"
+   ]
+  },
+  "hustle": {
+   "act": 3,
+   "kind": "scene",
+   "name": "Your Own Thing",
+   "at": 4,
+   "do": "Somebody has a cart for sale.",
+   "art": [
+    "file",
+    "proj_corner_truck"
+   ]
+  },
+  "bluff": {
+   "act": 3,
+   "kind": "scene",
+   "name": "Devon's Bluff",
+   "at": 5,
+   "do": "Devon wants your building.",
+   "art": [
+    "standee",
+    "standee_devon"
+   ]
+  },
+  "hunter": {
+   "act": 4,
+   "kind": "scene",
+   "name": "The Headhunter",
+   "at": 2,
+   "do": "Your phone will ring.",
+   "art": [
+    "scene",
+    "square_14"
+   ]
+  },
+  "boom": {
+   "act": 4,
+   "kind": "goal",
+   "name": "Boom Week",
+   "do": "Own 10 shares when the market booms in week {boom}.",
+   "art": [
+    "scene",
+    "square_12"
+   ],
+   "prize": {
+    "clout": 5
+   }
+  },
+  "bell1": {
+   "act": 1,
+   "kind": "bell",
+   "name": "The First Bell",
+   "do": "End week {last} at tier 2 or higher, with 40 Joy.",
+   "art": [
+    "scene",
+    "square_16"
+   ]
+  },
+  "bell2": {
+   "act": 2,
+   "kind": "bell",
+   "name": "The Second Bell",
+   "do": "End week {last} at tier 4 or higher, or with 50 Bankroll.",
+   "art": [
+    "scene",
+    "square_16"
+   ]
+  },
+  "bell3": {
+   "act": 3,
+   "kind": "bell",
+   "name": "The Third Bell",
+   "do": "End week {last} with 70 on three meters, and Devon out of your building.",
+   "art": [
+    "scene",
+    "square_16"
+   ]
+  },
+  "bell4": {
+   "act": 4,
+   "kind": "bell",
+   "name": "The Final Bell",
+   "do": "Reach a finish, or end week {last} with all four meters at 80.",
+   "art": [
+    "scene",
+    "square_16"
+   ]
+  }
+ },
+ "draft": {
+  "bell_cash": 100,
+  "bell_burnout": 1,
+  "rival_cash": 100,
+  "grab": {
+   "hours": 6,
+   "report_dc": 12,
+   "lost_hours": 8,
+   "tanner_hours": 6,
+   "swap_cash": 60
+  },
+  "trap": {
+   "hours": 6,
+   "dc": 14,
+   "lose": 10,
+   "shrug": 5
+  },
+  "hike": {
+   "mult": 1.4,
+   "from": 4,
+   "dc": 14,
+   "free_home": 2
+  },
+  "hustle": {
+   "cash": 1200,
+   "hours": 12,
+   "back": 1.5,
+   "clout": 8
+  },
+  "bluff": {
+   "cash": 600,
+   "dc": 14,
+   "joy": 8
+  },
+  "hunter": {
+   "clout": 15,
+   "joy": 10,
+   "cash": 2500,
+   "burnout": 2
+  },
+  "family": {
+   "dc_less": 4,
+   "loss_mult": 0.5
+  }
+ }
+}
