@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Listen and vote: the music of our games | The Dragon Lair</title>
+<meta name="description" content="Hear 41 tunes from six Simulacrum Studios games and tell us which ones work.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Dragon Lair">
+<meta property="og:title" content="Listen and vote: the music of our games">
+<meta property="og:description" content="Hear 41 tunes from six games and tell us which ones work.">
+<meta property="og:url" content="https://bigdadmike.github.io/TheDragonLair/listen/">
+<link rel="icon" type="image/png" href="../art/storefront/lair_crest.png">
+<link rel="stylesheet" href="../lair-theme.css">
+<link rel="stylesheet" href="../lair-pages.css">
+<style>
+body.lair-sub{padding-bottom:110px}
+.listen button,.listen .games a{font:600 16px/1.2 Georgia,serif;color:#3a2a17;background:#f8efd6;border:1px solid #8a6a2f;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.listen .games{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.listen .games a[aria-current],.listen .v button[aria-pressed=true]{background:#8f1d1d;color:#f6dc9a;border-color:#5d0f0f}
+.listen button:focus-visible,.listen a:focus-visible,.listen textarea:focus-visible,.sendbar button:focus-visible{outline:3px solid #1f5fa8;outline-offset:2px}
+.listen .t{background:rgba(255,250,232,.62);border:1px solid #b79a5f;border-radius:10px;padding:14px;margin:0 0 14px}
+.listen .t.on{border-color:#8f1d1d;box-shadow:0 0 0 1px #8f1d1d}
+.listen .top{display:flex;gap:14px;align-items:center}.listen .top button{min-width:86px;justify-content:center;background:#e0b15a}
+.listen .n{font-weight:700;font-size:19px;color:#3a2a17}.listen .w{color:#5d4526;font-size:16px}
+.listen .bar{height:6px;background:#cdb57e;border-radius:3px;margin:12px 0;overflow:hidden}.listen .bar i{display:block;height:100%;width:0;background:#8f1d1d}
+.listen .v{display:flex;flex-wrap:wrap;gap:8px}.listen .tot{color:#5d4526;font-size:15px;margin-top:8px}.listen .need{color:#8f1d1d;font-size:16px;margin-top:6px}
+.listen textarea{width:100%;box-sizing:border-box;margin-top:10px;background:#fffaf0;color:#3a2a17;border:1px solid #8a6a2f;border-radius:8px;padding:10px;font:17px/1.4 Georgia,serif;resize:vertical}
+body.lair-sub>.sendbar{position:fixed;z-index:20;inset:auto 0 0 0;background:#1a120b;border-top:1px solid #8a6a2f;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.sendbar div{max-width:820px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.sendbar button{font:700 16px/1.2 Georgia,serif;color:#241406;background:#e0b15a;border:1px solid #f6dc9a;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
+#say{color:#f6dc9a;font-size:16px;overflow-wrap:anywhere}
+</style>
+</head><body class="has-lair-bg lair-sub">
+<nav class="lair-bar" aria-label="The Dragon Lair"><a class="home" href="../index.html"><img src="../art/storefront/lair_crest.png" width="44" height="44" alt="">THE DRAGON LAIR</a><a href="../index.html#cinema">&larr; Back to Cinema</a></nav>
+<article class="page reader listen">
+<p class="kicker">Listen and vote</p>
+<h1 id="h">The music of our games</h1>
+<p>Play a tune and tell us what you think. A comment is needed with a Not for me vote, so we know what to fix. Comments are welcome with a good vote too.</p>
+<nav class="games" id="games" aria-label="Games"></nav>
+<div id="list"></div>
+<noscript><p>This page needs JavaScript to play the tunes.</p></noscript>
+<p class="by" id="how"></p>
+</article>
+<footer class="banner-foot">
+  <div class="bf-links"><a href="../index.html#legal">Legal and privacy</a> &middot; <a href="../parents.html">For parents</a> &middot; <a href="mailto:mtkinsac@gmail.com?subject=Dragon%20Lair%20feedback">Feedback: mtkinsac@gmail.com</a></div>
+  <div class="bf-copy">&copy; 2026 Michael Knight / Simulacrum Studios</div>
+</footer>
+<div class="sendbar" role="region" aria-label="Send your votes"><div><span id="say" role="status"></span><button id="send">Send my votes</button></div></div>
+<script>
+const VOTES_ENDPOINT = "";   // the vote sheet's web app address (ends in /exec). While it is empty, votes go by email.
+const MAIL = "mtkinsac@gmail.com";   // the feedback address already on the front page
+const G = {"grindline": {"name": "GRINDLINE", "tracks": [{"id": "title_first_train_first_coffee", "title": "First Train, First Coffee", "where": "Title screen"}, {"id": "board_corner_store_shuffle", "title": "Corner Store Shuffle", "where": "On the board"}, {"id": "board_sunday_laundry", "title": "Sunday Laundry", "where": "On the board"}, {"id": "board_rain_on_the_crosstown", "title": "Rain on the Crosstown", "where": "On the board"}, {"id": "board_rooftop_bossa", "title": "Rooftop Bossa", "where": "On the board"}, {"id": "board_bookshop_window", "title": "Bookshop Window", "where": "On the board"}, {"id": "board_lunch_rush", "title": "Lunch Rush", "where": "On the board"}, {"id": "board_payday_parade", "title": "Payday Parade", "where": "Payday"}, {"id": "board_lanterns_lit", "title": "Lanterns Lit", "where": "Night Market"}, {"id": "board_second_stall_on_the_left", "title": "Second Stall on the Left", "where": "Night Market"}, {"id": "board_rent_is_due", "title": "Rent Is Due", "where": "End of the season"}, {"id": "board_one_week_left", "title": "One Week Left", "where": "End of the season"}]}, "ninth-lamp": {"name": "The Ninth Lamp", "tracks": [{"id": "m_camp", "title": "At the Hearth", "where": "Camp"}, {"id": "m_road", "title": "Between the Lamps", "where": "The road"}, {"id": "m_trial", "title": "Trial", "where": "A fight"}]}, "altered-horizon": {"name": "Altered Horizon", "tracks": [{"id": "m_title", "title": "Title", "where": "First pages"}, {"id": "m_city", "title": "The City", "where": "On the street"}, {"id": "m_net", "title": "The Net", "where": "On the net"}, {"id": "m_fight", "title": "Fight", "where": "A fight"}]}, "clearance": {"name": "CLEARANCE", "tracks": [{"id": "m_title", "title": "Title", "where": "First pages"}, {"id": "m_shift", "title": "On Shift", "where": "At work"}, {"id": "m_fight", "title": "Fight", "where": "A fight"}, {"id": "m_rest", "title": "Off the Clock", "where": "Rest"}]}, "marigold": {"name": "The Marigold Compact", "tracks": [{"id": "m_title", "title": "Title", "where": "Title screen"}, {"id": "m_port", "title": "In Port", "where": "Docked"}, {"id": "m_long", "title": "The Long Dark", "where": "Under way"}, {"id": "m_battle", "title": "Ship Fight", "where": "A fight"}]}, "radfall": {"name": "RADFALL", "tracks": [{"id": "mus_title", "title": "RADFALL", "where": "Title"}, {"id": "mus_hollow", "title": "The Hollow", "where": ""}, {"id": "mus_road", "title": "The Road", "where": ""}, {"id": "mus_salt", "title": "Salt", "where": ""}, {"id": "mus_limewash", "title": "Limewash", "where": ""}, {"id": "mus_saltpan", "title": "Saltpan", "where": ""}, {"id": "mus_fight", "title": "Fight", "where": "A fight"}, {"id": "mus_canopy", "title": "Canopy", "where": "The big fight"}, {"id": "mus_seam", "title": "The Seam", "where": ""}, {"id": "mus_garden", "title": "Wenna's Garden", "where": ""}, {"id": "mus_basin", "title": "The Glow Fields", "where": ""}, {"id": "mus_camp", "title": "Halfway Fire", "where": "Camp"}, {"id": "mus_rise", "title": "The Northern Rise", "where": ""}, {"id": "mus_hall", "title": "The Spire Floor", "where": ""}]}};
+const V = [["love", "Love it"], ["ok", "It's fine"], ["no", "Not for me"]];
+const $ = (i) => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+const say = (x) => { $("say").textContent = x; };
+let g = new URLSearchParams(location.search).get("game"); if (!Object.hasOwn(G, g)) g = Object.keys(G)[0];
+const T = G[g].tracks, KEY = "listen:" + g; let mine = {};
+try { mine = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+let TOKEN = ""; try { TOKEN = localStorage.getItem("listen:token") || ""; } catch (e) {}
+function token() { if (!TOKEN) { TOKEN = "b" + Math.random().toString(36).slice(2) + Date.now().toString(36); try { localStorage.setItem("listen:token", TOKEN); } catch (e) {} } return TOKEN; }
+const mark = (m) => m.v + "|" + (m.c || "").trim();
+function count() { const n = Object.values(mine).filter((m) => m.v || m.c).length; say(n ? n + " of " + T.length + " tunes answered" : "No votes yet"); }
+function keep() { try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) {} }
+$("how").textContent = VOTES_ENDPOINT
+  ? "No name or email is asked. We keep your votes, your comments and a random number for this browser. Please leave names and private details out of comments."
+  : "Send my votes opens an email from you to us, so we will see the address you send it from. Until you send it, your votes stay in this browser.";
+
+const a = new Audio(); a.volume = 0.7; a.preload = "none"; let cur = -1; const rows = [];
+function paint() { rows.forEach((r, i) => { const on = i === cur && !a.paused; r.box.classList.toggle("on", i === cur); r.play.textContent = on ? "Pause" : "Play"; r.play.setAttribute("aria-label", (on ? "Pause " : "Play ") + T[i].title); }); }
+function bad(e) { if (e && e.name === "AbortError") return; say("That tune did not play. Please try again."); paint(); }
+function play(i) { if (i === cur) { a.paused ? a.play().catch(bad) : a.pause(); return; } if (cur >= 0) rows[cur].fill.style.width = 0; cur = i; a.src = g + "/" + T[i].id + ".mp3"; a.play().catch(bad); paint(); }
+a.onplay = a.onpause = paint;
+a.ontimeupdate = () => { if (cur >= 0 && a.duration) rows[cur].fill.style.width = 100 * a.currentTime / a.duration + "%"; };
+a.onended = () => { if (cur + 1 < rows.length) play(cur + 1); else paint(); };
+
+for (const k in G) { const l = el("a", "", G[k].name); l.href = "?game=" + k; if (k === g) l.setAttribute("aria-current", "page"); $("games").append(l); }
+$("h").textContent = "The music of " + G[g].name; document.title = G[g].name + ": listen and vote | The Dragon Lair";
+T.forEach((t, i) => {
+  const m = mine[t.id] || {}, box = el("section", "t"), top = el("div", "top"), p = el("button", "", "Play"), d = el("div"), bar = el("div", "bar"), fill = el("i"), v = el("div", "v"), c = el("textarea"), need = el("div", "need"), tot = el("div", "tot");
+  box.setAttribute("aria-label", t.title); v.setAttribute("role", "group"); v.setAttribute("aria-label", "Your vote on " + t.title);
+  d.append(el("div", "n", t.title), el("div", "w", t.where)); top.append(p, d); bar.append(fill); p.onclick = () => play(i);
+  const put = (x) => { mine[t.id] = { ...mine[t.id], ...x }; keep(); count(); };
+  const hint = () => { const no = mine[t.id]?.v === "no"; c.placeholder = no ? "Tell us what did not work" : "Comment, if you like"; need.textContent = no && (mine[t.id]?.c || "").trim().length < 3 ? "A short comment is needed with Not for me." : ""; };
+  const bs = V.map(([k, w]) => { const b = el("button", "", w); b.setAttribute("aria-pressed", m.v === k); b.onclick = () => { const on = mine[t.id]?.v !== k; put({ v: on ? k : "" }); bs.forEach((q) => q.setAttribute("aria-pressed", q === b && on)); hint(); }; return b; });
+  v.append(...bs); c.rows = 2; c.maxLength = 500; c.setAttribute("aria-label", "Comment on " + t.title); c.value = m.c || ""; c.oninput = () => { put({ c: c.value }); hint(); };
+  box.append(top, bar, v, c, need, tot); hint(); $("list").append(box); rows.push({ box, play: p, fill, tot, c });
+});
+
+async function loadTotals() { if (!VOTES_ENDPOINT) return; try { const d = await (await fetch(VOTES_ENDPOINT)).json(); if (d && d.ok) rows.forEach((row, i) => { const t = (d.totals || {})[g + "/" + T[i].id]; if (t) row.tot.textContent = "Votes so far: " + t.love + " love it, " + t.ok + " fine, " + t.no + " not for me."; }); } catch (e) {} }
+async function toSheet(todo) {
+  $("send").disabled = true; say("Sending your votes.");
+  try { for (const t of todo) { const m = mine[t.id];
+      const d = await (await fetch(VOTES_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ game: g, track_id: t.id, track_title: t.title, vote: m.v, comment: (m.c || "").trim(), browser_token: token() }) })).json();
+      if (!d.ok) throw new Error(d.error); m.sent = mark(m); keep(); }
+    say("Sent. Thank you for the feedback."); loadTotals();
+  } catch (e) { say(e.message === "daily_limit" ? "That is the most votes one browser can send in a day. Please come back tomorrow." : "Sending did not finish. Your votes are still kept in this browser. Please try again."); }
+  $("send").disabled = false;
+}
+async function byMail(answered) {
+  const text = "Music votes, " + G[g].name + "\n\n" + answered.map((t) => { const m = mine[t.id]; return t.title + ": " + (V.find((x) => x[0] === m.v)?.[1] || "no vote") + ((m.c || "").trim() ? " - " + m.c.trim() : ""); }).join("\n");
+  const u = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Music votes: " + G[g].name) + "&body=" + encodeURIComponent(text.replace(/\n/g, "\r\n"));
+  if (u.length < 1900) { const l = el("a"); l.href = u; l.click(); say("Your email should open. Press send there. If nothing opens, write to " + MAIL); return; }
+  try { await navigator.clipboard.writeText(text); say("Copied. Paste your votes in an email to " + MAIL); }
+  catch (e) { let b = $("copy"); if (!b) { b = el("textarea"); b.id = "copy"; b.rows = 6; b.setAttribute("aria-label", "Your votes, to copy"); $("list").after(b); } b.value = text; b.scrollIntoView({ block: "center" }); b.focus(); b.select(); say("Copy the marked text and email it to " + MAIL); }
+}
+$("send").onclick = () => {
+  const missing = T.findIndex((t) => mine[t.id]?.v === "no" && (mine[t.id].c || "").trim().length < 3);
+  if (missing >= 0) { rows[missing].c.focus(); say("Add a short comment for " + T[missing].title + " first."); return; }
+  if (VOTES_ENDPOINT) { const voted = T.filter((t) => mine[t.id]?.v); if (!voted.length) { say("Vote on a tune first."); return; }
+    const todo = voted.filter((t) => mine[t.id].sent !== mark(mine[t.id])); if (!todo.length) { say("Those votes are already sent. Thank you."); return; } return toSheet(todo); }
+  const answered = T.filter((t) => mine[t.id]?.v || (mine[t.id]?.c || "").trim()); if (!answered.length) { say("Vote on a tune first."); return; } byMail(answered);
+};
+count(); loadTotals();
+</script>
+<script src="../lair-theme.js"></script>
+</body></html>
