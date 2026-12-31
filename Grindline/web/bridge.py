@@ -19,8 +19,9 @@ import contextlib
 GAME_DIR = "/game"
 
 
-class _Ask(Exception):
-    """Raised at the first question past the answers we have."""
+class _Ask(BaseException):
+    """Raised at the first question past the answers we have. Not an Exception: the game has places that catch those and
+    carry on, and then the player never saw the question."""
 
 
 def _fresh_modules():
