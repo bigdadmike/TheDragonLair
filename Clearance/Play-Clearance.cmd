@@ -6,18 +6,18 @@ if not exist "tools\pick-python.cmd" goto nofolder
 call "tools\pick-python.cmd"
 if not defined PY goto nopython
 %PY% -c "import pygame" >nul 2>nul
-if not errorlevel 1 goto start
+if "%errorlevel%"=="0" goto start
 echo.
 echo  CLEARANCE draws its window with pygame, which is not on this PC yet.
 echo  Installing it now for you only: %PY% -m pip install --user pygame
 echo.
 %PY% -m pip install --user --only-binary pygame pygame
 %PY% -c "import pygame" >nul 2>nul
-if errorlevel 1 goto nopygame
+if not "%errorlevel%"=="0" goto nopygame
 
 :start
 %PY% view\play.py
-if errorlevel 1 pause
+if not "%errorlevel%"=="0" pause
 goto :eof
 
 :nofolder

@@ -16,9 +16,9 @@ goto :eof
 :try
 if defined PY goto :eof
 %~1 -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>nul
-if errorlevel 1 goto :eof
+if not "%errorlevel%"=="0" goto :eof
 if not defined PYANY set "PYANY=%~1"
 %~1 -c "import pygame" >nul 2>nul
-if errorlevel 1 goto :eof
+if not "%errorlevel%"=="0" goto :eof
 set "PY=%~1"
 goto :eof

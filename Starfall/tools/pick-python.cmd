@@ -12,6 +12,6 @@ goto :eof
 :try
 if defined PY goto :eof
 %~1 -c "import sys, tkinter; sys.exit(0 if sys.version_info[:2] >= (3, 10) else 1)" >nul 2>nul
-if errorlevel 1 goto :eof
+if not "%errorlevel%"=="0" goto :eof
 set "PY=%~1"
 goto :eof

@@ -5,7 +5,7 @@ cd /d "%~dp0"
 call "%~dp0tools\pick-python.cmd"
 if not defined PY goto nopython
 %PY% -c "import pygame" >nul 2>nul
-if errorlevel 1 (
+if not "%errorlevel%"=="0" (
   echo.
   echo  The Marigold Compact on pygame draws its window with pygame, which is not on this PC yet.
   echo  Installing it now for you only: %PY% -m pip install --user pygame
@@ -13,7 +13,7 @@ if errorlevel 1 (
   %PY% -m pip install --user pygame
 )
 %PY% play_pygame.py
-if errorlevel 1 pause
+if not "%errorlevel%"=="0" pause
 goto :eof
 :nopython
 echo.

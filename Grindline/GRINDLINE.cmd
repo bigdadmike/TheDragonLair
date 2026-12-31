@@ -7,9 +7,9 @@ cd /d "%HERE%"
 call "%HERE%\tools\pick-python.cmd"
 if not defined PY goto :nopython
 %PY% -c "import ursina" >nul 2>nul
-if errorlevel 1 goto :nopython
+if not "%errorlevel%"=="0" goto :nopython
 %PY% "%HERE%\grindline3d.py" %*
-if errorlevel 1 goto :crashed
+if not "%errorlevel%"=="0" goto :crashed
 exit /b 0
 
 :nopython

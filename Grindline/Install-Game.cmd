@@ -21,25 +21,25 @@ echo       Using: %PY%
 
 echo  2/6  Copying the game - your saves and settings are kept...
 powershell -NoProfile -ExecutionPolicy Bypass -File "%SRC%\tools\install.ps1" -Step copy -Source "%SRC%" -Dest "%DEST%"
-if errorlevel 1 goto :copyfail
+if not "%errorlevel%"=="0" goto :copyfail
 cd /d "%DEST%"
 
 echo  3/6  Making sure ursina and Pillow are installed in %PY%...
 %PY% -c "import ursina, PIL" >nul 2>nul
-if errorlevel 1 %PY% -m pip install --upgrade ursina pillow
+if not "%errorlevel%"=="0" %PY% -m pip install --upgrade ursina pillow
 %PY% -c "import ursina, PIL" >nul 2>nul
-if errorlevel 1 goto :nolibs
+if not "%errorlevel%"=="0" goto :nolibs
 
 echo  4/6  Copying the team's art into the game from the Drive mirror...
 %PY% tools\fetch_art.py --near "%SRC%"
-if errorlevel 1 goto :artfail
+if not "%errorlevel%"=="0" goto :artfail
 
 echo  5/6  Making the desktop icon...
 %PY% art\make_grindline_icon.py "%DEST%" >nul 2>nul
 
 echo  6/6  Pointing the Desktop and Start menu shortcuts at %DEST%...
 powershell -NoProfile -ExecutionPolicy Bypass -File "%DEST%\tools\install.ps1" -Step shortcuts -Source "%DEST%" -Dest "%DEST%"
-if errorlevel 1 goto :noshortcut
+if not "%errorlevel%"=="0" goto :noshortcut
 echo.
 echo  Done. Double-click GRINDLINE on your Desktop to play 0.8.3.
 echo  Your saves and settings live in %DEST%: the saves folder and grindline_settings.json.

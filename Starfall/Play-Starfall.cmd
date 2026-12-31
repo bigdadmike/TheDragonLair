@@ -2,6 +2,8 @@
 rem Starfall. Starts the game in its own window. Needs Python 3.10 or later; nothing else is installed.
 setlocal
 cd /d "%~dp0"
+rem Looking must never fetch a Python: the newest Windows "py" can download one that is only asked about.
+set "PYTHON_MANAGER_AUTOMATIC_INSTALL=false"
 set "PY="
 where py >nul 2>nul
 if not errorlevel 1 set "PY=py -3"
@@ -11,7 +13,7 @@ if not defined PY (
 )
 if not defined PY goto nopython
 %PY% -m starfall
-if errorlevel 1 pause
+if not "%errorlevel%"=="0" pause
 goto :eof
 :nopython
 echo.

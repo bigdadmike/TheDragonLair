@@ -29,7 +29,7 @@ set "FAILED="
 for %%P in (%PKGS%) do call :need %%P
 if defined FAILED goto nopkg
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$w = New-Object -ComObject WScript.Shell; $here = $env:HERE; $desk = [Environment]::GetFolderPath('Desktop'); $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Simulacrum Studios'; New-Item -ItemType Directory -Force $menu | Out-Null; foreach ($p in @(@($env:GAME, $env:PLAY, $env:ICON), @($env:GAME2, $env:PLAY2, $env:ICON2))) { if ($p[0] -and (Test-Path (Join-Path $here $p[1]))) { foreach ($dir in @($desk, $menu)) { $s = $w.CreateShortcut((Join-Path $dir ($p[0] + '.lnk'))); $s.TargetPath = (Join-Path $here $p[1]); $s.WorkingDirectory = $here; if (Test-Path (Join-Path $here $p[2])) { $s.IconLocation = (Join-Path $here $p[2]) + ',0' }; $s.WindowStyle = 7; $s.Description = $p[0] + ' (Simulacrum Studios)'; $s.Save() }; Write-Host ('   Shortcut: ' + $p[0]) } }; foreach ($o in @($env:OLD1, $env:OLD2)) { if ($o -and (Test-Path -LiteralPath (Join-Path $desk $o))) { $away = Join-Path $env:USERPROFILE ('Downloads\_Delete\' + $env:GAME + '_' + (Get-Date -Format yyyyMMdd)); New-Item -ItemType Directory -Force $away | Out-Null; $to = Join-Path $away $o; if (Test-Path -LiteralPath $to) { $to = Join-Path $away ((Get-Date -Format HHmmss) + '_' + $o) }; Move-Item -LiteralPath (Join-Path $desk $o) -Destination $to -ErrorAction SilentlyContinue; if (Test-Path -LiteralPath (Join-Path $desk $o)) { Write-Host ('   The old shortcut ' + $o + ' would not move. It is still on the desktop.') } else { Write-Host ('   Moved the old shortcut ' + $o + ' to Downloads\_Delete') } } }"
-if errorlevel 1 goto noshortcut
+if not "%errorlevel%"=="0" goto noshortcut
 echo.
 echo   Done. %GAME% is on your Desktop and in Start, under Simulacrum Studios.
 echo   Your saves stay in this folder. To update later: unzip the new version over this folder
@@ -40,11 +40,11 @@ goto :eof
 
 :need
 %PY% -c "import %1" >nul 2>nul
-if not errorlevel 1 goto :eof
+if "%errorlevel%"=="0" goto :eof
 echo   %GAME% needs %1, which is not on this PC yet. Installing it for you only...
 %PY% -m pip install --user --only-binary %1 %1
 %PY% -c "import %1" >nul 2>nul
-if errorlevel 1 set "FAILED=%1"
+if not "%errorlevel%"=="0" set "FAILED=%1"
 goto :eof
 
 :nofolder

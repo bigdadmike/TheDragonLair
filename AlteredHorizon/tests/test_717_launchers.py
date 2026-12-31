@@ -41,7 +41,7 @@ class PC:
         assert words[0] in ('py', 'python'), line
         ver, rest = self.which(words)
         if ver is None:
-            return 9009 if words[0] == 'python' or not self.py else 103
+            return 9009 if words[0] == 'python' or not self.py else -1610612730      # Python's install manager (PC-Ops, 12-30): below zero
         rest = ' '.join(rest)
         if rest.startswith('-c "import sys; sys.exit(0 if sys.version_info >= (3, 10)'):
             return 0 if int(ver.split('.')[1]) >= 10 else 1
@@ -87,6 +87,7 @@ class PC:
         line = re.sub(r'%~1', lambda m: args[1].strip('"'), line)
         line = re.sub(r'%1', lambda m: args[1], line)
         line = line.replace('%%', '\0')
+        line = line.replace('%errorlevel%', str(self.err))
         line = re.sub(r'%(\w+)%', lambda m: 'HERE' if m.group(1) == 'CD' else self.env.get(m.group(1), ''), line)
         return line.replace('\0', '%%')
 
@@ -110,6 +111,9 @@ class PC:
             else:
                 yes = os.path.exists(os.path.join(ROOT, *m.group(5).split('\\')))
             return self.one(name, lines, m.group(6), args) if yes != bool(m.group(1)) else None
+        m = re.match(r'if (not )?"([^"]*)"=="([^"]*)" (.*)$', s)
+        if m:
+            return self.one(name, lines, m.group(4), args) if (m.group(2) == m.group(3)) != bool(m.group(1)) else None
         m = re.match(r'for %%(\w) in \(([^)]*)\) do (.*)$', s)
         if m:
             for x in m.group(2).split():

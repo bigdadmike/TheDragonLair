@@ -27,7 +27,7 @@ if not defined PY goto nopython
 echo   Python found, with the window library the game needs.
 for %%P in (%PKGS%) do call :need %%P
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; $w = New-Object -ComObject WScript.Shell; $here = $env:HERE; $desk = [Environment]::GetFolderPath('Desktop'); $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Simulacrum Studios'; New-Item -ItemType Directory -Force $menu | Out-Null; foreach ($p in @(@($env:GAME, $env:PLAY, $env:ICON), @($env:GAME2, $env:PLAY2, $env:ICON2))) { if ($p[0] -and (Test-Path (Join-Path $here $p[1]))) { foreach ($dir in @($desk, $menu)) { $s = $w.CreateShortcut((Join-Path $dir ($p[0] + '.lnk'))); $s.TargetPath = (Join-Path $here $p[1]); $s.WorkingDirectory = $here; if (Test-Path (Join-Path $here $p[2])) { $s.IconLocation = (Join-Path $here $p[2]) + ',0' }; $s.WindowStyle = 7; $s.Description = $p[0] + ' (Simulacrum Studios)'; $s.Save() }; Write-Host ('   Shortcut: ' + $p[0]) } }; exit 0"
-if errorlevel 1 goto noshortcut
+if not "%errorlevel%"=="0" goto noshortcut
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\move-old-name.ps1"
 echo.
 echo   Done. %GAME% is on your Desktop and in Start, under Simulacrum Studios.
@@ -39,7 +39,7 @@ goto :eof
 
 :need
 %PY% -c "import %1" >nul 2>nul
-if not errorlevel 1 goto :eof
+if "%errorlevel%"=="0" goto :eof
 echo   %GAME% needs %1, which is not on this PC yet. Installing it for you only...
 %PY% -m pip install --user %1
 goto :eof

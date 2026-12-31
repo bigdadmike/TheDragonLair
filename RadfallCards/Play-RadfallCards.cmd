@@ -3,6 +3,8 @@ rem RADFALL: the Card Game. Opens the window table if this PC can draw it, the t
 rem Install-Game.cmd writes python.pick with the Python it found. Without it, this file looks for one itself.
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
+rem Looking must never fetch a Python: the newest Windows "py" can download one that is only asked about.
+set "PYTHON_MANAGER_AUTOMATIC_INSTALL=false"
 set "PY="
 set "MODE=WINDOW"
 if exist python.pick (
@@ -16,7 +18,7 @@ if exist python.pick (
 )
 if defined PY (
   %PY% -c "import sys" >nul 2>nul
-  if errorlevel 1 (
+  if not "!errorlevel!"=="0" (
     rem the Python that Install-Game.cmd chose is gone: look again
     set "PY="
     set "MODE=WINDOW"
@@ -26,7 +28,7 @@ if defined PY goto run
 for %%V in ("py -3.13" "py -3.12" "py -3.14" "py -3.11" "py -3.10" "py -3" "python" "python3") do (
   if not defined PY (
     %%~V -c "import pygame" >nul 2>nul
-    if not errorlevel 1 set "PY=%%~V"
+    if "!errorlevel!"=="0" set "PY=%%~V"
   )
 )
 if defined PY goto run
@@ -34,7 +36,7 @@ set "MODE=TEXT"
 for %%V in ("py -3.13" "py -3.12" "py -3.14" "py -3.11" "py -3.10" "py -3" "python" "python3") do (
   if not defined PY (
     %%~V -c "import sys" >nul 2>nul
-    if not errorlevel 1 set "PY=%%~V"
+    if "!errorlevel!"=="0" set "PY=%%~V"
   )
 )
 if not defined PY goto nopython
@@ -53,7 +55,7 @@ if errorlevel 3 if not errorlevel 4 (
   pause
   goto :eof
 )
-if errorlevel 1 (
+if not "!errorlevel!"=="0" (
   echo.
   echo  The window would not open, so here is the text table. It is the same game.
   echo.

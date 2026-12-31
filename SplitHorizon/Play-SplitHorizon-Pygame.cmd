@@ -2,6 +2,8 @@
 rem Split Horizon 2 on pygame: the same window as Play-SplitHorizon.cmd, drawn the way the browser copy draws it. Needs Python 3.10+ and pygame.
 setlocal
 cd /d "%~dp0"
+rem Looking must never fetch a Python: the newest Windows "py" can download one that is only asked about.
+set "PYTHON_MANAGER_AUTOMATIC_INSTALL=false"
 set "PY="
 where py >nul 2>nul
 if not errorlevel 1 set "PY=py -3"
@@ -11,7 +13,7 @@ if not defined PY (
 )
 if not defined PY goto nopython
 %PY% -c "import pygame" >nul 2>nul
-if errorlevel 1 (
+if not "%errorlevel%"=="0" (
   echo.
   echo  Split Horizon on pygame draws its window with pygame, which is not on this PC yet.
   echo  Installing it now for you only: %PY% -m pip install --user pygame
@@ -19,7 +21,7 @@ if errorlevel 1 (
   %PY% -m pip install --user pygame
 )
 %PY% play_pygame.py
-if errorlevel 1 pause
+if not "%errorlevel%"=="0" pause
 goto :eof
 :nopython
 echo.

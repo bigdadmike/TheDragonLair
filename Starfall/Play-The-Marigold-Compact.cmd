@@ -5,7 +5,7 @@ cd /d "%~dp0"
 call "%~dp0tools\pick-python.cmd"
 if not defined PY goto nopython
 %PY% -m starfall
-if errorlevel 1 pause
+if not "%errorlevel%"=="0" pause
 goto :eof
 :nopython
 echo.
