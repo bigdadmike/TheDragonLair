@@ -1,8 +1,8 @@
 // GRINDLINE in the browser: the main table. The rules are the game's own, run unchanged by engine-worker.js and bridge.py;
 // this file shows what they say and hands back your answers. Looks live in style.css, the board in board.js.
-import { Board } from "./board.js?v=0.9.4-1798757642";
+import { Board } from "./board.js?v=0.9.4-1798766228";
 
-const V = "?v=0.9.4-1798757642", SAVE = "grindline:table:v1";
+const V = "?v=0.9.4-1798766228", SAVE = "grindline:table:v1";
 const $ = (q, el = document) => el.querySelector(q);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const RGB = { You: [56, 189, 248], "Tanner Vance": [244, 63, 94], "Sloane Mercer": [168, 85, 247], "Devon Cho": [16, 185, 129] };
@@ -40,7 +40,7 @@ async function step() {
   if (snap.done) { try { localStorage.removeItem(SAVE); } catch (e) {} } else keep((snap.table || {}).week);
   draw();
 }
-function answer(a) { if (busy) return; S.answers.push(String(a)); step(); }
+function answer(a) { if (busy) return; play(); S.answers.push(String(a)); step(); }
 function back() { if (busy || !S.answers.length) return; S.answers.pop(); step(); }
 
 // ------------------------------------------------------------------ windows
@@ -70,32 +70,102 @@ function start() {
 
 // what happened since your last answer, without the numbered choices, the hand and the rulers of the text edition
 function story() {
-  const L = (snap.lines || []).filter((l) => !/^\s*[=\-~_]{6,}\s*$/.test(l));
+  const L = (snap.lines || []).filter((l) => !/^\s*Enter\. |--no-|^\s*\(Season seed|^\s*THE HERALD'S COUNTER|^\s*SHOP  |^\s*Cash \$[\d,]+\.\s+Today's/.test(l) && !/^\s*[=\-~_]{6,}\s*$/.test(l));
   const shown = new Set((snap.choices || []).map((c) => `${c.key}. ${c.label}`));
   return L.filter((l) => !shown.has(l.trim())).map((l) => l.replace(/^=+\s*|\s*=+$/g, "").replace(/^ {1,3}/, "")).join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
+// ---- what stands at the head of a window, and which choices are shown as pictures
+const CAREER = ["business_1", "tech_1", "repair_1", "healthcare_1", "creator_1", "business_2", "hospitality_1", "business_3"];      // in the order the game lists the careers
+const STORE = { "Corner Bodega": "store_corner_bodega", "Pawn & Refurb": "store_pawn_refurb", "Auto & Tech": "store_auto_tech", "The Boardwalk": "store_boardwalk" };
+const base = (f) => String(f || "").split("/").pop().replace(/\.\w+$/, "");
+const two = (n) => String(n).padStart(2, "0");
+function headPicture(m) {
+  const id = m.id || "", a = base(m.art);
+  if (a.startsWith("standee_")) return [`who/${a.slice(8)}`, "tall"];
+  if (a && setup.win.has(a)) return [`win/${a}`, ""];
+  if (m.square_idx != null) return [`sq/${two(m.square_idx)}`, ""];
+  if (STORE[m.shop]) return [`win/${STORE[m.shop]}`, ""];
+  if (/^deck_barnaby/.test(id)) return ["who/barnaby", "tall"];
+  if (/^square_bump/.test(id)) { const w = WHO[m.target] || WHO[Object.keys(WHO).find((n) => String(m.title).startsWith(n.split(" ")[0] + " "))]; return w ? [`who/${w}`, "tall"] : null; }
+  if (/^news_/.test(id)) return ["win/herald_reporter", "tall"];
+  if (/^property_lot/.test(id) && m.district) return [`win/bld_${m.district.toLowerCase()}_${Math.min(2, m.level || 0)}`, ""];
+  const me = snap.table && snap.table.seats.find((s) => s.name === snap.table.me);
+  if (/^(square_land|family_stop|shortcut|property_visit)/.test(id) && me) return [`sq/${two(me.pos)}`, ""];
+  return null;
+}
+function choicePicture(o) {
+  for (const k of [o.card_id, o.ambition_id, o.item_id, o.item_id && "gear_" + o.item_id, o.policy && "ins_" + o.policy, o.ticker && "stk_" + String(o.ticker).toLowerCase()]) if (k && cards.has(k)) return `card/${k}`;
+  const a = base(o.art); return a && setup.win.has(a) ? `win/${a}` : "";
+}
+const tile = (src, name, cost, text, dis, cls = "") => `<button class="btn tile ${cls}"${dis ? " disabled" : ""}><img alt="" loading="lazy" src="art/${src}.webp${V}"><b>${esc(name)}</b>${cost ? `<i>${esc(cost)}</i>` : ""}${text ? `<small>${esc(text)}</small>` : ""}</button>`;
+// the story text, without what the window already says in its title, its text or its choices
+function news(m) {
+  const flat = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9$]+/g, " ").trim();
+  const said = flat([m.title, m.subtitle, ...(m.body_lines || []), ...(m.options || []).map((o) => [o.label, o.cost, o.effect, o.button_label, o.detail].join(" "))].join(" "));
+  return story().split("\n").filter((l) => { const f = flat(l.replace(/^\s*(~|STORY|SHOP|ASK|ON THE ROAD|\w{1,2}\.)\s+/, "")); return !l.trim() || !(f.length > 3 && said.includes(f)); }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
 function question() {
   const m = snap.menu, p = (snap.prompt || "").trim(), opts = [];
   if (snap.done) { const el = open(`<h1>The season is over</h1><div class="told">${esc(story())}</div><div class="opts">${btn("Title screen", "", "main")}</div>`); $("button", el).onclick = start; return; }
+  if (!m && /^Pick your career/.test(p)) return careers();
+  if (!m && /^Type the numbers, one for each point/.test(p)) return points(p);
+  if (!m && /^Two numbers/.test(p)) return feats(p);
   const text = m && m.input_mode === "text";
-  if (m && (m.options || []).length && !text) for (const o of m.options) { if (o.key != null) opts.push([o.button_label || o.label || "Continue", o.disabled ? o.disabled_reason : o.button_label ? "" : [o.cost, o.effect].filter(Boolean).join(", "), o.key, o.disabled]); }
+  if (m && (m.options || []).length && !text) { for (const o of m.options) if (o.key != null) opts.push([o.button_label || o.label || "Continue", o.disabled ? o.disabled_reason : o.button_label ? "" : [o.cost, o.effect].filter(Boolean).join(", "), o.key, o.disabled, o]); }
   else if (!text) for (const c of snap.choices || []) { const k = c.label.indexOf(": "); opts.push(k > 0 && k < 48 ? [c.label.slice(0, k), c.label.slice(k + 2), c.key] : [c.label, "", c.key]); }
-  if (!opts.length && /\by\b/i.test(p.replace(/.*\(/, "("))) opts.push(["Yes", "", "y"], ["No", "", "n"]);
+  if (!opts.length && /\(y\b/i.test(p)) opts.push(/roll your own dice/i.test(p) ? ["My own dice", "The game asks for your number", "y"] : ["Yes", "", "y"], /roll your own dice/i.test(p) ? ["The game rolls", "", "n"] : ["No", "", "n"]);
   const range = m && m.input_mode === "number" && m.input_range || (!opts.length && /\((\d+)\s*(?:-|to)\s*(\d+)/.exec(p) || []).slice(1).map(Number);
   if (range.length === 2 && range[1] - range[0] < 7 && !opts.length) for (let v = range[0]; v <= range[1]; v++) opts.push([String(v), "", v]);
-  if (!opts.some((o) => o[2] === "") && (/enter/i.test(p) || !opts.length)) opts.push([opts.length || text ? "Keep it as it is" : "Continue", "", ""]);
-  const several = !(m && m.options) && opts.length > 4 && /numbers/i.test(p);      // several picks in one answer: tap them, then send
-  if (several) opts.splice(opts.findIndex((o) => o[2] === "") >>> 0, 1);
-  const s = story(), free = text || /type|numbers/i.test(p), roll = m && m.input_mode === "number" && range.length === 2;
-  const el = open(`${m && m.title ? `<h1>${esc(m.title)}</h1>` : ""}${m && m.subtitle ? `<div class="sub">${esc(m.subtitle)}</div>` : ""}${s ? `<div class="told" tabindex="0">${esc(s)}</div>` : ""}<div class="q">${esc(p.replace(/\s*\((?:y|enter)[^)]*\)\s*$/i, "").replace(/^Type the numbers.*$/i, "Tap a line for each point you want in it, then send.").replace(/^Two numbers.*$/i, "Tap two, then send."))}</div>
-    <div class="opts ${opts.length > 5 ? "many" : ""}">${opts.map((o, i) => btn(o[0], o[1], i === 0 && opts.length < 6 ? "main" : "", o[3])).join("")}${roll ? btn("Roll it for me") : ""}</div>
-    ${several ? btn("Take the suggestion", "", "main").replace("<button", '<button id="easy"').replace("btn main", "btn main easy") : ""}${free ? `<form class="free"><input aria-label="Your answer" placeholder="${several ? "Tap your picks, once for each point" : "Type here"}"><button class="btn">Send</button></form>` : ""}`);
-  const bs = [...$(".opts", el).children]; opts.forEach((o, i) => (bs[i].onclick = () => several ? pickOne(o[2]) : answer(o[2])));
-  const pickOne = (k) => { const i = $("input", el); i.value = (i.value + " " + k).trim(); };
-  if (several) $("#easy").onclick = () => answer("");
+  const people = /How many people/.test(p);
+  if (!people && !opts.some((o) => o[2] === "") && (/enter/i.test(p) || !opts.length)) opts.push([opts.length || text ? "Keep it as it is" : "Continue", "", ""]);
+  const s = m && m.title ? news(m) : story(), free = text || /type|numbers/i.test(p), roll = m && m.input_mode === "number" && range.length === 2;
+  const head = m ? headPicture(m) : null, pics = opts.map((o) => (o[4] ? choicePicture(o[4]) : "")), shown = pics.filter(Boolean).length > 0, body = m && m.body_lines || [];
+  const ask = m && m.title && opts.length ? "" : p.replace(/\s*\((?:y|enter|n\)?)[^)]*\)\s*$/i, "").replace(/\s*\(1[^)]*\)/, "").replace(/ \(y\), or let the game roll \(n\)/, ", or let the game roll").replace(/:\s*$/, "");
+  const el = open(`<div class="head">${head ? `<img class="${head[1]}" alt="" src="art/${head[0]}.webp${V}" onerror="this.remove()">` : ""}<div>${m && m.title ? `<h1>${esc(m.title)}</h1>` : ""}${m && m.subtitle ? `<div class="sub">${esc(m.subtitle)}</div>` : ""}${body.length ? `<ul>${body.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}</div></div>
+    ${s ? `<div class="told" tabindex="0">${esc(s)}</div>` : ""}${ask ? (m || s.length > 300 ? `<div class="q">${esc(ask)}</div>` : `<h1 class="only">${esc(ask)}</h1>`) : ""}
+    <div class="opts ${shown ? "tiles" : opts.length > 5 ? "many" : ""}">${opts.map((o, i) => pics[i] ? tile(pics[i], o[4].label || o[0], o[4].cost, o[3] ? o[4].disabled_reason : o[4].effect || o[4].detail, o[3]) : btn(o[0], o[1], (shown ? "wide " : "") + (i === 0 && opts.length < 6 && !shown ? "main" : ""), o[3])).join("")}${roll ? btn("Roll it for me") : ""}</div>
+    ${free ? `<form class="free"><input aria-label="Your answer" placeholder="Type here"><button class="btn">Send</button></form>` : ""}`, shown ? "broad" : "");
+  const bs = [...$(".opts", el).children]; opts.forEach((o, i) => (bs[i].onclick = () => answer(o[2])));
   if (roll) bs[opts.length].onclick = () => answer(range[0] + Math.floor(Math.random() * (range[1] - range[0] + 1)));
   if (free) $("form", el).onsubmit = (e) => { e.preventDefault(); answer($("input", el).value.trim()); };
 }
+
+// ---- making your character
+const named = (c) => { const k = c.label.indexOf(": "); return k > 0 ? [c.label.slice(0, k), c.label.slice(k + 2)] : [c.label, ""]; };
+const welcome = () => story().split("\n").filter((l) => !/^\s*\d+\.\s/.test(l)).join("\n").trim();
+function careers() {
+  const C = snap.choices, el = open(`<h1>Who are you in Crosstown?</h1><div class="sub">${esc(welcome())}</div><div class="opts tiles four">${C.map((c, i) => tile(`who/player_${CAREER[i] || "business_1"}`, ...[named(c)[0], "", named(c)[1]], false, "figure")).join("")}</div>`, "broad");
+  [...$(".opts", el).children].forEach((b, i) => (b.onclick = () => answer(C[i].key)));
+}
+function points(p) {
+  const C = snap.choices, n = (/like ([\d ]+)\./.exec(p) || ["", "1 1 1 1 1 1"])[1].trim().split(/\s+/).length, have = {}, tip = (snap.lines || []).map((l) => /Suggested[^:]*: (.*)/.exec(l)).filter(Boolean)[0];
+  const el = open(`<h1>What are you good at?</h1><div class="sub">${n} points. Nobody is good at everything. Up to 3 in one skill.</div><div class="rows">${C.map((c, i) => `<div class="rowx" data-i="${i}"><span><b>${esc(named(c)[0])}</b><small>${esc(named(c)[1])}</small></span><button class="btn" aria-label="One less ${esc(named(c)[0])}">−</button><output>0</output><button class="btn" aria-label="One more ${esc(named(c)[0])}">+</button></div>`).join("")}</div>
+    <div class="opts">${btn(`Start with these`, "", "main", true)}<button class="btn" id="easy">Take the suggestion${tip ? `<small>${esc(tip[1])}</small>` : ""}</button>${btn("No skills or feats", "A simpler game")}</div>`, "broad");
+  const go = $(".btn.main", el), left = () => n - Object.values(have).reduce((a, b) => a + b, 0);
+  const show = () => { for (const r of el.querySelectorAll(".rowx")) { const v = have[r.dataset.i] || 0, [a, b] = r.querySelectorAll("button"); $("output", r).textContent = v; a.disabled = !v; b.disabled = v > 2 || !left(); r.classList.toggle("on", v > 0); } go.disabled = left() > 0; go.textContent = left() ? `${left()} point${left() === 1 ? "" : "s"} left` : "Start with these"; };
+  for (const r of el.querySelectorAll(".rowx")) { const [a, b] = r.querySelectorAll("button"), i = r.dataset.i; a.onclick = () => { have[i]--; show(); }; b.onclick = () => { have[i] = (have[i] || 0) + 1; show(); }; }
+  go.onclick = () => answer(Object.entries(have).flatMap(([i, v]) => Array(v).fill(C[i].key)).join(" ")); $("#easy", el).onclick = () => answer(""); el.querySelector(".opts").lastElementChild.onclick = () => answer("off"); show();
+}
+function feats(p) {
+  const C = snap.choices, on = [], tip = /Enter takes (.*?):?$/.exec(p);
+  const el = open(`<h1>Two things people say about you</h1><div class="sub">Pick two feats. They stay with you all season.</div><div class="opts many scroll">${C.map((c) => `<button class="btn pick" aria-pressed="false">${esc(named(c)[0])}<small>${esc(named(c)[1])}</small></button>`).join("")}</div><div class="opts">${btn("Pick two", "", "main", true)}<button class="btn" id="easy">Take the suggestion${tip ? `<small>${esc(tip[1])}</small>` : ""}</button></div>`, "broad");
+  const [list, foot] = el.querySelectorAll(".opts"), go = foot.firstElementChild;
+  [...list.children].forEach((b, i) => (b.onclick = () => { const k = on.indexOf(i); k >= 0 ? on.splice(k, 1) : on.push(i); if (on.length > 2) on.shift(); [...list.children].forEach((x, j) => x.setAttribute("aria-pressed", on.includes(j))); go.disabled = on.length !== 2; go.textContent = on.length === 2 ? "These two" : on.length ? "Pick one more" : "Pick two"; }));
+  go.onclick = () => answer(on.map((i) => C[i].key).join(" ")); $("#easy", el).onclick = () => answer("");
+}
+
+// ------------------------------------------------------------------ music: the game's own tunes, which stand on the site's listen page
+const TUNES = ["title_first_train_first_coffee", "board_corner_store_shuffle", "board_sunday_laundry", "board_rooftop_bossa", "board_bookshop_window", "board_lunch_rush", "board_rain_on_the_crosstown"];
+const music = { el: null, i: 0, on: (() => { try { return localStorage.getItem("grindline:sound") !== "off"; } catch (e) { return true; } })() };
+function play() {
+  if (!music.on) return;
+  if (!music.el) { music.el = new Audio(); music.el.volume = .35; music.el.onended = () => { music.i = 1 + (music.i % (TUNES.length - 1)); music.el.removeAttribute("src"); play(); }; }
+  if (!music.el.getAttribute("src")) music.el.src = `${LAIR}listen/grindline/${TUNES[music.i]}.mp3`;
+  music.el.play().catch(() => {});
+}
+function sound(on) { music.on = on; try { localStorage.setItem("grindline:sound", on ? "on" : "off"); } catch (e) {} on ? play() : music.el && music.el.pause(); }
+addEventListener("visibilitychange", () => music.el && (document.hidden ? music.el.pause() : play()));
 
 // ------------------------------------------------------------------ the table
 const ICON = {
@@ -136,7 +206,7 @@ const picture = (c, full) => { const id = (c.art || []).find((a) => cards.has(a)
 const soft = (rgb) => `rgb(${rgb.map((v) => Math.round(v * .42 + 148))})`;
 function fxHTML(w) { const p = String(w || "").split(", ").slice(0, 2); return p.map((x) => `<span class="${/^-|Burnout/.test(x) ? "down" : /\+/.test(x) ? "up" : ""}">${esc(x)}</span>`).join(""); }
 function drawTray(t, me, hand) {
-  $("#piles").innerHTML = `<span>Deck (${me.deck_count})</span><span>Disc (${me.discard_count})</span>`;
+  $("#piles").innerHTML = `<span>Deck (${me.deck_count})</span><span>Discard (${me.discard_count})</span>`;
   const F = hand ? snap.faces || [] : [], end = $("#end"), left = (/(-?\d+)h left/.exec((snap.menu || {}).subtitle || "") || [])[1];
   $("#hand").innerHTML = F.map((c, i) => `<button class="card ${{ no: "no", done: "no", over: "over" }[c.state] || ""}" data-i="${i}" style="--tint:${soft(c.tint)}" aria-label="${esc(`${c.name}, ${c.hours} hours, ${c.words}`)}"><span class="pic"${picture(c) ? ` style="background-image:url('${picture(c)}')"` : ` style="background:url('art/icon_joy.webp${V}') center/auto 74% no-repeat"`}></span><span class="cn">${esc(c.name)}</span><span class="fx ${String(c.words).split(", ").some((x) => x.length > 11) ? "long" : ""}">${fxHTML(c.words)}</span><span class="h">${c.hours}h</span></button>`).join("");
   for (const b of document.querySelectorAll(".card")) { const c = F[+b.dataset.i]; b.onclick = () => big(c); b.ondblclick = () => c.key && answer(c.key); }
@@ -169,7 +239,20 @@ function stats(name) {
   note(`${s.short_name}: ${s.job}, tier ${s.tier}`, `${s.path_name}\nCash ${money(s.cash)}, worth ${money(s.net_worth)}${s.debt ? ", debt " + money(s.debt) : ""}\nClout ${m.clout}   Credentials ${m.credentials}   Joy ${m.joy}   Bankroll ${m.bankroll}\nLives in ${s.housing}, stands at ${s.space_name}\n${s.item_names.length ? "Has: " + s.item_names.join(", ") + "\n" : ""}${s.last_plays.length ? "\nThis week\n" + s.last_plays.map((p) => p.caption).join("\n") : ""}`);
 }
 function goals() { const me = snap.table.seats.find((s) => s.name === snap.table.me), n = me.promo_targets || {}; note("Goals", [(snap.more || {}).finish, n.next_job ? `Next job: ${n.next_job}. It asks for ${n.clout} Clout and ${n.credentials} Credentials. You have ${me.meters.clout} and ${me.meters.credentials}.` : "", ...(snap.lines || []).filter((l) => /^ (DREAM|PEOPLE)/.test(l)).map((l) => l.trim().replace(/^DREAM\s+/, "Dream: ").replace(/^PEOPLE\s+/, "Friends: "))].filter(Boolean).join("\n\n")); }
-function menu() { note("Menu", "Your season keeps itself in this browser after every answer.", [["Take back your last answer", "", () => { close(); back(); }, !S.answers.length], ["See the whole board", "", () => { close(); board.far(true); }], ["Title screen", "", () => start()], ["The Dragon Lair", "", () => (location.href = LAIR)]]); }
+function menu() {
+  note("Menu", "Your season keeps itself in this browser after every answer.", [[music.on ? "Sound is on. Turn it off" : "Sound is off. Turn it on", "", () => { sound(!music.on); close(); menu(); }], ["Take back your last answer", "", () => { close(); back(); }, !S.answers.length],
+    ["How to play", "", () => { close(); help(); }], ["See the whole board", "", () => { close(); board.far(true); }], ["Title screen", "", () => start()], ["The Dragon Lair", "", () => (location.href = LAIR)]]);
+}
+function help() {
+  note("How to play", `Each week you have 40 hours and a hand of cards. The number on a card's corner is its hours.
+
+Click a card to open it. Double-click to play it. On a phone, tap it, then Play card.
+Hours past 40 are overtime, and overtime tires you.
+Market holds the shops, stocks and homes. End Week when you are done.
+
+The flag on a bar shows what your next job asks for. Goals shows how close you are to the end.
+Keys: 1 to 9 open a card, K the Market, M the whole board.`);
+}
 
 // ------------------------------------------------------------------ board, map, room for the panels
 function people(t) {
@@ -202,8 +285,8 @@ addEventListener("keydown", (e) => {
 open(`<h1>GRINDLINE</h1><div class="load"><i></i></div><div class="sub">Loading the city</div>`, "start");
 (async () => {
   const j = async (f) => (await fetch(f + V)).json();
-  const [tok, lots, list, modes, xps, version] = await Promise.all([j("game/grindline_style_tokens.json"), j("game/grindline_lots.json"), j("art/cards.json"), j("game/grindline_modes.json"), j("game/grindline_expansions.json"), fetch("VERSION.txt" + V).then((r) => r.text())]);
-  setup = { modes, xps, version: version.trim() };
+  const [tok, lots, list, modes, xps, version, win] = await Promise.all([j("game/grindline_style_tokens.json"), j("game/grindline_lots.json"), j("art/cards.json"), j("game/grindline_modes.json"), j("game/grindline_expansions.json"), fetch("VERSION.txt" + V).then((r) => r.text()), j("art/win.json")]);
+  setup = { modes, xps, version: version.trim(), win: new Set(win) };
   layout = { spaces: tok.lazy8_track.spaces, lots }; cards = new Set(list);
   await Promise.all([isReady, document.fonts.load("800 40px Nunito")]); start();
 })().catch((e) => trouble("Crosstown couldn't start in this browser.", String(e && e.stack || e)));

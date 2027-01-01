@@ -160,6 +160,16 @@ export class Board {
     this.cam.setViewOffset(w, h, (P.right - P.left) / 2, (P.bottom - P.top) / 2, w, h); this.cam.updateProjectionMatrix();
     for (const m of this.stands) m.quaternion.copy(this.cam.quaternion);
     const big = L.dist > 30 ? 3.2 : 1; for (const o of this.pieces.values()) { o.s.scale.set(.36 * big * o.s.material.map.image.width / 74, .36 * big, 1); o.s.position.y = 2.02 + (big - 1) * .35; }
+    // a name tag stays whole and inside the board, also when its figure stands at the edge
+    this.cam.updateMatrixWorld(); const v = new THREE.Vector3(), up = h / (2 * Math.tan(this.cam.fov * Math.PI / 360));
+    for (const o of this.pieces.values()) {
+      const s = o.s, k = up / v.copy(o.g.position).applyMatrix4(this.cam.matrixWorldInverse).z * -1, tw = s.scale.x * k / 2 + 4, th = s.scale.y * k / 2 + 4;
+      v.copy(o.g.position).project(this.cam); s.visible = Math.abs(v.x) < 1 && Math.abs(v.y) < 1.1;
+      v.set(o.g.position.x, o.g.position.y + s.position.y, o.g.position.z).project(this.cam);
+      const px = (v.x + 1) / 2 * w, py = (1 - v.y) / 2 * h, cx = Math.max(tw, Math.min(w - tw, px)), cy = Math.max(P.top + th, Math.min(h - P.bottom - th, py));
+      s.position.x = s.position.z = 0;
+      if (cx !== px || cy !== py) { v.x = cx / w * 2 - 1; v.y = 1 - cy / h * 2; v.unproject(this.cam); s.position.copy(v.sub(o.g.position)); }
+    }
     this.r.render(this.scene, this.cam);
   }
   input() {

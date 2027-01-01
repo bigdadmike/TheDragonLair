@@ -56,6 +56,16 @@ for a, b in (("bankroll", "cash"), ("clout", "clout"), ("credentials", "cred"), 
 save(tight(src("ui_chrome_v4/frame_card_tray.png")), "tray", 1400)
 save(tight(src("ui_chrome_v4/btn_accent_coral.png")), "end", 700)
 save(tight(src("ui_0710/market_button.png")), "market", 160)
+# the windows: shops, the Herald, favors, weekend projects, buildings, and the things to do at a home
+win = [("074", "store_"), ("homes", "clerk_"), ("herald", "herald_reporter"), ("ui_0715", ""), ("property", "bld_"), ("standees", "standee_prop_")]
+names = []
+for d, start in win:
+    for f in sorted(os.listdir(os.path.join(SRC, d))):
+        if f.startswith(start) and f.endswith(".png"):
+            save(tight(src(d + "/" + f)), "win/" + f[:-4], 420, 82, later=True)
+            names.append(f[:-4])
+with open(os.path.join(OUT, "win.json"), "w", encoding="utf-8") as f:
+    json.dump(names, f)
 cards = {}
 for d in ("cards_banner_v3", "cards_base_v2"):
     for f in sorted(os.listdir(os.path.join(SRC, d))):

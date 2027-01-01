@@ -2,7 +2,7 @@
 // Crosstown thinks. It holds Pyodide (Python in the browser) and the game's own .py and .json files.
 import { loadPyodide } from "./vendor/pyodide/pyodide.mjs";
 
-const BUILD = "0.9.4-1798757642";
+const BUILD = "0.9.4-1798766228";
 let play = null;
 // where the browser can pause Python, one season stays open here: {argv, answers, next} and next(answer) lets it go on
 let live = null, runSync = null, reply = null;
