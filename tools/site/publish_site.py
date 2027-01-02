@@ -9,7 +9,7 @@ or if the result is near GitHub's limit for a published site."""
 import os, posixpath, re, shutil, subprocess, sys
 from urllib.parse import unquote
 
-GAMES = set('AlteredHorizon Ashfall Clearance Grindline KingsOfElsewhere MarigoldCompact3D NinthLamp '
+GAMES = set('AlteredHorizon Ashfall Clearance Grindline KingsOfElsewhere MarigoldCompact3D NightShift NinthLamp '
             'Phoenix Radfall3D RadfallCards SplitHorizon Starfall TwelveBells'.split())
 KEEP = re.compile(r'^[^/]+/(play[^/]*|stories|books?|docs|guides?)/|^RadfallCards/art/')
 LIMIT = 1_050_000_000          # GitHub: 1,073,741,824 for the packed site
